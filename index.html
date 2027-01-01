@@ -19,7 +19,7 @@ svg{display:block;width:100%;max-width:190px;margin:auto;direction:ltr}svg text{
 .b{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;border-radius:12px;background:#1f1b4d;color:#fff;text-decoration:none;font-weight:600}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.25;text-align:center;margin:24px 0;direction:ltr}
 .i{background:var(--card);border-radius:14px;padding:16px 20px;margin-top:12px}.i a{color:inherit;font-weight:600}.i p{margin:4px 0 0;white-space:pre-line}
-.l{display:block;text-align:center;direction:ltr;color:inherit;text-decoration:none;font-weight:600;font-size:19px;box-shadow:0 5px 0 #1f1b4d;margin-top:20px}.s{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.s .l{margin:0;padding:16px 10px;min-height:88px;display:grid;place-items:center;font-size:17px;line-height:1.35}.p{display:grid;gap:12px}.p img{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
+.l{display:block;text-align:center;direction:ltr;color:inherit;text-decoration:none;font-weight:600;font-size:19px;box-shadow:0 5px 0 #1f1b4d;margin-top:20px}.s{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.s .l{margin:0;padding:16px 10px;min-height:88px;display:grid;place-items:center;font-size:17px;line-height:1.35}.p{display:grid;gap:12px}.p img{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="main"></main>
 <script src="content.js"></script>
@@ -36,13 +36,13 @@ chemistry:`<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient i
 microbiology:`<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3e6"/><stop offset="1" stop-color="#f08ba0"/></linearGradient></defs><ellipse cx="108" cy="246" rx="82" ry="6" opacity=".2"/><path d="M30 206h140l10 42H20z" fill="#1f1b4d"/><circle cx="100" cy="122" r="92" fill="#fff" opacity=".7"/><circle cx="100" cy="122" r="82" fill="url(#g4)"/><path d="M166 74a82 82 0 0 1-116 113 92 92 0 0 0 116-113z" fill="#c24e70" opacity=".45"/><path d="M52 88q20-22 42 0t44-4M50 112q24-20 48 0t52-4M58 136q20-16 40 0t48-4" fill="none" stroke="#fff6dd" stroke-width="8" stroke-linecap="round"/><g fill="#74389b"><circle cx="70" cy="164" r="10"/><circle cx="96" cy="174" r="7"/><circle cx="122" cy="162" r="12"/><circle cx="144" cy="148" r="6"/><circle cx="92" cy="156" r="4"/></g><g fill="#b98ad6"><circle cx="67" cy="161" r="3"/><circle cx="118" cy="158" r="4"/></g><path d="M30 92a78 78 0 0 1 48-46" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>${label(34,204,132,'Microbiology')}</svg>`};
 // x.k = slides per image file (only in the artifact's packed copy); without it each slide is its own file
 const pages=x=>Array.from({length:x.n},(_,i)=>{const K=x.k||1,f=Math.floor(i/K),m=Math.min(K,x.n-f*K),y=m>1?(i%K)/(m-1)*100:0;return `<img src="${esc(x.dir)}/${K>1?'s':'p'}-${String(f+1).padStart(2,'0')}.${window.EXT||'jpg'}" alt="${esc(x.t)} ${i+1}" width="1600" height="${x.h}" style="aspect-ratio:1600/${x.h};object-fit:cover;object-position:0 ${y}%" ${i>1?'loading="lazy"':''}>`}).join('');
-const item=x=>x.n?`<a class="i l" href="#${esc(x.id)}">${esc(x.t)}</a>`:`<div class="i">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}${x.p?`<p>${esc(x.p)}</p>`:''}</div>`;
+const item=(x,n)=>x.n?`<a class="i l" href="#${esc(x.id)}">${n?n+'. ':''}${esc(x.t)}</a>`:`<div class="i">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}${x.p?`<p>${esc(x.p)}</p>`:''}</div>`;
 const back=id=>`<a class="b" href="#${id}">رجوع</a>`;
 const route=()=>{const h=location.hash.slice(1),G=s=>s.groups||[];
 const s=S.find(s=>s.id===h||G(s).some(g=>g.id===h)||s.items.some(x=>x.id===h)),x=s&&s.items.find(x=>x.id===h),g=s&&G(s).find(g=>g.id===h||x&&g.nos.includes(x.no));
 main.innerHTML=x?`${back((g||s).id)}<h1>${esc(x.t)}</h1><div class="p">${pages(x)}</div>`
-:g?`${back(s.id)}<h1>${esc(g.t)}</h1>${s.items.filter(x=>g.nos.includes(x.no)).map(item).join('')}`
-:s?`${back('home')}<h1>${esc(s.name)}</h1>${art[s.id]}${s.groups?`<div class="s">${s.groups.map(g=>`<a class="i l" href="#${g.id}">${esc(g.t)}</a>`).join('')}</div>`:''}${s.items.filter(x=>!G(s).some(g=>g.nos.includes(x.no))).map(item).join('')}`
+:g?`${back(s.id)}<h1>${esc(g.t)}</h1>${s.items.filter(x=>g.nos.includes(x.no)).map((x,i)=>item(x,i+1)).join('')}`
+:s?`${back('home')}<h1>${esc(s.name)}</h1>${art[s.id]}${s.groups?`<div class="s">${s.groups.map((g,i)=>`<a class="i l" href="#${g.id}">${i+1}. ${esc(g.t)}</a>`).join('')}</div>`:''}${s.items.filter(x=>!G(s).some(g=>g.nos.includes(x.no))).map(x=>item(x)).join('')}`
 :`<div class="g">${S.map(s=>`<a href="#${s.id}">${art[s.id]}<span>${esc(s.name)}</span></a>`).join('')}</div>`;scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 }</script></body></html>
