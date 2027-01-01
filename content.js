@@ -54,8 +54,8 @@ window.SITE = [
   {id:'anatomy-l31', t:"Excitation of the heart and Electrocardiography", dir:'lectures/l31', n:23, h:1200, no:31},
   {id:'anatomy-l30', t:"The cardiac pump", dir:'lectures/l30', n:20, h:1200, no:30},
   {id:'anatomy-lymphatic-system', t:"Anatomy of the Lymphatic System", dir:'lectures/lymphatic-system', n:14, h:2263, no:4},
-  {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38},
-  {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1}
+  {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38, org:'organized/mechanics-of-breathing/'},
+  {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1, org:'organized/anatomical-planes/'}
 ] },
 { id:'ff2', name:'FF2', items:[] },
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },

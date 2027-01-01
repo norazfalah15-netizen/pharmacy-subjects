@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanics of breathing</title>
+<meta name="claude:search" content="Interactive Arabic study page for a physiology lecture on the mechanics of breathing. It has an animated breathing lung with live pressures, a pneumothorax toggle, an airway radius slider for resistance, a lung compliance chart and a surfactant animation. Technical terms stay in English with short Gulf Arabic explanations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one calm column, each idea = one card with a drawing you can play with */
+:root{--bg:#f1f6fa;--card:#fff;--ink:#15263b;--mute:#5b6e85;--line:#d9e3ec;--lung:#ea6f8e;--lungsoft:#fde3ea;--air:#2783d6;--airsoft:#dcecfb;--bone:#c9b79a;--ok:#1c9a69;--bad:#d4435b;--warm:#e99a22;--disp:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 10px 56px;display:flex;flex-direction:column;gap:22px}
+section{scroll-margin-top:60px;display:flex;flex-direction:column;gap:12px;border:2.5px solid var(--s);border-radius:26px;overflow:hidden;padding:0 10px 16px;box-shadow:0 7px 0 var(--s);background:color-mix(in srgb,var(--s) 9%,var(--card))}
+.k0{--s:#ef5d78}.k1{--s:#3b86ee}.k2{--s:#12a87a}.k3{--s:#ee8420}.k4{--s:#8767ee}.k5{--s:#0fa3b5}.k6{--s:#d9539f}.k7{--s:#7c9a1e}.k8{--s:#a9683a}.k9{--s:#4b57d1}.k10{--s:#c79a10}.k11{--s:#2aa3dc}.k12{--s:#c2384f}.ks{--s:#44597a}
+.sh{direction:ltr;display:flex;align-items:center;gap:10px;margin:0 -10px;padding:11px 14px;background:var(--s);color:#fff}
+.sh i{margin-left:auto;font-style:normal;font-size:24px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--s);display:grid;place-items:center;font:800 18px var(--disp)}
+h2{font:600 19px/1.3 var(--body);margin:0;text-wrap:balance}.lead{font:800 23px/1.5 var(--disp);text-wrap:balance}.lead span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--s) 32%,transparent) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.f{direction:ltr;text-align:center;font:600 22px/1.4 var(--body);color:var(--s);margin:4px 0;font-variant-numeric:tabular-nums}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--s);border-color:var(--s);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}svg text{font-family:var(--body);fill:var(--ink)}
+.chain{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr span{padding:0 6px}
+.st{direction:ltr;display:grid;gap:6px}.st div{background:var(--bg);border-radius:12px;padding:6px 12px;font-size:14px}.st b{display:block}.st span{color:var(--mute)}
+.chain span{background:var(--bg);border-radius:10px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;overflow:hidden;padding:26px 16px 24px;text-align:center}
+header h1{position:relative;font:800 42px/1.15 var(--disp);margin:0}
+header .en{position:relative;color:var(--mute);font-size:17px}
+header svg{position:relative;width:96px;margin:0 auto 4px;animation:puff 4s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+#vb{position:relative;margin-top:14px;font:700 17px var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:11px 24px;cursor:pointer;direction:ltr}
+#vm{position:fixed;inset:0;z-index:50;background:rgb(8 14 24/.88);display:none;place-items:center;padding:14px}
+#vm.on{display:grid}#vm video{max-width:100%;max-height:86vh;border-radius:18px;background:#000}
+#vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#15263b;font:700 22px var(--body);cursor:pointer}
+.bk{position:absolute;left:14px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink);text-decoration:none;z-index:2}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{direction:ltr;max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+nav a{flex:none;font:600 13px var(--body);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.big{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.big span{flex:none;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:6px 10px;color:var(--mute);background:var(--card)}
+.big span b{color:var(--air)}.big .on{background:var(--air);border-color:var(--air);color:#fff}.big .on b{color:#fff}
+</style>
+<header>
+  <a class="bk" href="../../#anatomy-mechanics-of-breathing" aria-label="Back">←</a>
+  <svg viewBox="56 84 208 146" aria-hidden="true"><use href="#shR" fill="url(#lgG)" stroke="#b83f63" stroke-width="2"/><use href="#shL" fill="url(#lgG)" stroke="#b83f63" stroke-width="2"/><path d="M160 84v18C158 112 146 118 134 126M160 102C162 112 174 118 186 126" stroke="#3b86ee" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+  <h1>ميكانيكا التنفس</h1>
+  <span class="en">Mechanics of breathing</span>
+  <div><button id="vb">▶ Watch the video (3 min)</button></div>
+</header>
+<div id="vm" role="dialog" aria-label="Lecture video"><button id="vx" aria-label="Close">✕</button><video id="vv" src="video.mp4" poster="poster.jpg" controls playsinline preload="none"></video></div>
+<nav><div>
+  <a href="#pic" class="k0">Overview</a><a href="#breath" class="k1">Breathing cycle</a><a href="#muscles" class="k2">Muscles</a><a href="#pleura" class="k3">Pleura</a><a href="#raw" class="k4">Resistance</a><a href="#comp" class="k5">Compliance</a><a href="#surf" class="k6">Surfactant</a><a href="#sum" class="ks">Summary</a>
+</div></nav>
+
+<div class="wrap">
+
+<style>
+.map{direction:ltr;display:grid;gap:8px;text-align:center}
+.map .top{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 20px/1.4 var(--body)}
+.map .top small{display:block;font-size:13px;font-weight:500;opacity:.9}
+.map .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map .col,.map .bot{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
+.map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 22px/1.2 var(--disp);color:var(--s)}
+.map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.map .a{color:var(--mute);line-height:1;font-size:13px}
+#pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
+</style>
+<section id="pic" class="k0">
+  <header class="sh"><h2>The lecture in one picture</h2><i>🗺️</i></header>
+  <p>المحاضرة كلها تجاوب سؤال واحد: شلون الهوا يدخل ويطلع من الـ <span class="en">lungs</span>؟</p>
+  <p>الهوا ما يتحرك إلا إذا في فرق ضغط.</p>
+  <p>وكثر ما يتحرك يعتمد على الـ <span class="en">resistance</span></p>
+  <p>وسهولة انتفاخ الـ <span class="en">lung</span> تعتمد على الـ <span class="en">compliance</span></p>
+  <div class="card map">
+    <div class="top">Air flow (Q) = <span class="fr"><span>ΔP</span><span>R</span></span><small>the whole lecture hangs on this</small></div>
+    <div class="cols">
+      <div class="col" style="--c:var(--lung)"><h3><b>ΔP</b>what pushes the air</h3>
+        <div class="n">Muscles</div><div class="a">↓</div><div class="n">Thoracic cavity volume</div><div class="a">↓</div><div class="n">P<sub>pl</sub></div><div class="a">↓</div><div class="n">P<sub>alv</sub> vs P<sub>atm</sub></div></div>
+      <div class="col" style="--c:var(--bad)"><h3><b>R</b>what slows the air</h3>
+        <div class="n">Airway radius (r)</div><div class="a">↓</div><div class="n">Raw</div><div class="a">changed by</div><div class="n">Lung volume</div><div class="n">Autonomic nerves</div><div class="n">Local irritants</div></div>
+    </div>
+    <div class="bot" style="--c:var(--ok)"><h3><b>The lung itself</b>how easily it inflates</h3>
+      <div class="n">Surfactant lowers surface tension</div><div class="a">↓</div><div class="n">Compliance goes up, alveoli stay open</div></div>
+  </div>
+  <p><span class="en">Lecture sections</span></p>
+  <div class="card tb"><table>
+    <tr><td><a href="#breath">Breathing cycle</a></td><td>الـ <span class="en">P<sub>alv</sub></span> يتغير والهوا يلحقه</td></tr>
+    <tr><td><a href="#muscles">Muscles</a></td><td>منو يغيّر حجم الـ <span class="en">thoracic cavity</span></td></tr>
+    <tr><td><a href="#pleura">Pleura</a></td><td>ليش الـ <span class="en">P<sub>pl</sub></span> سالب، والـ <span class="en">pneumothorax</span></td></tr>
+    <tr><td><a href="#raw">Resistance</a></td><td>الـ <span class="en">radius</span> يتحكم بالـ <span class="en">Raw</span></td></tr>
+    <tr><td><a href="#comp">Compliance</a></td><td>سهولة تمدد الـ <span class="en">lung</span></td></tr>
+    <tr><td><a href="#surf">Surfactant</a></td><td>يخلي الـ <span class="en">alveoli</span> مفتوحة</td></tr>
+  </table></div>
+  <p class="mute">رحلة الغاز 5 محطات، ومحاضرتنا عن أول وحدة بس:</p>
+  <div class="card st">
+    <div style="background:color-mix(in srgb,var(--s) 20%,var(--card))"><b>1 Ventilation</b><span>movement of gas into and out of the lungs</span></div>
+    <div><b>2 Alveolar gas exchange</b><span>O<sub>2</sub> from alveoli to blood, CO<sub>2</sub> from blood to alveoli</span></div>
+    <div><b>3 Blood gas transport</b><span>dissolved, bound to hemoglobin, or as other chemical forms</span></div>
+    <div><b>4 Cellular gas exchange</b><span>O<sub>2</sub> from blood to cells, CO<sub>2</sub> from cells to blood</span></div>
+    <div><b>5 Regulation of ventilation</b><span>by the central nervous system</span></div>
+  </div>
+</section>
+
+<style>
+#steps{direction:ltr;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#steps li{border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:600;font-size:14px;color:var(--mute);transition:.3s}
+#steps li.lit{color:#fff;background:var(--c);border-color:var(--c)}
+.read{direction:ltr;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.read div{min-width:92px;flex:1;max-width:130px;text-align:center;border-radius:14px;padding:6px 10px;background:var(--bg);font-weight:600;font-variant-numeric:tabular-nums}
+.read small{display:block;color:var(--mute);font-weight:500}
+.read b{font-size:20px}
+#flow{direction:ltr;text-align:center;font:800 20px var(--disp);min-height:30px}
+.rule{display:grid;gap:6px;direction:ltr}
+.rule div{display:flex;justify-content:space-between;gap:10px;background:var(--bg);border-radius:12px;padding:6px 12px;font-weight:600;font-size:14px}
+</style>
+<section id="breath" class="k1">
+  <header class="sh"><b>1</b><h2>Breathing cycle</h2><i>🌬️</i></header>
+  <p class="lead"><span>الهوا يمشي ورا الضغط</span></p>
+  <p>الهوا دايم يروح من الضغط العالي للواطي. الرئة ما تسحب الهوا، هي بس تغيّر حجمها فيتغيّر ضغطها.</p>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="btns">
+      <button class="btn" id="bIn" aria-pressed="false">Inspiration</button>
+      <button class="btn" id="bOut" aria-pressed="false">Expiration</button>
+      <button class="btn" id="bAuto" aria-pressed="true">Auto</button>
+    </div>
+    <div id="flow">No air flow</div>
+    <svg viewBox="0 0 320 300" role="img" aria-label="Lungs inflating and deflating with the diaphragm">
+      <defs>
+        <radialGradient id="lgG" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#f9b3c2"/><stop offset=".6" stop-color="#e8708e"/><stop offset="1" stop-color="#c94a70"/></radialGradient>
+        <path id="shR" d="M130 94C112 88 96 108 84 134C70 164 62 196 66 216C68 224 78 222 90 216C106 208 124 206 138 212C144 214 146 208 146 198L146 120C146 106 140 96 130 94Z"/>
+        <path id="shL" d="M190 94C208 88 224 108 236 134C250 164 258 196 254 216C252 224 242 222 230 216C214 208 198 210 186 214C178 216 174 206 176 196C180 184 186 176 182 164C178 152 174 146 174 120C174 106 180 96 190 94Z"/>
+      </defs>
+      <path d="M138 4V38C108 52 44 58 34 98V296H286V98C276 58 212 52 182 38V4Z" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+      <rect x="151" y="12" width="18" height="90" rx="7" fill="var(--airsoft)" stroke="var(--air)" stroke-width="2"/>
+      <path d="M152 24h16M152 34h16M152 44h16M152 54h16M152 64h16M152 74h16M152 84h16M152 94h16" stroke="var(--air)" stroke-width="2" opacity=".45"/>
+      <g id="dots" fill="var(--air)"></g>
+      <path d="M160 100C158 112 146 118 134 126M160 100C162 112 174 118 186 126" stroke="var(--air)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <g id="lungs">
+        <use href="#shR" fill="url(#lgG)" stroke="#b83f63" stroke-width="1.5"/><use href="#shL" fill="url(#lgG)" stroke="#b83f63" stroke-width="1.5"/>
+        <path d="M90 124C106 150 124 178 143 198M102 152C118 148 132 150 146 154M230 124C214 152 198 180 181 202" stroke="#b83f63" stroke-width="1.6" fill="none" opacity=".7"/>
+        <path d="M134 126C122 134 112 146 104 164M122 136C116 150 116 168 120 190M112 148C102 152 92 162 86 178M118 160C126 170 132 182 134 198M186 126C198 134 208 146 216 164M198 136C204 150 204 168 200 190M208 148C218 152 228 162 234 178M202 160C196 170 192 182 190 196" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".6"/>
+      </g>
+      <g id="ribs" stroke="var(--bone)" stroke-width="6" stroke-linecap="round" fill="none" opacity=".5"></g>
+      <path id="dia" fill="none" stroke="var(--bad)" stroke-width="10" stroke-linecap="round"/>
+      <text id="diaT" x="160" y="284" text-anchor="middle" font-size="12" font-weight="600">Diaphragm</text>
+    </svg>
+    <div class="read">
+      <div><small>P<sub>atm</sub></small><b>0</b></div>
+      <div><small>P<sub>alv</sub> (mmHg)</small><b id="rAlv">0</b></div>
+      <div><small>P<sub>pl</sub> (mmHg)</small><b id="rPl">−4</b></div>
+    </div>
+    <ol id="steps"></ol>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p>قانون الجريان، كل المحاضرة تدور عليه:</p>
+    <div class="f">Q = <span class="fr"><span>ΔP</span><span>R</span></span></div>
+    <p><span class="en">Why divide by R?</span></p>
+    <p>الـ <span class="en">ΔP</span> هو اللي يدفع الهوا.</p>
+    <p>الـ <span class="en">R</span> هي اللي تعطله، وتحدد كم هوا يمشي.</p>
+    <p class="mute">نفس النفخة بمصاصة وسيعة ومصاصة ضيقة:</p>
+    <svg id="sw" viewBox="0 0 320 150" role="img" aria-label="Same push through a wide tube and a narrow tube">
+      <text x="160" y="13" text-anchor="middle" font-size="11" font-weight="600">Same ΔP, low R: high Q</text>
+      <rect x="0" y="20" width="320" height="44" rx="10" style="fill:color-mix(in srgb,var(--s) 45%,var(--card))"/><rect x="0" y="26" width="320" height="32" fill="var(--card)"/>
+      <text x="160" y="88" text-anchor="middle" font-size="11" font-weight="600">Same ΔP, high R: low Q</text>
+      <rect x="0" y="95" width="320" height="44" rx="10" style="fill:color-mix(in srgb,var(--s) 45%,var(--card))"/><rect x="0" y="111" width="320" height="12" fill="var(--card)"/>
+      <g id="swD" style="fill:var(--s)"></g>
+    </svg>
+    <div class="rule">
+      <div><span>ΔP ↑</span><span>Q ↑</span></div>
+      <div><span>R ↑</span><span>Q ↓</span></div>
+    </div>
+    <p class="mute">عشان جذي الـ <span class="en">R</span> تحت بالقانون.</p>
+    <p class="mute">كل ما كبرت، صغر الـ <span class="en">Q</span></p>
+    <p><span class="en">Which way does the air go?</span></p>
+    <div class="rule">
+      <div><span>P<sub>alv</sub> &lt; P<sub>atm</sub></span><span>Air flows in</span></div>
+      <div><span>P<sub>alv</sub> &gt; P<sub>atm</sub></span><span>Air flows out</span></div>
+      <div><span>P<sub>alv</sub> = P<sub>atm</sub></span><span>No driving force, no flow</span></div>
+    </div>
+    <p class="mute">الضغط الجوي
+      <span class="en">P<sub>atm</sub> = 760 mmHg</span>
+      ونعتبره صفر عشان نقارن فيه.</p>
+  </div>
+</section>
+
+<style>
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}
+@media(max-width:460px){.mg{grid-template-columns:1fr}}
+.mg .card{cursor:pointer;display:grid;gap:6px;align-content:start;border-top:5px solid var(--s)}
+.mg .card.on{outline:3.5px solid var(--s);outline-offset:-1px}
+#ms .mu{fill:none;stroke:#e6d2b6;transition:stroke .25s,fill .25s}#ms .mu.on{stroke:var(--s)}#ms .muf{fill:#e6d2b6;stroke:none}#ms .muf.on{fill:var(--s);stroke:none}
+#msT{direction:ltr;text-align:center;font:800 20px var(--disp);color:var(--s)}#msL2{direction:ltr;text-align:center;font-size:14px;font-weight:600;min-height:44px}
+.mg h3{margin:0;font:600 15px var(--body)}.mg h3 small{display:block;color:var(--mute);font-weight:500}
+.mg ul{margin:0;padding-left:18px;font-size:14px;font-weight:600}.mg li span{display:block;font-weight:400;color:var(--mute)}
+</style>
+<section id="muscles" class="k2">
+  <header class="sh"><b>2</b><h2>Inspiratory and expiratory muscles</h2><i>💪</i></header>
+  <p class="lead"><span>منو يشتغل؟</span></p>
+  <p>الشهيق دايم يبي عضلات. الزفير الهادي ما يبي ولا عضلة، بس ارتداد.</p>
+  <div class="card" style="display:grid;gap:8px">
+    <div id="msT">Quiet inspiration</div>
+    <svg id="ms" viewBox="0 0 320 304" role="img" aria-label="Rib cage showing which breathing muscles are working">
+      <path d="M138 4V38C108 52 44 58 34 98V304H286V98C276 58 212 52 182 38V4Z" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+      <path class="mu" data-mu="scm" d="M154 10L116 78M166 10L204 78" stroke-width="7" stroke-linecap="round"/>
+      <path class="mu" data-mu="scm" d="M149 8L134 66M171 8L186 66" stroke-width="9" stroke-linecap="round"/>
+      <rect x="153" y="20" width="14" height="80" rx="6" fill="#eaf2fb" stroke="#7d9cc4" stroke-width="1.5"/>
+      <g id="msLg"><use href="#shR" fill="url(#lgG)" stroke="#b83f63" stroke-width="1.5"/><use href="#shL" fill="url(#lgG)" stroke="#b83f63" stroke-width="1.5"/></g>
+      <g id="msR"></g>
+      <path id="msD" class="mu" data-mu="dia" stroke-width="10" stroke-linecap="round"/>
+      <g id="msA"><path class="mu muf" data-mu="abs" d="M122 254h76a8 8 0 0 1 8 8v40h-92v-40a8 8 0 0 1 8-8z"/><path d="M160 256v46M116 272h88M116 288h88" stroke="var(--card)" stroke-width="2.5"/></g>
+    </svg>
+    <div id="msL2"></div>
+    <p class="mute" style="text-align:center">اضغطي على أي بطاقة تحت وشوفي منو يشتغل.</p>
+  </div>
+  <div class="mg">
+    <div class="card" data-m="qi" role="button" tabindex="0"><h3>Inspiration: quiet + forceful<small>Principal muscles</small></h3>
+      <ul><li>Diaphragm<span>dome descends, increases the vertical dimension of the thoracic cavity, also elevates lower ribs</span></li><li>External intercostals<span>elevate ribs</span></li><li>Interchondral part of internal intercostals<span>also elevates ribs</span></li></ul></div>
+    <div class="card" data-m="fi" role="button" tabindex="0"><h3>Inspiration: forceful only<small>Accessory muscles</small></h3>
+      <ul><li>Sternocleidomastoid<span>elevates sternum</span></li><li>Scalenes<span>elevate upper ribs</span></li><li>Pectoralis minor</li></ul></div>
+    <div class="card" data-m="qe" role="button" tabindex="0"><h3>Expiration: quiet<small>Passive, no muscles</small></h3>
+      <ul><li>Elastic recoil<span>of lungs, rib cage and diaphragm</span></li></ul></div>
+    <div class="card" data-m="fe" role="button" tabindex="0"><h3>Expiration: forceful<small>Active</small></h3>
+      <ul><li>Internal intercostals<span>except interchondral part, pull ribs down</span></li><li>Abdominals<span>pull ribs down, compress abdominal contents, push diaphragm up</span></li><li>Quadratus lumborum<span>pulls ribs down</span></li></ul></div>
+  </div>
+</section>
+
+<style>
+#pl *{transition:transform 1.6s ease-in-out,opacity .6s}
+#pl.px #lgL{transform:translate(150px,134px) scale(.55) translate(-150px,-134px)}
+#pl.px #lgL text{opacity:0}
+#pl.px #cwL{transform:translate(158px,0) scale(1.07,1.01) translate(-158px,0)}
+#pl.px .tugL{opacity:0}#pl .hole{opacity:0}#pl.px .hole{opacity:1}
+#pl .ad{animation:ad 1.8s linear infinite}@keyframes ad{from{transform:translateX(0);opacity:1}to{transform:translateX(70px);opacity:0}}
+#pl.px #lgL .br{opacity:0}
+.leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+details{border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+</style>
+<section id="pleura" class="k3">
+  <header class="sh"><b>3</b><h2>Pleura and intrapleural pressure</h2><i>🫁</i></header>
+  <p class="lead"><span>ليش الضغط حول الرئة سالب؟</span></p>
+  <p>شد حبل: الرئة تبي تصغر، والصدر يبي يكبر. قوتين متساويتين ومتعاكستين، والفراغ اللي بينهم ينشد فيصير ضغطه أقل من الجو.</p>
+  <div class="card" style="display:grid;gap:12px">
+    <svg id="pl" viewBox="0 0 340 292" role="img" aria-label="Front view of the chest: two lungs, each in its own pleural cavity">
+      <defs>
+        <marker id="aL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--bad)"/></marker>
+        <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
+        <marker id="aW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+        <marker id="aA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--s)"/></marker>
+        <linearGradient id="wG" x1="0" x2="1"><stop offset="0" stop-color="#e2c39d"/><stop offset=".5" stop-color="#efd9bd"/><stop offset="1" stop-color="#e2c39d"/></linearGradient>
+        <radialGradient id="hG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e79a9a"/><stop offset="1" stop-color="#b9545f"/></radialGradient>
+      </defs>
+      <path d="M146 0V18C110 28 38 40 20 92V292H320V92C302 40 230 28 194 18V0Z" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+      <path d="M170 24C132 18 104 28 86 52C58 90 38 150 34 216C32 252 40 272 56 272H284C300 272 308 252 306 216C302 150 282 90 254 52C236 28 208 18 170 24Z" fill="url(#wG)" stroke="#b79f76" stroke-width="1.5"/>
+      <g id="cwR">
+        <ellipse cx="264" cy="80" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="277" cy="110" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="285" cy="140" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="290.5" cy="170" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="294" cy="200" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="295" cy="230" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/>
+        <path d="M182 72C188 46 216 40 236 62C260 92 280 150 284 212C286 240 282 256 272 252C256 246 242 226 220 226C202 226 190 232 182 240C186 220 204 202 204 176C204 152 190 140 182 128Z" stroke-width="2.5" style="fill:color-mix(in srgb,var(--s) 16%,var(--card));stroke:var(--s)"/>
+      </g>
+      <g id="cwL">
+        <ellipse cx="76" cy="80" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="63" cy="110" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="55" cy="140" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="49.5" cy="170" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="46" cy="200" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/><ellipse cx="45" cy="230" rx="6" ry="9" fill="#faf5ea" stroke="#b79f76" stroke-width="1.5"/>
+        <path d="M158 72C152 46 124 40 104 62C80 92 60 150 56 212C54 240 58 256 68 252C84 246 98 226 120 226C138 226 150 232 158 240Z" stroke-width="2.5" style="fill:color-mix(in srgb,var(--s) 16%,var(--card));stroke:var(--s)"/>
+        <g class="hole"><path d="M30 148L60 151V163L30 166Z" fill="var(--card)" stroke="#b79f76" stroke-width="1.5"/></g>
+      </g>
+      <path d="M163 8h14v92h-14z" fill="#eaf2fb" stroke="#7d9cc4" stroke-width="1.5"/>
+      <path d="M163 18h14M163 28h14M163 38h14M163 48h14M163 58h14M163 68h14M163 78h14M163 88h14" stroke="#7d9cc4" stroke-width="1.5" opacity=".6"/>
+      <path d="M170 98C166 114 160 124 150 132M170 98C174 114 180 124 190 132" stroke="#7d9cc4" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M170 98C166 114 160 124 150 132M170 98C174 114 180 124 190 132" stroke="#eaf2fb" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M172 128C190 134 208 152 206 180C204 204 190 224 178 240H164C160 220 158 180 162 142Z" fill="url(#hG)" stroke="#9c3f4c" stroke-width="1.5"/>
+      <text x="183" y="190" text-anchor="middle" font-size="10" font-weight="600" style="fill:#fff">Heart</text>
+      <g id="lgR"><g transform="translate(234 152) scale(.92) translate(-234 -152)">
+        <path d="M182 72C188 46 216 40 236 62C260 92 280 150 284 212C286 240 282 256 272 252C256 246 242 226 220 226C202 226 190 232 182 240C186 220 204 202 204 176C204 152 190 140 182 128Z" fill="url(#lgG)" stroke="#b83f63" stroke-width="1.8"/>
+        <path d="M256 120C238 150 222 186 208 212" stroke="#b83f63" stroke-width="1.5" fill="none" opacity=".7"/>
+        <path d="M196 134C210 128 226 116 236 98M200 138C216 144 234 152 252 174M206 142C212 160 218 182 220 206M218 128C230 130 244 140 256 140" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".6"/></g>
+        <g class="tug" stroke="#fff" stroke-width="4" marker-end="url(#aW)"><path d="M272 170h-22"/><path d="M238 70v20"/></g>
+        <text x="240" y="130" text-anchor="middle" font-size="13" font-weight="600" style="fill:#fff">Lung</text>
+      </g>
+      <g class="hole"><g transform="translate(108 150) scale(.92) translate(-108 -150)"><path d="M158 72C152 46 124 40 104 62C80 92 60 150 56 212C54 240 58 256 68 252C84 246 98 226 120 226C138 226 150 232 158 240Z" fill="none" stroke="#b83f63" stroke-width="1.6" stroke-dasharray="5 5"/></g><text x="94" y="124" text-anchor="middle" font-size="9" font-weight="600" style="fill:#b83f63">normal size</text></g>
+      <g id="lgL"><g transform="translate(108 150) scale(.92) translate(-108 -150)">
+        <path d="M158 72C152 46 124 40 104 62C80 92 60 150 56 212C54 240 58 256 68 252C84 246 98 226 120 226C138 226 150 232 158 240Z" fill="url(#lgG)" stroke="#b83f63" stroke-width="1.8"/>
+        <path class="br" d="M84 120C104 150 126 190 148 214M96 152C116 146 136 148 154 152" stroke="#b83f63" stroke-width="1.5" fill="none"/>
+        <path class="br" d="M148 132C132 128 116 116 106 98M148 136C128 142 108 152 90 174M140 140C132 158 124 182 122 206M124 127C112 130 98 140 86 140" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".6"/></g>
+        <g class="tug tugL" stroke="#fff" stroke-width="4" marker-end="url(#aW)"><path d="M68 170h22"/><path d="M102 70v20"/></g>
+        <text x="104" y="130" text-anchor="middle" font-size="13" font-weight="600" style="fill:#fff">Lung</text>
+      </g>
+      <path d="M56 260C80 252 98 222 120 222C142 222 156 240 170 242C184 240 198 222 220 222C242 222 260 252 284 260" fill="none" stroke="#b9545f" stroke-width="7" stroke-linecap="round"/>
+      <text x="170" y="266" text-anchor="middle" font-size="10" font-weight="600">Diaphragm</text>
+      <g class="tug" stroke="var(--mute)" stroke-width="4" marker-end="url(#aB)"><path d="M312 130h22"/></g>
+      <g class="tug tugL" stroke="var(--mute)" stroke-width="4" marker-end="url(#aB)"><path d="M28 130H6"/></g>
+      <g class="hole"><path d="M2 157h44" stroke-width="5" marker-end="url(#aA)" style="stroke:var(--s)"/><text x="16" y="146" text-anchor="middle" font-size="12" font-weight="600">Air</text>
+        <circle class="ad" cx="52" cy="157" r="3" style="fill:var(--s)"/><circle class="ad" cx="52" cy="153" r="2.5" style="fill:var(--s);animation-delay:-.6s"/><circle class="ad" cx="52" cy="161" r="2.5" style="fill:var(--s);animation-delay:-1.2s"/>
+        <text x="90" y="182" text-anchor="middle" font-size="12" font-weight="600">Air</text>
+        <path d="M112 206L128 178" stroke="var(--ink)" stroke-width="1.2"/><text x="100" y="217" text-anchor="middle" font-size="10" font-weight="600">Collapsed lung</text></g>
+    </svg>
+    <div class="leg">
+      <span><i style="background:#e6cba6"></i>Chest wall + ribs</span>
+      <span><i style="background:var(--s);height:3px;vertical-align:4px"></i>Parietal pleura</span>
+      <span><i style="background:color-mix(in srgb,var(--s) 16%,var(--card));border:1px solid var(--s)"></i>Pleural cavity</span>
+      <span><i style="background:#e8708e"></i>Lung + visceral pleura</span>
+    </div>
+    <div class="f" id="plR">P<sub>pl</sub> ≈ −3 cm H<sub>2</sub>O</div>
+    <p class="mute" id="plT" style="text-align:center">هذا الوضع آخر الزفير الهادي، عند
+      <span class="en">FRC</span></p>
+    <div class="btns"><button class="btn" id="bPx" aria-pressed="false">Pneumothorax</button></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p><span class="en">Pneumothorax</span></p>
+    <p class="mute">يصير لما يكون في
+      <span class="en">rupture</span> أو <span class="en">puncture</span>
+      بالـ <span class="en">lung</span> أو الـ <span class="en">chest wall</span>،
+      فيتجمع هوا بالـ <span class="en">pleural space</span></p>
+    <div class="st">
+      <div><b>Lung elastic recoil</b><span>collapses the lung</span></div>
+      <div><b>Chest wall elastic recoil</b><span>expands the rib cage</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p><span class="en">Pressures involved in breathing</span></p>
+    <div class="st">
+      <div><b>Atmospheric pressure (P<sub>atm</sub>)</b><span>760 mmHg, taken as 0 mmHg</span></div>
+      <div><b>Airway pressure (P<sub>aw</sub>)</b><span>inside the airways</span></div>
+      <div><b>Alveolar pressure (P<sub>A</sub>, P<sub>alv</sub>)</b><span>inside the alveoli, 760 mmHg (0 mmHg) at rest</span></div>
+      <div><b>Intrapleural pressure (P<sub>pl</sub>)</b><span>in the pleural cavity, 756 mmHg (−4 mmHg)</span></div>
+      <div><b>Transpulmonary pressure</b><span>760 mmHg − 756 mmHg = 4 mmHg</span></div>
+    </div>
+    <p class="mute">الـ <span class="en">transpulmonary pressure</span>
+      هو الفرق بين الضغط داخل الـ <span class="en">alveoli</span>
+      والضغط بالـ <span class="en">pleural cavity</span></p>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p><span class="en">Visceral pleura</span></p><p class="mute">غشا رقيق لازق على سطح الرئة ويدخل بين فصوصها.</p>
+    <p><span class="en">Parietal pleura</span></p><p class="mute">الغشا الخارجي، لازق على جدار الصدر من داخل، ويفصل عن
+      <span class="en">mediastinum</span></p>
+  </div>
+  <details><summary>بالـ pneumothorax، شنو يمنع الرئة الثانية تطيح؟</summary>
+    <p style="margin-top:8px">كل رئة لها
+      <span class="en">pleural cavity</span>
+      بروحها، و
+      <span class="en">mediastinum</span>
+      يفصل بينهم. فالهوا اللي دخل جهة ما يوصل للثانية.</p>
+  </details>
+</section>
+
+<style>
+#rng{width:100%;accent-color:var(--s);direction:ltr}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}
+@media(max-width:460px){.two{grid-template-columns:1fr}}
+.two .card{display:grid;gap:8px;align-content:start}
+.two h3{margin:0;font:800 18px var(--disp)}
+.two p{font-size:14px;font-weight:600}.two p span{display:block;font-weight:400;color:var(--mute)}
+.quiz{display:grid;gap:8px;direction:ltr}
+.quiz button{text-align:left;font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.quiz .ok{background:var(--ok);border-color:var(--ok);color:#fff}.quiz .no{background:var(--bad);border-color:var(--bad);color:#fff}
+</style>
+<section id="raw" class="k4">
+  <header class="sh"><b>4</b><h2>Airway resistance (Raw)</h2><i>🚧</i></header>
+  <p class="lead"><span>المجرى إذا ضاق شوي، المقاومة تطير</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p><span class="en">Poiseuille's law</span></p>
+    <div class="f">Raw = <span class="fr"><span>8ηl</span><span>πr<sup>4</sup></span></span></div>
+    <p class="mute"><span class="en">η</span> لزوجة الهوا،
+      <span class="en">l</span> طول المجرى،
+      <span class="en">r</span> نص القطر. المهم هو
+      <span class="en">r</span> لأنه مرفوع للأس 4. جربي:</p>
+    <svg viewBox="0 0 320 110" role="img" aria-label="Airway tube whose radius follows the slider">
+      <rect x="0" y="5" width="320" height="100" rx="14" style="fill:color-mix(in srgb,var(--s) 55%,var(--card))"/>
+      <rect id="lumen" x="0" width="320" fill="var(--card)"/>
+      <g id="muc" style="fill:#e3b23c" opacity="0"></g>
+      <g id="pts" style="fill:var(--s)"></g>
+    </svg>
+    <input id="rng" type="range" min="40" max="100" step="5" value="100" aria-label="Airway radius">
+    <p style="direction:ltr;text-align:center;font-weight:600;font-size:14px">What changes the radius? Tap one</p>
+    <div class="btns" id="rawB">
+      <button class="btn" data-r="100" data-mc="0" aria-pressed="false">Sympathetic (β2)</button>
+      <button class="btn" data-r="55" data-mc="1" aria-pressed="false">Parasympathetic (M3)</button>
+      <button class="btn" data-r="45" data-mc="1" aria-pressed="false">Irritants (histamine)</button>
+    </div>
+    <div id="rawT" style="direction:ltr;text-align:center;font-size:14px;font-weight:600;min-height:44px;color:var(--mute)">Drag the slider or tap a button</div>
+    <div class="read">
+      <div><small>radius (r)</small><b id="vR">× 1</b></div>
+      <div><small>Raw</small><b id="vRaw">× 1</b></div>
+      <div><small>Air flow (Q)</small><b id="vQ">× 1</b></div>
+    </div>
+  </div>
+  <p>شنو يغيّر
+    <span class="en">r</span>؟</p>
+  <div class="two">
+    <div class="card" style="border-top:5px solid var(--s)"><h3>Wider ↑r</h3>
+      <p>Inspiration<span>lung expands, airways open</span></p>
+      <p>Sympathetic (adrenergic)<span>β2 receptors: smooth muscle relaxes, less mucus</span></p>
+      <div class="chain"><span>↑r</span><i>→</i><span>↓Raw</span><i>→</i><span>↑Q</span></div></div>
+    <div class="card" style="border-top:5px solid var(--s)"><h3>Narrower ↓r</h3>
+      <p>Expiration<span>lung shrinks</span></p>
+      <p>Parasympathetic (cholinergic)<span>M3 receptors: smooth muscle constricts, more mucus</span></p>
+      <p>Local irritants, allergens<span>histamine, thromboxane A2, prostaglandin F2, leukotrienes (LTB4, LTC4, LTD4)</span></p>
+      <div class="chain"><span>↓r</span><i>→</i><span>↑Raw</span><i>→</i><span>↓Q</span></div></div>
+  </div>
+  <div class="card"><p>أمراض تضيّق المجاري الصغيرة اسمها
+    <span class="en">Obstructive pulmonary diseases</span></p>
+    <div class="chain" style="margin-top:8px"><span>Asthma</span><span>Emphysema</span><span>Bronchitis</span></div></div>
+  <div class="card" style="display:grid;gap:10px">
+    <p>مريض
+      <span class="en">asthma</span>
+      عنده 3 مشاكل:</p>
+    <div class="chain"><span>Muscle tightening</span><span>Inflammation / swelling</span><span>Mucus</span></div>
+    <p>شنو فيه البخاخ؟ في جوابين صح، اختاري:</p>
+    <div class="quiz" id="quiz">
+      <button data-a="0">Muscarinic cholinergic agonist</button>
+      <button data-a="1">Muscarinic cholinergic antagonist</button>
+      <button data-a="1">β2 adrenergic receptor agonist</button>
+      <button data-a="0">β2 adrenergic receptor antagonist</button>
+    </div>
+    <p class="mute" id="quizT" hidden>نبي نوسّع المجرى: يا نشغّل
+      <span class="en">β2</span>
+      اللي يرخي العضلة، يا نسكّر
+      <span class="en">M3</span>
+      اللي يقبضها ويزيد المخاط.</p>
+  </div>
+</section>
+
+<style>
+#cv path[data-k]{fill:none;stroke-width:3;stroke:var(--line);transition:.3s;stroke-linecap:round}
+#cv path[data-k].on{stroke:var(--c);stroke-width:5}
+#cv .ax{fill:none;stroke:var(--mute);stroke-width:1.5}#cv text{font-size:10px;fill:var(--mute)}
+.three{display:grid;gap:8px}
+.three div{background:var(--bg);border-radius:12px;padding:8px 12px}
+</style>
+<section id="comp" class="k5">
+  <header class="sh"><b>5</b><h2>Elastic properties and lung compliance</h2><i>🎈</i></header>
+  <p class="lead"><span>الرئة مثل البالون</span></p>
+  <div class="card three">
+    <div><span class="en">Compliance / distensibility</span><p class="mute">شكثر سهل تنفخينها.</p></div>
+    <div><span class="en">Stiffness</span><p class="mute">عكسها، مقاومة النفخ.</p></div>
+    <div><span class="en">Elasticity</span><p class="mute">بعد ما تنمط ترجع لحجمها الأصلي
+      <span class="en">(FRC)</span></p></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <div class="f">C<sub>L</sub> = <span class="fr"><span>ΔV</span><span>ΔP</span></span></div>
+    <p class="mute" style="text-align:center">كل ما الخط واقف أكثر، نفس الضغط يدخّل حجم أكبر.</p>
+    <svg id="cv" viewBox="0 0 320 240" role="img" aria-label="Volume against pressure for emphysema, normal and fibrosis">
+      <path class="ax" d="M50 20V200H305"/>
+      <g id="tk"></g>
+      <text x="178" y="234" text-anchor="middle">Translung pressure (cm H2O)</text>
+      <text x="14" y="110" text-anchor="middle" transform="rotate(-90 14 110)">Vital capacity (L)</text>
+      <path data-k="e" style="--c:var(--s)" d="M50 200Q70 70 144 42"/>
+      <path data-k="n" style="--c:var(--s)" class="on" d="M50 200Q110 80 256 60"/>
+      <path data-k="f" style="--c:var(--s)" d="M56 200Q150 120 300 115"/>
+      <path id="cvG" fill="none" stroke-dasharray="3 3" style="stroke:var(--mute);stroke-width:1.2"/>
+      <g id="cvLg"><use href="#shR" fill="url(#lgG)" stroke="#b83f63" stroke-width="3"/><use href="#shL" fill="url(#lgG)" stroke="#b83f63" stroke-width="3"/></g>
+      <circle id="cvD" r="6" style="fill:var(--s);stroke:var(--card);stroke-width:2"/>
+    </svg>
+    <div class="read"><div><small>Pressure (cm H<sub>2</sub>O)</small><b id="cvP">0</b></div><div><small>Volume (L)</small><b id="cvV">0</b></div></div>
+    <p class="mute" style="text-align:center">نفس الضغط على الثلاثة، وشوفي الحجم شلون يختلف.</p>
+    <div class="btns" id="cvB">
+      <button class="btn" data-k="e" aria-pressed="false">Emphysema</button>
+      <button class="btn" data-k="n" aria-pressed="true">Normal</button>
+      <button class="btn" data-k="f" aria-pressed="false">Fibrosis</button>
+    </div>
+    <div id="cvT" style="text-align:center;min-height:84px"></div>
+  </div>
+</section>
+
+<style>
+#al #alv{transform-box:fill-box;transform-origin:center;transition:transform 1.4s ease}
+#al #mol,#al #pull{transition:opacity .6s}
+#al.no #alv{transform:scale(.5)}#al.no #mol{opacity:0}#al.yes #pull{opacity:0}
+.fn{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:460px){.fn{grid-template-columns:1fr}}
+.fn div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:600;font-size:14px}
+.fn b{color:var(--s);margin-right:6px}
+</style>
+<section id="surf" class="k6">
+  <header class="sh"><b>6</b><h2>Surface tension and pulmonary surfactant</h2><i>🫧</i></header>
+  <p class="lead"><span>منقذ الحويصلات</span></p>
+  <p>الحويصلة مبطنة بطبقة ماي. جزيئات الماي تسحب بعض، وهالسحب اسمه
+    <span class="en">surface tension</span>
+    ويحاول يسكّر الحويصلة. كل ما كانت أصغر، الجزيئات أقرب والسحب أقوى.</p>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="btns" id="alB">
+      <button class="btn" data-s="no" aria-pressed="false">Without surfactant</button>
+      <button class="btn" data-s="yes" aria-pressed="true">With surfactant</button>
+    </div>
+    <svg id="al" class="yes" viewBox="0 0 240 200" role="img" aria-label="Alveolus that collapses without surfactant and stays open with it">
+      <g id="alv">
+        <circle cx="120" cy="100" r="74" stroke-width="14" style="fill:var(--card);stroke:color-mix(in srgb,var(--s) 40%,var(--card))"/>
+        <defs><marker id="aS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--s)"/></marker></defs>
+        <g id="pull" stroke-width="4" marker-end="url(#aS)" style="stroke:var(--s)"></g>
+        <g id="mol"></g>
+        <text x="120" y="105" text-anchor="middle" font-size="14" font-weight="600">Air</text>
+      </g>
+    </svg>
+    <div class="f" id="alT" style="font-size:18px">Open</div>
+    <div class="leg">
+      <span><i style="background:color-mix(in srgb,var(--s) 40%,var(--card))"></i>Water</span>
+      <span><i style="background:var(--s);border-radius:50%"></i>Head: protein, hydrophilic, in water</span>
+      <span><i style="background:var(--s);height:3px;vertical-align:4px"></i>Tail: lipid, hydrophobic, faces air</span>
+    </div>
+  </div>
+  <div class="card three">
+    <div><span class="en">Phospholipoprotein</span><p class="mute">نوعه: دهن مع بروتين.</p></div>
+    <div><span class="en">Type II alveolar cells</span><p class="mute">اللي تصنعه.</p></div>
+    <div><span class="en">DPPC (dipalmitoylphosphatidyl choline)</span><p class="mute">الدهن الأساسي فيه.</p></div>
+  </div>
+  <p>لما يقل
+    <span class="en">surface tension</span>
+    نستفيد 4 أشياء:</p>
+  <div class="fn">
+    <div><b>1</b>Increases pulmonary compliance</div><div><b>2</b>Keeps alveoli dry</div>
+    <div><b>3</b>Prevents atelectasis at end of expiration</div><div><b>4</b>Helps recruit collapsed alveoli</div>
+  </div>
+  <div class="card" style="display:grid;gap:10px;border-top:5px solid var(--s)">
+    <p><span class="en">Neonatal respiratory distress syndrome</span></p>
+    <div class="chain"><span>Premature baby</span><i>→</i><span>↓ Surfactant</span><i>→</i><span>↑ Surface tension</span><i>→</i><span>Pulmonary edema + atelectasis</span></div>
+    <p>الحل: الأم المتوقع تولد بدري تاخذ إبر
+      <span class="en">glucocorticoid (Betamethasone)</span>
+      تحفز صنع
+      <span class="en">surfactant</span>
+      برئة الجنين.</p>
+  </div>
+</section>
+
+<style>
+.tb{overflow-x:auto;direction:ltr}
+table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+.fs{direction:ltr;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fs>span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;font-weight:600;color:var(--s)}
+</style>
+<section id="sum" class="ks">
+  <header class="sh"><h2>Summary</h2><i>⭐</i></header>
+  <div class="fs"><span>Q = <span class="fr"><span>ΔP</span><span>R</span></span></span><span>Raw = <span class="fr"><span>8ηl</span><span>πr<sup>4</sup></span></span></span><span>C<sub>L</sub> = <span class="fr"><span>ΔV</span><span>ΔP</span></span></span></div>
+  <div class="card tb"><table>
+    <tr><th></th><th>Obstructive</th><th>Restrictive</th></tr>
+    <tr><td>Problem</td><td>↓r, ↑Raw, ↓Q</td><td>Stiff lung</td></tr>
+    <tr><td>Compliance</td><td>↑ in emphysema (air trapping)</td><td>↓</td></tr>
+    <tr><td>Examples</td><td>Asthma, emphysema, bronchitis</td><td>Fibrosis</td></tr>
+  </table></div>
+  <div class="card tb"><table>
+    <tr><th></th><th>Inspiration</th><th>Expiration (quiet)</th></tr>
+    <tr><td>Muscles</td><td>Contract</td><td>Relax</td></tr>
+    <tr><td>Thoracic cavity</td><td>Expands</td><td>Shrinks</td></tr>
+    <tr><td>P<sub>pl</sub></td><td>More negative</td><td>Less negative</td></tr>
+    <tr><td>P<sub>alv</sub></td><td>&lt; P<sub>atm</sub></td><td>&gt; P<sub>atm</sub></td></tr>
+    <tr><td>Airway radius</td><td>↑ (↓Raw)</td><td>↓ (↑Raw)</td></tr>
+  </table></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const frac=x=>((x%1)+1)%1;
+const sign=v=>{const a=Math.abs(v);return a<0.05?'0':(v>0?'+':'−')+a.toFixed(1)};
+
+/* breathing cycle */
+const STEPS={in:['Inspiratory muscles contract','Thoracic cavity expands','Pleural pressure becomes more negative','Lungs inflate','Palv less than Patm','Air flows in until Palv = Patm'],
+out:['Inspiratory muscles relax','Thoracic cavity shrinks','Pleural pressure becomes less negative','Lungs deflate','Palv more than Patm','Air flows out until Palv = Patm']};
+const B={mode:null,prog:1,auto:!reduce,wait:700,off:0};
+const dots=[0,1,2,3].map(()=>mk('circle',{cx:160,r:4},$('#dots')));
+const stepsEl=$('#steps');
+for(let i=0;i<7;i++){const y=104+i*18,x=74-i*5;
+  mk('path',{d:`M155 ${y+8}C130 ${y-8} ${x+14} ${y-8} ${x} ${y+14}`},$('#ribs'));
+  mk('path',{d:`M165 ${y+8}C190 ${y-8} ${306-x} ${y-8} ${320-x} ${y+14}`},$('#ribs'))}
+mk('path',{d:'M160 108V222','stroke-width':9},$('#ribs'));
+function renderSteps(m){stepsEl.innerHTML='';stepsEl.style.setProperty('--c','var(--s)');
+  STEPS[m].forEach((t,i)=>{const li=document.createElement('li');li.textContent=(i+1)+'  '+t;stepsEl.appendChild(li)})}
+function start(m){B.mode=m;B.prog=reduce?1:0;renderSteps(m);
+  $('#bIn').setAttribute('aria-pressed',!B.auto&&m==='in');$('#bOut').setAttribute('aria-pressed',!B.auto&&m==='out')}
+const ease=p=>p*p*(3-2*p);
+function drawBreath(dt){
+  if(B.prog<1){B.prog=Math.min(1,B.prog+dt/3000);if(B.prog===1)B.wait=1100}
+  else if(B.auto){B.wait-=dt;if(B.wait<=0)start(B.mode==='in'?'out':'in')}
+  const p=B.prog,m=B.mode;
+  const vol=m==='in'?ease(p):m==='out'?1-ease(p):0;
+  const palv=p<1?(m==='in'?-1:1)*Math.sin(Math.PI*p):0,ppl=-4-2*vol;
+  const ye=236+14*vol,c=196+34*vol,k=0.9+0.14*vol;
+  $('#dia').setAttribute('d',`M52 ${ye}Q160 ${c} 268 ${ye}`);
+  $('#lungs').setAttribute('transform',`translate(160 96) scale(${k}) translate(-160 -96)`);
+  $('#ribs').setAttribute('transform',`translate(160 100) scale(${1+0.07*vol} ${1+0.03*vol}) translate(-160 -${100+3*vol})`);
+  $('#diaT').setAttribute('y',ye+28);
+  B.off+=dt*0.0009*-palv;
+  dots.forEach((d,i)=>{d.setAttribute('cy',20+frac(i/4+B.off)*66);d.setAttribute('opacity',Math.min(1,Math.abs(palv)*1.6))});
+  $('#rAlv').textContent=sign(palv);$('#rPl').textContent='−'+Math.abs(ppl).toFixed(1);
+  const f=$('#flow');
+  if(palv<-0.05){f.textContent='↓ Air flows in';f.style.color='var(--s)'}
+  else if(palv>0.05){f.textContent='↑ Air flows out';f.style.color='var(--s)'}
+  else{f.textContent='No air flow';f.style.color='var(--mute)'}
+  [...stepsEl.children].forEach((li,i)=>li.classList.toggle('lit',m&&(p>=1||p*6>i)));
+}
+renderSteps('in');
+$('#bIn').onclick=()=>{B.auto=false;$('#bAuto').setAttribute('aria-pressed',false);start('in')};
+$('#bOut').onclick=()=>{B.auto=false;$('#bAuto').setAttribute('aria-pressed',false);start('out')};
+$('#bAuto').onclick=()=>{B.auto=!B.auto;$('#bAuto').setAttribute('aria-pressed',B.auto);if(B.auto){B.wait=0;$('#bIn').setAttribute('aria-pressed',false);$('#bOut').setAttribute('aria-pressed',false)}};
+
+/* why divide by R */
+const swA=[...Array(9)].map((_,i)=>mk('circle',{r:3.5,cy:30+((i*5)%7)/6*24},$('#swD'))),swB=[...Array(4)].map(()=>mk('circle',{r:3,cy:117},$('#swD')));let swT=0;
+function drawSw(dt){swT+=dt/1000;swA.forEach((c,i)=>c.setAttribute('cx',frac(i/9+swT*.5)*320));swB.forEach((c,i)=>c.setAttribute('cx',frac(i/4+swT*.07)*320))}
+
+/* airway radius */
+const pts=[...Array(12)].map((_,i)=>({e:mk('circle',{r:3.5},$('#pts')),ph:i/12,o:((i*37)%11)/11-0.5}));
+let rad=1,tubeT=0,radT=null,mucT=0,muc=0;
+const mucs=[...Array(10)].map((_,i)=>mk('ellipse',{cx:16+i*32,rx:9+(i%3)*3,ry:5},$('#muc')));
+const RT={'100':'β2 receptors: smooth muscle relaxes, less mucus → airway opens','55':'M3 receptors: smooth muscle constricts, more mucus → airway narrows','45':'Histamine, thromboxane A2, prostaglandin F2, leukotrienes → bronchioles constrict'};
+function setRad(){rad=Math.round($('#rng').value/5)*5/100;setRadF()}
+function setRadF(){const q=Math.pow(rad,4),R=1/q;
+  const fmt=v=>v>=10?Math.round(v):(Math.round(v*10)/10);
+  $('#vR').textContent='× '+rad.toFixed(2).replace(/0$/,'');
+  $('#vRaw').textContent='× '+fmt(R);$('#vQ').textContent=q===1?'× 1':'÷ '+fmt(R);
+  const h=80*rad;$('#lumen').setAttribute('y',55-h/2);$('#lumen').setAttribute('height',h)}
+$('#rng').oninput=()=>{radT=null;mucT=0;$$('#rawB button').forEach(b=>b.setAttribute('aria-pressed',false));$('#rawT').textContent='Drag the slider or tap a button';setRad()};setRad();
+$$('#rawB button').forEach(b=>b.onclick=()=>{radT=+b.dataset.r;mucT=+b.dataset.mc;$$('#rawB button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rawT').textContent=RT[b.dataset.r];
+  if(reduce){$('#rng').value=radT;radT=null;muc=mucT;setRad();drawTube(0)}});
+function drawTube(dt){if(radT!==null){const c=+$('#rng').value,n=c+(radT-c)*Math.min(1,dt*.004);if(Math.abs(radT-n)<.4){$('#rng').value=radT;radT=null}else $('#rng').value=n;rad=$('#rng').value/100;setRadF()}
+  muc+=(mucT-muc)*Math.min(1,dt*.004);$('#muc').setAttribute('opacity',muc.toFixed(2));
+  tubeT+=dt*0.00035*Math.max(0.03,Math.pow(rad,4));const h=80*rad;
+  pts.forEach(p=>{p.e.setAttribute('cx',frac(p.ph+tubeT)*320);p.e.setAttribute('cy',55+p.o*(h-12))});
+  mucs.forEach((e,i)=>e.setAttribute('cy',i%2?55-h/2+3:55+h/2-3))}
+
+/* muscles */
+const MS={qi:{t:'Quiet inspiration',a:['dia','ic'],l:'Diaphragm + External intercostals',amp:.55,k:'in'},
+fi:{t:'Forceful inspiration',a:['dia','ic','scm'],l:'Diaphragm + External intercostals + Sternocleidomastoid, Scalenes, Pectoralis minor',amp:1,k:'in'},
+qe:{t:'Quiet expiration',a:[],l:'No muscles working: elastic recoil of lungs, rib cage and diaphragm',amp:.55,k:'rec'},
+fe:{t:'Forceful expiration',a:['ic','abs'],l:'Internal intercostals + Abdominals + Quadratus lumborum',amp:.6,k:'out'}};
+let msM='qi',msP=0;
+(function(){const g=$('#msR');
+  for(let i=0;i<6;i++){const y=113+i*18,x=71.5-i*5;
+    mk('path',{class:'mu','data-mu':'ic','stroke-width':5,d:`M155 ${y+8}C130 ${y-8} ${x+14} ${y-8} ${x} ${y+14}M165 ${y+8}C190 ${y-8} ${306-x} ${y-8} ${320-x} ${y+14}`},g)}
+  for(let i=0;i<7;i++){const y=104+i*18,x=74-i*5;
+    mk('path',{fill:'none',stroke:'#cdb892','stroke-width':4.5,'stroke-linecap':'round',d:`M155 ${y+8}C130 ${y-8} ${x+14} ${y-8} ${x} ${y+14}M165 ${y+8}C190 ${y-8} ${306-x} ${y-8} ${320-x} ${y+14}`},g)}
+  mk('path',{d:'M160 108V222',stroke:'#cdb892','stroke-width':9,'stroke-linecap':'round'},g)})();
+function setMs(k){msM=k;msP=0;$('#msT').textContent=MS[k].t;$('#msL2').textContent=MS[k].l;
+  $$('.mg .card').forEach(c=>c.classList.toggle('on',c.dataset.m===k))}
+$$('.mg .card').forEach(c=>{c.onclick=()=>setMs(c.dataset.m);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMs(c.dataset.m)}}});
+function drawMs(dt){msP=(msP+dt/3400)%1;const m=MS[msM];let v,act;
+  if(reduce){v=0;act=true}
+  else if(m.k==='in'){v=m.amp*Math.sin(Math.PI*msP);act=msP<.5}
+  else if(m.k==='rec'){v=m.amp*(1-ease(Math.min(1,msP*1.5)));act=false}
+  else{v=-m.amp*Math.sin(Math.PI*msP);act=msP<.5}
+  $('#msLg').setAttribute('transform',`translate(160 96) scale(${.9+.14*v}) translate(-160 -96)`);
+  $('#msR').setAttribute('transform',`translate(160 100) scale(${1+.08*v} ${1+.03*v}) translate(-160 -${100+4*v})`);
+  $('#msD').setAttribute('d',`M52 ${238+14*v}Q160 ${198+34*v} 268 ${238+14*v}`);
+  const sq=m.a.includes('abs')&&act?Math.sin(Math.PI*msP*2):0;
+  $('#msA').setAttribute('transform',`translate(160 0) scale(${1-.12*sq} 1) translate(-160 0)`);
+  $$('#ms .mu').forEach(e=>e.classList.toggle('on',act&&m.a.includes(e.dataset.mu)))}
+setMs('qi');
+
+/* pneumothorax */
+$('#bPx').onclick=e=>{const on=$('#pl').classList.toggle('px');e.currentTarget.setAttribute('aria-pressed',on);
+  $('#plR').innerHTML=on?'P<sub>pl</sub> = P<sub>atm</sub>':'P<sub>pl</sub> ≈ −3 cm H<sub>2</sub>O';
+  $('#plT').innerHTML=on?'دخل هوا من الجرح وراح الشد: الرئة طاحت والقفص كبر شوي. الرئة الثانية سليمة.':'هذا الوضع آخر الزفير الهادي، عند <span class="en">FRC</span>'};
+
+/* quiz */
+$$('#quiz button').forEach(b=>b.onclick=()=>{b.classList.add(b.dataset.a==='1'?'ok':'no');$('#quizT').hidden=false});
+
+/* compliance chart */
+const tk=$('#tk');
+[0,10,20,30,40].forEach(v=>{mk('text',{x:50+v*6.25,y:214,'text-anchor':'middle'},tk).textContent=v});
+[0,1,2,3,4,5].forEach(v=>{mk('text',{x:42,y:203-v*36,'text-anchor':'end'},tk).textContent=v});
+const CV={e:['↑ Compliance','رئة رخوة تنتفخ بسهولة بس ما ترجع، الهوا ينحبس فيها. <span class="en">Obstructive, air trapping</span>'],
+n:['Normal','الرئة الطبيعية.'],
+f:['↓ Compliance','رئة قاسية <span class="en">(stiff lung)</span> تبي ضغط واجد عشان تنتفخ شوي. <span class="en">Restrictive</span>']};
+function setCv(k){cvK=k;$$('#cv path[data-k]').forEach(p=>p.classList.toggle('on',p.dataset.k===k));
+  $$('#cvB button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('#cvT').innerHTML='<div class="f" style="font-size:18px">'+CV[k][0]+'</div><p class="mute">'+CV[k][1]+'</p>'}
+$$('#cvB button').forEach(b=>b.onclick=()=>setCv(b.dataset.k));
+const BZ={e:[50,200,70,70,144,42],n:[50,200,110,80,256,60],f:[56,200,150,120,300,115]};let cvK='n',cvPh=0;
+function drawCv(dt){cvPh=(cvPh+dt/5200)%1;const P=reduce?10:7+7*Math.sin(cvPh*Math.PI*2-Math.PI/2),px=50+P*6.25,b=BZ[cvK];
+  let lo=0,hi=1;for(let i=0;i<22;i++){const t=(lo+hi)/2,x=(1-t)*(1-t)*b[0]+2*t*(1-t)*b[2]+t*t*b[4];if(x<px)lo=t;else hi=t}
+  const t=px<=b[0]?0:lo,y=(1-t)*(1-t)*b[1]+2*t*(1-t)*b[3]+t*t*b[5],V=(200-y)/36;
+  $('#cvD').setAttribute('cx',px);$('#cvD').setAttribute('cy',y);
+  $('#cvG').setAttribute('d',`M${px} 200V${y}H50`);
+  $('#cvLg').setAttribute('transform',`translate(268 166) scale(${.13+.055*V}) translate(-160 -158)`);
+  $('#cvP').textContent=P.toFixed(0);$('#cvV').textContent=V.toFixed(1)}
+setCv('n');
+
+/* surfactant */
+for(let i=0;i<14;i++){const a=i/14*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
+  mk('line',{x1:120+c*66,y1:100+s*66,x2:120+c*50,y2:100+s*50,style:'stroke:var(--s)','stroke-width':3,'stroke-linecap':'round'},$('#mol'));
+  mk('circle',{cx:120+c*72,cy:100+s*72,r:5,style:'fill:var(--s)'},$('#mol'))}
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.5,c=Math.cos(a),s=Math.sin(a);
+  mk('path',{d:`M${120+c*62} ${100+s*62}L${120+c*36} ${100+s*36}`},$('#pull'))}
+$$('#alB button').forEach(b=>b.onclick=()=>{const s=b.dataset.s;$('#al').setAttribute('class',s);
+  $$('#alB button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#alT').textContent=s==='yes'?'Open':'High surface tension → Collapsed';
+  $('#alT').style.color='var(--s)'});
+
+$('#vb').onclick=()=>{$('#vm').classList.add('on');const p=$('#vv').play();if(p&&p.catch)p.catch(()=>{})};
+const vClose=()=>{$('#vv').pause();$('#vm').classList.remove('on')};$('#vx').onclick=vClose;$('#vm').onclick=e=>{if(e.target.id==='vm')vClose()};
+let last=performance.now();
+function loop(t){const dt=Math.min(60,t-last);last=t;drawBreath(dt);if(!reduce)drawTube(dt);drawMs(dt);drawCv(dt);if(!reduce)drawSw(dt);requestAnimationFrame(loop)}
+drawTube(0);drawSw(0);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

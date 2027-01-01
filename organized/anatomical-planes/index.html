@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomical planes and terminologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one calm column, each idea = one card with a drawing you can play with */
+:root{--bg:#f1f6fa;--card:#fff;--ink:#15263b;--mute:#5b6e85;--line:#d9e3ec;--lung:#ea6f8e;--lungsoft:#fde3ea;--air:#2783d6;--airsoft:#dcecfb;--bone:#c9b79a;--ok:#1c9a69;--bad:#d4435b;--warm:#e99a22;--disp:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 10px 56px;display:flex;flex-direction:column;gap:22px}
+section{scroll-margin-top:60px;display:flex;flex-direction:column;gap:12px;border:2.5px solid var(--s);border-radius:26px;overflow:hidden;padding:0 10px 16px;box-shadow:0 7px 0 var(--s);background:color-mix(in srgb,var(--s) 9%,var(--card))}
+.k0{--s:#ef5d78}.k1{--s:#3b86ee}.k2{--s:#12a87a}.k3{--s:#ee8420}.k4{--s:#8767ee}.k5{--s:#0fa3b5}.k6{--s:#d9539f}.k7{--s:#7c9a1e}.k8{--s:#a9683a}.k9{--s:#4b57d1}.k10{--s:#c79a10}.k11{--s:#2aa3dc}.k12{--s:#c2384f}.ks{--s:#44597a}
+.sh{direction:ltr;display:flex;align-items:center;gap:10px;margin:0 -10px;padding:11px 14px;background:var(--s);color:#fff}
+.sh i{margin-left:auto;font-style:normal;font-size:24px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--s);display:grid;place-items:center;font:800 18px var(--disp)}
+h2{font:600 19px/1.3 var(--body);margin:0;text-wrap:balance}.lead{font:800 23px/1.5 var(--disp);text-wrap:balance}.lead span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--s) 32%,transparent) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.f{direction:ltr;text-align:center;font:600 22px/1.4 var(--body);color:var(--s);margin:4px 0;font-variant-numeric:tabular-nums}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--s);border-color:var(--s);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}svg text{font-family:var(--body);fill:var(--ink)}
+.chain{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr span{padding:0 6px}
+.st{direction:ltr;display:grid;gap:6px}.st div{background:var(--bg);border-radius:12px;padding:6px 12px;font-size:14px}.st b{display:block}.st span{color:var(--mute)}
+.chain span{background:var(--bg);border-radius:10px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;padding:26px 16px 24px;text-align:center}
+header h1{position:relative;font:800 42px/1.15 var(--disp);margin:0}
+header .en{position:relative;color:var(--mute);font-size:17px}
+header svg{position:relative;width:96px;margin:0 auto 4px;animation:puff 4s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+#vb{position:relative;margin-top:14px;font:700 17px var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:11px 24px;cursor:pointer;direction:ltr}
+#vm{position:fixed;inset:0;z-index:50;background:rgb(8 14 24/.88);display:none;place-items:center;padding:14px}
+#vm.on{display:grid}#vm video{max-width:100%;max-height:86vh;border-radius:18px;background:#000}
+#vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#15263b;font:700 22px var(--body);cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{direction:ltr;max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+nav a{flex:none;font:600 13px var(--body);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.big{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.big span{flex:none;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:6px 10px;color:var(--mute);background:var(--card)}
+.big span b{color:var(--air)}.big .on{background:var(--air);border-color:var(--air);color:#fff}.big .on b{color:#fff}
+</style>
+<style>
+.bk{z-index:2;position:absolute;left:14px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink);text-decoration:none}
+header h1{font:800 30px/1.25 var(--disp);direction:ltr;padding:0 44px;text-wrap:balance}
+.map{direction:ltr;display:grid;gap:8px;text-align:center}
+.map .top{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 18px/1.4 var(--body)}
+.map .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map .bx{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
+.map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 20px/1.25 var(--disp);color:var(--s)}
+.map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.tb{overflow-x:auto;direction:ltr}table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+#pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
+.hd{direction:ltr;text-align:left;font-weight:600}
+.ph{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.cap{direction:ltr;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.bigt{direction:ltr;text-align:center;font:800 21px/1.3 var(--disp);color:var(--s);min-height:28px}
+svg{direction:ltr}.btns{direction:ltr}
+.def{direction:ltr;text-align:center;font-size:15px;font-weight:600;min-height:46px}
+.eg{direction:ltr;text-align:center;font-size:14px;color:var(--mute);min-height:22px}
+.btn{font-size:14px;padding:7px 13px}
+.stage{display:grid;place-items:center}.stage svg{max-width:300px}
+.leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+</style>
+<header>
+  <a class="bk" href="../../#anatomy-planes-terminologies" aria-label="Back">←</a>
+  <h1>Anatomical planes and terminologies</h1>
+</header>
+<nav><div>
+  <a href="#pic" class="k0">Overview</a><a href="#reg" class="k1">Regions</a><a href="#org" class="k2">Organization</a><a href="#pln" class="k3">Planes</a><a href="#pos" class="k4">Position</a><a href="#mov" class="k5">Movement</a><a href="#tis" class="k6">Tissues</a><a href="#epi" class="k7">Epithelium</a><a href="#sum" class="ks">Summary</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="pic" class="k0">
+  <header class="sh"><h2>The lecture in one picture</h2><i>🗺️</i></header>
+  <p>المحاضرة تعلمك لغة الـ <span class="en">anatomy</span>: شلون نوصف الجسم.</p>
+  <p>وين الشيء بالجسم، بأي اتجاه، وشلون يتحرك.</p>
+  <p>وبالآخر: الجسم مصنوع من شنو، يعني الـ <span class="en">tissues</span></p>
+  <div class="card map">
+    <div class="top">How do we describe the human body?</div>
+    <div class="row">
+      <div class="bx"><h3><b>Where?</b>parts and layers</h3><div class="n">Regions of the body</div><div class="n">Skin, superficial fascia, deep fascia</div></div>
+      <div class="bx"><h3><b>How to cut it?</b>planes</h3><div class="n">Median, sagittal</div><div class="n">Coronal, transverse</div></div>
+    </div>
+    <div class="row">
+      <div class="bx"><h3><b>Which direction?</b>position terms</h3><div class="n">Superior, inferior</div><div class="n">Medial, lateral</div><div class="n">Proximal, distal</div></div>
+      <div class="bx"><h3><b>How does it move?</b>movement terms</h3><div class="n">Flexion, extension</div><div class="n">Abduction, adduction</div><div class="n">Rotation</div></div>
+    </div>
+    <div class="bx"><h3><b>What is it made of?</b>4 tissues</h3><div class="n">Epithelial · Connective · Muscular · Nervous</div></div>
+  </div>
+  <p class="hd">Lecture sections</p>
+  <div class="card tb"><table>
+    <tr><td><a href="#reg">Regions</a></td><td>أجزاء الجسم الرئيسية وشنو داخلها</td></tr>
+    <tr><td><a href="#org">Organization</a></td><td>طبقات الجسم من الـ <span class="en">skin</span> لداخل</td></tr>
+    <tr><td><a href="#pln">Planes</a></td><td>المستويات اللي نقطع فيها الجسم</td></tr>
+    <tr><td><a href="#pos">Position</a></td><td>مصطلحات المكان والاتجاه</td></tr>
+    <tr><td><a href="#mov">Movement</a></td><td>مصطلحات الحركة</td></tr>
+    <tr><td><a href="#tis">Tissues</a></td><td>أنواع الـ <span class="en">tissues</span> الأربعة</td></tr>
+    <tr><td><a href="#epi">Epithelium</a></td><td>أنواع الـ <span class="en">epithelial tissue</span> ووظايفها</td></tr>
+  </table></div>
+</section>
+
+<section id="reg" class="k1">
+  <header class="sh"><b>1</b><h2>Regions of the human body</h2><i>🧍</i></header>
+  <p class="lead"><span>الجسم مقسوم 8 أجزاء رئيسية</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Major parts of the body</p>
+    <img class="ph" src="img/regions.webp" alt="Anterior and posterior views of the body with its major parts coloured" width="560" height="640">
+    <div class="leg">
+      <span><i style="background:#f6e58a"></i>Head</span><span><i style="background:#f3b98f"></i>Neck</span><span><i style="background:#dfb3d6"></i>Thorax</span><span><i style="background:#cfe3a4"></i>Abdomen</span>
+      <span><i style="background:#9bc7a3"></i>Pelvis / perineum</span><span><i style="background:#b6a9d8"></i>Back</span><span><i style="background:#8fc3dd"></i>Upper limb</span><span><i style="background:#f4a7b0"></i>Lower limb</span>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">What is inside each region? Tap one</p>
+    <div class="btns" id="regB">
+      <button class="btn" data-k="headneck" aria-pressed="true">Head and neck</button>
+      <button class="btn" data-k="thorax" aria-pressed="false">Thorax and abdomen</button>
+      <button class="btn" data-k="male" aria-pressed="false">Male pelvis</button>
+      <button class="btn" data-k="female" aria-pressed="false">Female pelvis</button>
+    </div>
+    <img class="ph" id="regI" src="img/headneck.webp" alt="Structures in the head and neck region" width="1235" height="700">
+    <div class="chain" id="regL"></div>
+  </div>
+</section>
+
+<section id="org" class="k2">
+  <header class="sh"><b>2</b><h2>Organization of the human body</h2><i>🧅</i></header>
+  <p class="lead"><span>الجسم طبقات مثل البصلة</span></p>
+  <p>من برا لداخل: الـ <span class="en">skin</span>، تحته الـ <span class="en">superficial fascia</span>، وتحتها الـ <span class="en">deep fascia</span> اللي تغلف كل الـ <span class="en">deep structures</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Layers from the surface inward</p>
+    <div class="stage"><svg id="lay" viewBox="0 0 320 250" role="img" aria-label="Layers of the body from skin to bone"></svg></div>
+    <div class="bigt" id="layT">Skin</div>
+    <div class="def" id="layD"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Deep fascia divides the region into compartments</p>
+    <img class="ph" src="img/leg.webp" alt="Cross section of the right leg showing compartments made by deep fascia" width="870" height="583">
+    <p class="mute">الـ <span class="en">deep fascia</span> تغلف كل الـ <span class="en">deep structures</span> وتقسم المنطقة إلى <span class="en">compartments</span></p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Same layers in the hand</p>
+    <img class="ph" src="img/hand.webp" alt="Skin, subcutaneous tissue, skin ligaments and deep fascia in the hand" width="1140" height="587">
+    <div class="st">
+      <div><b>Dorsum of hand</b><span>loose skin, subcutaneous tissue scant and loose, skin ligaments long and sparse</span></div>
+      <div><b>Palm</b><span>subcutaneous tissue relatively abundant and tightly confined, skin ligaments short, stout and abundant</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pln" class="k3">
+  <header class="sh"><b>3</b><h2>Anatomical planes</h2><i>🔪</i></header>
+  <p class="lead"><span>مستويات وهمية نقطع فيها الجسم</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Planes of the body. Tap one</p>
+    <div class="btns" id="plnB">
+      <button class="btn" data-k="med" aria-pressed="true">Median</button>
+      <button class="btn" data-k="sag" aria-pressed="false">Sagittal</button>
+      <button class="btn" data-k="cor" aria-pressed="false">Coronal</button>
+      <button class="btn" data-k="tra" aria-pressed="false">Transverse</button>
+    </div>
+    <div class="stage"><svg id="plnS" viewBox="0 0 400 607" style="max-width:250px" role="img" aria-label="Body with the chosen plane drawn on it">
+      <image href="img/body.webp" x="67" y="0" width="265" height="607"/>
+      <rect id="plnR" x="60" y="6" width="280" height="596" rx="10" style="fill:var(--s)" opacity="0"/>
+      <line id="plnM" x1="200" y1="0" x2="200" y2="607" stroke-width="3" stroke-dasharray="8 7" style="stroke:var(--s)" opacity=".5"/>
+      <line id="plnL" stroke-width="6" stroke-linecap="round" style="stroke:var(--s)"/>
+    </svg></div>
+    <div class="bigt" id="plnT"></div>
+    <div class="def" id="plnD"></div>
+    <img class="ph" id="plnI" src="img/planeA.webp" alt="" width="340" height="585" style="max-width:260px;margin:0 auto">
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Planes of sections of the body parts. Tap one</p>
+    <div class="btns" id="secB">
+      <button class="btn" data-k="lon" aria-pressed="true">Longitudinal</button>
+      <button class="btn" data-k="trs" aria-pressed="false">Transverse</button>
+      <button class="btn" data-k="obl" aria-pressed="false">Oblique</button>
+    </div>
+    <div class="stage"><svg id="secS" viewBox="0 0 320 130" style="max-width:340px" role="img" aria-label="A limb being cut and the shape of the cut surface">
+      <rect x="10" y="40" width="190" height="50" rx="25" fill="#f0c7a8" stroke="#c98f68" stroke-width="2"/>
+      <line id="secL" stroke-width="4" stroke-linecap="round" style="stroke:var(--s)"/>
+      <path d="M210 65h22" stroke="var(--mute)" stroke-width="3" marker-end="url(#am)"/>
+      <ellipse id="secF" cx="276" cy="65" fill="#e9a08f" stroke="#c98f68" stroke-width="2"/>
+      <ellipse id="secO" cx="276" cy="65" fill="#faf1dd" stroke="#c9b79a" stroke-width="1.5"/>
+      <defs><marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+    </svg></div>
+    <div class="bigt" id="secT"></div>
+    <div class="def" id="secD"></div>
+    <img class="ph" id="secI" src="img/secA.webp" alt="" width="435" height="560" style="max-width:260px;margin:0 auto">
+  </div>
+</section>
+
+<section id="pos" class="k4">
+  <header class="sh"><b>4</b><h2>Terms of position</h2><i>🧭</i></header>
+  <p class="lead"><span>كل مصطلح له عكسه، احفظيهم أزواج</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Tap a pair</p>
+    <div class="btns" id="posB">
+      <button class="btn" data-k="si" aria-pressed="true">Superior / Inferior</button>
+      <button class="btn" data-k="ml" aria-pressed="false">Medial / Lateral</button>
+      <button class="btn" data-k="ap" aria-pressed="false">Anterior / Posterior</button>
+      <button class="btn" data-k="pd" aria-pressed="false">Proximal / Distal</button>
+      <button class="btn" data-k="sd" aria-pressed="false">Superficial / Deep</button>
+      <button class="btn" data-k="hf" aria-pressed="false">Palmar / Plantar / Dorsal</button>
+    </div>
+    <div class="stage" id="posS"></div>
+    <div class="st" id="posL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">All the terms on one body (from the lecture)</p>
+    <img class="ph" src="img/terms.webp" alt="Body in anatomical position with all the terms of position" width="620" height="800">
+  </div>
+</section>
+
+<section id="mov" class="k5">
+  <header class="sh"><b>5</b><h2>Terms of movement</h2><i>🤸</i></header>
+  <p class="lead"><span>كل حركة لها اسم، وعكسها له اسم</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Tap a movement</p>
+    <div class="btns" id="movB"></div>
+    <div class="stage"><svg id="movS" viewBox="0 0 300 220" role="img" aria-label="Animated model of the chosen movement"></svg></div>
+    <div class="bigt" id="movT"></div>
+    <div class="def" id="movD"></div>
+    <div class="eg" id="movE"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Also in the lecture's pictures</p>
+    <div class="st">
+      <div><b>Dorsiflexion / Plantarflexion</b><span>of the foot at the ankle joint</span></div>
+      <div><b>Opposition / Reposition</b><span>of the thumb and little finger</span></div>
+      <div><b>Protrusion / Retrusion</b><span>of the jaw at the temporomandibular joints</span></div>
+      <div><b>Lateral bending</b><span>lateral flexion of the trunk</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The movements on the body (from the lecture)</p>
+    <img class="ph" src="img/mov1.webp" alt="Flexion, extension, opposition, pronation, supination and abduction of the limbs" width="550" height="730">
+    <img class="ph" src="img/mov2.webp" alt="Abduction, rotation, circumduction, inversion, eversion, elevation, depression, protrusion and protraction" width="695" height="783">
+  </div>
+</section>
+
+<section id="tis" class="k6">
+  <header class="sh"><b>6</b><h2>Tissues of the body</h2><i>🧩</i></header>
+  <p class="lead"><span>الجسم كله مصنوع من 4 أنواع tissues</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The 4 tissues, what each is for, and examples</p>
+    <div class="st">
+      <div><b>Epithelial tissue: for protection</b><span>Lining and covering epithelium. Most extensive tissue.</span><span style="display:block">e.g. skin, lining of stomach</span></div>
+      <div><b>Connective tissue: for support</b><span>Connects or binds the organs. Loose and dense connective tissue.</span><span style="display:block">Bone, cartilage, blood</span></div>
+      <div><b>Muscular tissue: for movement</b><span>Skeletal: most of the muscles in the body.</span><span style="display:block">Cardiac: e.g. in heart.</span><span style="display:block">Smooth muscle: in small intestine, stomach.</span></div>
+      <div><b>Nervous tissue: for control</b><span>Neurons and neuroglia cells (astrocytes, microglia and oligodendroglia).</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">One word for each</p>
+    <div class="st">
+      <div><b>Epithelial</b><span>Protection</span></div><div><b>Connective</b><span>Support</span></div><div><b>Muscular</b><span>Movement</span></div><div><b>Nervous</b><span>Control</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="epi" class="k7">
+  <header class="sh"><b>7</b><h2>Epithelial tissue</h2><i>🧱</i></header>
+  <p class="lead"><span>اسمه يقول لك شكله: كم طبقة وشكل الخلية</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">How the name is built</p>
+    <div class="st">
+      <div><b>Simple</b><span>one layer of cells</span></div>
+      <div><b>Stratified</b><span>more than one layer of cells</span></div>
+      <div><b>Squamous</b><span>flat cells</span></div>
+      <div><b>Cuboidal</b><span>cube-shaped cells</span></div>
+      <div><b>Columnar</b><span>rectangular (tall) cells</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 8 types. Tap one</p>
+    <div class="btns" id="epiB"></div>
+    <div class="stage"><svg id="epiS" viewBox="0 0 300 170" style="max-width:360px" role="img" aria-label="Drawing of the chosen epithelium"></svg></div>
+    <div class="bigt" id="epiT"></div>
+    <div class="st" id="epiL"></div>
+  </div>
+  <div class="card tb"><table>
+    <tr><th>Epithelium</th><th>Location</th><th>Function</th></tr>
+    <tbody id="epiTb"></tbody>
+  </table></div>
+</section>
+
+<section id="sum" class="ks">
+  <header class="sh"><h2>Summary</h2><i>⭐</i></header>
+  <div class="card tb"><table>
+    <tr><th>Plane</th><th>What it is</th></tr>
+    <tr><td>Median (mid sagittal)</td><td>Vertical, through the midline of the body</td></tr>
+    <tr><td>Sagittal</td><td>Vertical, parallel to the midline of the body</td></tr>
+    <tr><td>Coronal / frontal</td><td>Vertical, perpendicular to the median plane</td></tr>
+    <tr><td>Transverse / horizontal</td><td>Parallel to the ground, passes across the body</td></tr>
+  </table></div>
+  <div class="card tb"><table>
+    <tr><th>Term</th><th>Opposite</th></tr>
+    <tr><td>Superior (cranial)</td><td>Inferior (caudal)</td></tr>
+    <tr><td>Anterior (ventral)</td><td>Posterior (dorsal)</td></tr>
+    <tr><td>Medial</td><td>Lateral</td></tr>
+    <tr><td>Proximal</td><td>Distal</td></tr>
+    <tr><td>Superficial</td><td>Deep</td></tr>
+    <tr><td>Flexion</td><td>Extension</td></tr>
+    <tr><td>Adduction</td><td>Abduction</td></tr>
+    <tr><td>Medial rotation</td><td>Lateral rotation</td></tr>
+    <tr><td>Pronation</td><td>Supination</td></tr>
+    <tr><td>Inversion</td><td>Eversion</td></tr>
+    <tr><td>Elevation</td><td>Depression</td></tr>
+    <tr><td>Protraction</td><td>Retraction</td></tr>
+  </table></div>
+  <div class="card tb"><table>
+    <tr><th>Tissue</th><th>For</th></tr>
+    <tr><td>Epithelial</td><td>Protection</td></tr><tr><td>Connective</td><td>Support</td></tr><tr><td>Muscular</td><td>Movement</td></tr><tr><td>Nervous</td><td>Control</td></tr>
+  </table></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const lerp=(a,b,u)=>a+(b-a)*u;
+const chips=(sel,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.k)});
+const rows=a=>a.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+let T=0;
+
+/* regions */
+const REG={headneck:['Structures in the head and neck region',1235,700,['Cerebrum','Brain stem','Nasal septum','Tongue in the oral cavity','Pharynx','Larynx','Esophagus','Spinal cord','Trachea']],
+thorax:['Structures in the thorax and abdomen region',1460,755,['Thyroid gland','Lungs','Heart','Diaphragm','Liver','Spleen','Stomach','Small intestine','Large intestine','Urinary bladder','Ovary','Uterus','Testis']],
+male:['Structures in male pelvis and perineal region',1495,633,['Urinary bladder','Ureter','Urethra','Prostate gland','Seminal vesicle','Ejaculatory duct','Ductus deferens','Bulbourethral gland','Testis','Epididymis','Scrotum','Penis','Rectum','Anus']],
+female:['Structures in female pelvis and perineal region',1570,715,['Ovary','Uterine (fallopian) tube','Uterus','Cervix','Vagina','Bladder','Ureter','Rectum','Perineum','Pelvic floor muscles']]};
+function setReg(k){const r=REG[k],i=$('#regI');i.src='img/'+k+'.webp';i.alt=r[0];i.width=r[1];i.height=r[2];$('#regL').innerHTML=r[3].map(x=>`<span>${x}</span>`).join('')}
+chips('#regB',setReg);setReg('headneck');
+
+/* layers */
+const LAY=[['Skin','Covers the human body.'],['Superficial fascia','Underneath the skin. Also called subcutaneous tissue.'],['Deep fascia','Deep to the superficial fascia. Envelopes all deep structures.'],['Deep structures','Muscles and bones, divided into compartments by the deep fascia.']];
+function layers(svg,labels){let h='<rect x="40" y="20" width="200" height="24" fill="#f0c7a8"/><rect x="40" y="44" width="200" height="50" fill="#f6dc7a"/>';
+  for(let i=0;i<22;i++)h+=`<circle cx="${50+(i%11)*18}" cy="${58+Math.floor(i/11)*22+(i%2)*5}" r="7" fill="#fbeaa6" stroke="#e5c65a"/>`;
+  h+='<rect x="40" y="106" width="200" height="104" fill="#d9776f"/><rect x="40" y="94" width="200" height="12" fill="#c6d0da"/><path d="M104 106V210M176 106V210" stroke="#c6d0da" stroke-width="8"/>';
+  h+='<ellipse cx="140" cy="170" rx="24" ry="28" fill="#f4ead2" stroke="#c9b79a" stroke-width="2"/><rect x="40" y="20" width="200" height="190" fill="none" stroke="#b79f76" stroke-width="1.5"/>';
+  h+='<rect class="hl" x="36" width="208" fill="none" stroke-width="4" rx="4" style="stroke:var(--s)"/><circle class="pr" cx="22" r="8" style="fill:var(--s)"/>';
+  labels.forEach(l=>h+=`<text x="250" y="${l[1]}" font-size="11" font-weight="600">${l[0]}</text>`);svg.innerHTML=h}
+const LY=[[20,24],[44,50],[94,12],[106,104]];
+layers($('#lay'),[['Skin',36],['Superficial',66],['fascia',79],['Deep fascia',104],['Muscle',140],['Bone',174]]);
+function drawLay(){const i=reduce?0:Math.floor(T/2.4)%4,b=LY[i];const hl=$('#lay .hl');hl.setAttribute('y',b[0]-2);hl.setAttribute('height',b[1]+4);$('#lay .pr').setAttribute('cy',b[0]+b[1]/2);
+  if($('#layT').textContent!==LAY[i][0]){$('#layT').textContent=LAY[i][0];$('#layD').textContent=LAY[i][1]}}
+
+/* planes */
+const PLN={med:['Median plane (mid sagittal plane)','Vertical plane that passes through the midline of the body.','يقسم الجسم يمين ويسار من النص بالضبط','planeA',340,'Median and sagittal planes'],
+sag:['Sagittal plane','Vertical plane that passes parallel to the midline of the body.','يوازي الـ median plane، على يمينه أو يساره','planeA',340,'Median and sagittal planes'],
+cor:['Coronal / frontal plane','Vertical plane perpendicular to the median plane.','يقسم الجسم قدام وورا','planeB',310,'Frontal (coronal) plane'],
+tra:['Transverse / horizontal plane','Plane parallel to the ground, that passes across the body.','يقسم الجسم فوق وتحت','planeC',335,'Transverse (axial) plane']};
+let plnK='med';
+function setPln(k){plnK=k;const p=PLN[k];$('#plnT').textContent=p[0];$('#plnD').innerHTML=p[1]+'<div class="mute" style="direction:rtl;font-weight:400">'+p[2]+'</div>';const i=$('#plnI');i.src='img/'+p[3]+'.webp';i.width=p[4];i.alt=p[5]}
+chips('#plnB',setPln);setPln('med');
+function drawPln(){const L=$('#plnL'),R=$('#plnR'),s=Math.sin(T*1.1);R.setAttribute('opacity',plnK==='cor'?.22+.1*s:0);L.setAttribute('opacity',plnK==='cor'?0:1);$('#plnM').setAttribute('opacity',plnK==='sag'?.55:0);
+  if(plnK==='tra'){const y=303+230*s;L.setAttribute('x1',50);L.setAttribute('x2',350);L.setAttribute('y1',y);L.setAttribute('y2',y)}
+  else{const x=plnK==='sag'?200+(s>0?1:-1)*(25+55*Math.abs(s)):200;L.setAttribute('x1',x);L.setAttribute('x2',x);L.setAttribute('y1',4);L.setAttribute('y2',603)}}
+
+/* sections */
+const SEC={lon:['Longitudinal section','Section along the length of the organ or part of the body.','secA',435,[14,65,196,65],[40,13,30,4]],
+trs:['Transverse section','Section across the long axis of the organ or part of the body.','secB',350,[105,30,105,100],[24,24,8,8]],
+obl:['Oblique section','Section oblique to long axis of the organ.','secC',430,[82,100,128,30],[36,23,12,8]]};
+let secK='lon';
+function setSec(k){secK=k;const s=SEC[k];$('#secT').textContent=s[0];$('#secD').textContent=s[1];const i=$('#secI');i.src='img/'+s[2]+'.webp';i.width=s[3];i.alt=s[0];
+  const f=s[5];$('#secF').setAttribute('rx',f[0]);$('#secF').setAttribute('ry',f[1]);$('#secO').setAttribute('rx',f[2]);$('#secO').setAttribute('ry',f[3])}
+chips('#secB',setSec);setSec('lon');
+function drawSec(){const l=SEC[secK][4],p=reduce?1:Math.min(1,(T%3.2)/1.4),L=$('#secL');L.setAttribute('x1',l[0]);L.setAttribute('y1',l[1]);L.setAttribute('x2',lerp(l[0],l[2],p));L.setAttribute('y2',lerp(l[1],l[3],p));
+  const o=reduce?1:Math.max(0,Math.min(1,((T%3.2)-1.3)/.5));$('#secF').setAttribute('opacity',o);$('#secO').setAttribute('opacity',o)}
+
+/* position */
+const halo='paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round"';
+const arr=(id,x1,y1,x2,y2)=>`<g class="ar" data-d="${x2-x1},${y2-y1}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="7" stroke-linecap="round" marker-end="url(#${id})" style="stroke:var(--s)"/></g>`;
+const mkr=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--s)"/></marker></defs>`;
+const txt=(x,y,t,a='middle',sz=26)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="700" ${halo}>${t}</text>`;
+const bodyS=inner=>`<svg viewBox="0 0 400 607" style="max-width:250px">${mkr('pa')}<image href="img/body.webp" x="67" y="0" width="265" height="607"/>${inner}</svg>`;
+const POS={
+si:[()=>bodyS(arr('pa',34,330,34,90)+txt(6,62,'Superior','start')+arr('pa',366,280,366,520)+txt(394,562,'Inferior','end')),[['Superior (cranial)','Nearer to head. The heart is superior to the stomach.'],['Inferior (caudal)','Nearer to feet. The stomach is inferior to the heart.']]],
+ml:[()=>bodyS('<line x1="200" y1="0" x2="200" y2="607" stroke-width="3" stroke-dasharray="8 7" style="stroke:var(--s)"/>'+txt(200,598,'Median plane','middle',20)+arr('pa',345,330,222,330)+txt(394,316,'Medial','end')+arr('pa',222,410,345,410)+txt(394,450,'Lateral','end')),[['Medial','Nearer to median plane. The 5th digit (little finger) is on the medial side of the hand.'],['Lateral','Farther from median plane. The 1st digit (thumb) is on the lateral side of the hand.']]],
+ap:[()=>`<svg viewBox="0 0 340 585" style="max-width:250px">${mkr('pb')}<image href="img/planeA.webp" width="340" height="585"/>${arr('pb',210,268,300,268)+txt(334,300,'Anterior','end',24)+arr('pb',92,268,14,268)+txt(6,300,'Posterior','start',24)}</svg>`,[['Anterior (ventral)','Nearer to front. The toes are anterior to the ankle.'],['Posterior (dorsal)','Nearer to back. The heel is posterior to the toes.']]],
+pd:[()=>bodyS(arr('pa',352,215,336,120)+txt(394,100,'Proximal','end')+arr('pa',358,250,378,330)+txt(394,372,'Distal','end')),[['Proximal','Nearer to trunk or point of origin (e.g., of a limb). The elbow is proximal to the wrist.'],['Distal','Farther from trunk or point of origin. The wrist is distal to the elbow.']]],
+sd:[()=>'<svg id="lay2" viewBox="0 0 320 230"></svg>',[['Superficial','Nearer to surface. The muscles of the arm are superficial to its bone (humerus).'],['Intermediate','Between a superficial and a deep structure. The biceps muscle is intermediate between the skin and the humerus.'],['Deep','Farther from surface. The humerus is deep to the arm muscles.']]],
+hf:[()=>'<img class="ph" src="img/palm.webp" alt="Palmar and dorsal surfaces of the hand, plantar and dorsal surfaces of the foot" width="165" height="350" style="max-width:200px">',[['Palmar','Anterior hand (palm).'],['Dorsal (hand)','Posterior hand (dorsum).'],['Plantar','Inferior foot surface (sole).'],['Dorsal (foot)','Superior foot surface (dorsum).']]]};
+let posK='si';
+function setPos(k){posK=k;$('#posS').innerHTML=POS[k][0]();$('#posL').innerHTML=rows(POS[k][1]);
+  if(k==='sd'){layers($('#lay2'),[['Skin: superficial',36],['Muscle: intermediate',140],['Bone: deep',190]]);$('#lay2 .hl').remove();$('#lay2 .pr').remove();
+    $('#lay2').insertAdjacentHTML('beforeend',mkr('pc')+'<g class="ar" data-d="0,1"><line x1="22" y1="30" x2="22" y2="196" stroke-width="5" stroke-linecap="round" marker-end="url(#pc)" style="stroke:var(--s)"/></g>')}}
+chips('#posB',setPos);setPos('si');
+function drawPos(){const s=reduce?0:6*Math.sin(T*2.4);$$('#posS .ar').forEach(g=>{const d=g.dataset.d.split(',').map(Number),n=Math.hypot(d[0],d[1])||1;g.setAttribute('transform',`translate(${d[0]/n*s} ${d[1]/n*s})`)})}
+
+/* movement */
+const SK='#f0c7a8',SO='#c98f68';
+const body=(arms=true)=>{const o=[],f=[];const L=(a,b,c,d,w)=>{o.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${SO}" stroke-width="${w+3}" stroke-linecap="round"/>`);f.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${SK}" stroke-width="${w}" stroke-linecap="round"/>`)};
+  const C=(x,y,r)=>{o.push(`<circle cx="${x}" cy="${y}" r="${r+1.5}" fill="${SO}"/>`);f.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${SK}"/>`)};return{L,C,out:()=>o.join('')+f.join('')}};
+const torso=(B,sy=70)=>{B.L(138,158,134,208,18);B.L(162,158,166,208,18);B.L(150,72,150,148,46);B.C(150,30,17)};
+const lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="12" font-weight="600" style="fill:var(--mute)">${t}</text>`;
+const MOV=[
+['Flexion / Extension',['Flexion','Extension'],'At hinge joints, the angle between articulating bones decreases (flexion) or increases (extension).','',p=>{const B=body(),a=lerp(.12,2.25,p),ex=130+85*Math.sin(a),ey=120+85*Math.cos(a);B.L(130,38,130,120,26);B.L(130,120,ex,ey,22);B.C(ex,ey,13);
+  return B.out()+`<circle cx="130" cy="120" r="5" style="fill:var(--s)"/><text x="215" y="40" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--s)">Angle ${Math.round(180-a*180/Math.PI)}°</text>`+lab(130,20,'Shoulder')+lab(96,124,'Elbow','end')}],
+['Abduction / Adduction',['Abduction','Adduction'],'Movement away from the median plane (abduction) or towards the median plane (adduction).','',p=>{const B=body(),a=lerp(.1,1.5,p);torso(B);B.L(118,72,108,148,15);B.L(182,72,182+80*Math.sin(a),72+80*Math.cos(a),15);
+  return B.out()+'<line x1="150" y1="4" x2="150" y2="216" stroke-width="2" stroke-dasharray="6 5" style="stroke:var(--s)"/>'+lab(150,218,'')+lab(60,20,'Median plane','middle')}],
+['Medial / Lateral rotation',['Lateral rotation','Medial rotation'],'Movement along the long axis of the bone. Medial: inward. Lateral: outward.','',p=>{const B=body(),f=lerp(-1.15,1.15,p);torso(B);B.L(118,72,108,148,15);B.L(184,72,188,128,15);B.L(188,128,188+58*Math.sin(f),136,14);
+  return B.out()+'<line x1="186" y1="52" x2="190" y2="150" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--s)"/>'+lab(240,60,'Long axis')+lab(120,190,'')}],
+['Circumduction',['Circumduction','Circumduction'],'Combination of the above movements (circular movement).','',(p,t)=>{const B=body(),x=222+36*Math.cos(t*2.2),y=138+20*Math.sin(t*2.2);torso(B);B.L(118,72,108,148,15);B.L(182,72,x,y,15);
+  return B.out()+'<ellipse cx="222" cy="138" rx="36" ry="20" fill="none" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--s)"/>'}],
+['Pronation / Supination',['Pronation','Supination'],'Of the forearm at the radio-ulnar joints.','Supination: the palm faces forward. Pronation: the palm faces back.',p=>{const c=Math.cos(Math.PI*p),palm=c>=0,fc=palm?'#f8dcc6':'#e3ad85';
+  return `<line x1="150" y1="14" x2="150" y2="104" stroke="${SO}" stroke-width="37" stroke-linecap="round"/><line x1="150" y1="14" x2="150" y2="104" stroke="${SK}" stroke-width="34" stroke-linecap="round"/><g transform="translate(150 0) scale(${Math.abs(c)<.06?.06:c} 1)"><path d="M24 128L46 108" stroke="${SO}" stroke-width="15" stroke-linecap="round"/><path d="M24 128L46 108" stroke="${fc}" stroke-width="12" stroke-linecap="round"/>${[-18,-6,6,18].map((x,i)=>`<line x1="${x}" y1="160" x2="${x}" y2="${198+(i==1||i==2?6:0)}" stroke="${SO}" stroke-width="12" stroke-linecap="round"/><line x1="${x}" y1="160" x2="${x}" y2="${198+(i==1||i==2?6:0)}" stroke="${fc}" stroke-width="9.500" stroke-linecap="round"/>`).join('')}<rect x="-26" y="108" width="52" height="58" rx="14" fill="${fc}" stroke="${SO}" stroke-width="1.5"/>${palm?'<path d="M-14 128Q0 140 16 126M-14 142Q2 150 16 140" fill="none" stroke="#c98f68" stroke-width="1.5"/>':''}</g>`+lab(150,216,palm?'Palm':'Dorsum')}],
+['Inversion / Eversion',['Inversion','Eversion'],'Of the foot at the subtalar and transverse tarsal joints.','Inversion: the sole turns towards the median plane. Eversion: it turns away from it.',p=>{const a=lerp(-24,24,p);
+  return `<line x1="70" y1="6" x2="70" y2="212" stroke-width="2" stroke-dasharray="6 5" style="stroke:var(--s)"/>`+lab(70,218,'')+lab(76,20,'Median plane','start')+`<line x1="180" y1="10" x2="180" y2="128" stroke="${SO}" stroke-width="37" stroke-linecap="round"/><line x1="180" y1="10" x2="180" y2="128" stroke="${SK}" stroke-width="34" stroke-linecap="round"/><g transform="rotate(${a} 180 140)"><ellipse cx="180" cy="168" rx="46" ry="17" fill="${SK}" stroke="${SO}" stroke-width="1.5"/><path d="M136 184H224" stroke-width="5" stroke-linecap="round" style="stroke:var(--s)"/>${[148,162,176,190,206].map(x=>`<circle cx="${x}" cy="176" r="5" fill="#f8dcc6" stroke="${SO}"/>`).join('')}</g>`+lab(250,200,'Sole')}],
+['Elevation / Depression',['Elevation','Depression'],'Of the shoulders.','Elevation: the shoulders go up. Depression: they go down.',p=>{const B=body(),y=lerp(82,62,p);B.L(138,158,134,208,18);B.L(162,158,166,208,18);B.L(150,84,150,148,46);B.L(114,y,186,y,20);B.L(112,y+4,106,y+78,15);B.L(188,y+4,194,y+78,15);B.C(150,30,17);
+  return B.out()+mkr('pm')+`<line x1="240" y1="${lerp(70,96,p)}" x2="240" y2="${lerp(96,70,p)}" stroke-width="5" stroke-linecap="round" marker-end="url(#pm)" style="stroke:var(--s)"/>`}],
+['Protraction / Retraction',['Protraction','Retraction'],'Of the scapula on the thoracic wall.','Protraction: forward. Retraction: backward.',p=>{const d=lerp(-12,16,p);
+  return `<ellipse cx="150" cy="100" rx="66" ry="30" fill="${SK}" stroke="${SO}" stroke-width="1.5"/><circle cx="86" cy="${100+d}" r="19" fill="${SK}" stroke="${SO}" stroke-width="1.5"/><circle cx="214" cy="${100+d}" r="19" fill="${SK}" stroke="${SO}" stroke-width="1.5"/><circle cx="150" cy="102" r="21" fill="#7a5a44"/><path d="M146 122L150 130L154 122Z" fill="${SK}" stroke="${SO}"/>`+lab(150,24,'Seen from above')+lab(150,176,'Anterior (front)')+mkr('pm')+`<line x1="150" y1="184" x2="150" y2="204" stroke-width="4" stroke-linecap="round" marker-end="url(#pm)" style="stroke:var(--s)"/>`}]];
+let movI=0,movN='';
+$('#movB').innerHTML=MOV.map((m,i)=>`<button class="btn" data-k="${i}" aria-pressed="${i===0}">${m[0]}</button>`).join('');
+function setMov(k){movI=+k;const m=MOV[movI];$('#movD').textContent=m[2];$('#movE').textContent=m[3];movN=''}
+chips('#movB',setMov);setMov(0);
+function drawMov(){const m=MOV[movI],w=T*1.5,p=reduce?.6:.5-.5*Math.cos(w),up=Math.sin(w)>=0,n=m[1][up?0:1];$('#movS').innerHTML=m[4](p,T);if(n!==movN){movN=n;$('#movT').textContent=n}}
+
+/* epithelium */
+const EP=[['Simple squamous','Single layer of flat cells. Flattened, central nuclei.','Air sacs of lungs. Lining of the heart, blood vessels and lymphatic vessels.','Allows materials to pass through by diffusion and filtration. Secretes lubricating substance.'],
+['Simple cuboidal','Single layer of cube-shaped cells. Round, central nuclei.','Ducts and secretory portions of small glands. Kidney tubules.','Secretes and absorbs.'],
+['Simple columnar','Single layer of rectangular cells. Ovoid, basal nuclei.','Ciliated: bronchi, uterine tubes and uterus. Smooth (nonciliated): digestive tract, bladder.','Absorbs. Also secretes mucous and enzymes.'],
+['Pseudostratified columnar','Single layer of columnar cells of different heights, giving a stratified appearance. Cilia.','Ciliated tissue lines the trachea and much of the upper respiratory tract.','Secretes mucus. Ciliated tissue moves mucus.'],
+['Stratified squamous','Multiple layers of squamous cells. Keratinized (epidermis) or nonkeratinized.','Lines the esophagus, mouth and vagina.','Protects against abrasion.'],
+['Stratified cuboidal','Two or more layers of cuboidal cells.','Sweat glands, salivary glands and the mammary glands.','Protective tissue.'],
+['Stratified columnar','Two or more layers of columnar cells.','The male urethra and the ducts of some glands.','Secretes and protects.'],
+['Transitional','Multiple layers of cells. Apical cells dome-shaped when relaxed and flattened when stretched.','Lines the bladder, urethra and the ureters.','Allows the urinary organs to expand and stretch.']];
+$('#epiB').innerHTML=EP.map((e,i)=>`<button class="btn" data-k="${i}" aria-pressed="${i===0}">${e[0]}</button>`).join('');
+$('#epiTb').innerHTML=EP.map(e=>`<tr><td>${e[0]}</td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('');
+let epI=0;function setEp(k){epI=+k;const e=EP[epI];$('#epiT').textContent=e[0]+' epithelium';$('#epiL').innerHTML=rows([['Cells',e[1]],['Location',e[2]],['Function',e[3]]])}
+chips('#epiB',setEp);setEp(0);
+const CF='#fbe3d3',CS='#d9a98c',NU='#b8655f';
+const cell=(x,y,w,h,r=3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${CF}" stroke="${CS}" stroke-width="1.4"/>`;
+const nuc=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${NU}"/>`;
+const rowC=(y,h,w,off,nr,ny)=>{let s='';for(let x=20-off;x<280;x+=w){const a=Math.max(20,x),b=Math.min(280,x+w);if(b-a<6)continue;s+=cell(a,y,b-a,h)+(b-a>w*.6?nuc((a+b)/2,y+h*(ny||.5),nr[0],nr[1]):'')}return s};
+function drawEp(){const t=T;let s='',top=150;
+  if(epI===0){for(let i=0;i<5;i++){const x=20+i*52;s+=`<ellipse cx="${x+26}" cy="138" rx="15" ry="9" fill="${CF}" stroke="${CS}" stroke-width="1.4"/>`+cell(x,138,52,12)+nuc(x+26,139,10,4.5)}
+    for(let i=0;i<6;i++){const y=70+((t*22+i*19)%100);s+=`<circle cx="${40+i*44}" cy="${y}" r="4" style="fill:var(--s)" opacity="${y>128&&y<150?.35:.9}"/>`}s+=`<text x="150" y="58" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--mute)">Materials pass through by diffusion</text>`}
+  else if(epI===1)s+=rowC(113,37,37,0,[9,9]);
+  else if(epI===2)s+=rowC(54,96,26,0,[7,11],.74);
+  else if(epI===3){const o=[0,5,-4,6,-5,4,-6,5,-4,6,0],ny=[.76,.42,.64,.3,.72,.48,.6,.34,.7,.44];
+    for(let i=0;i<10;i++){const x=20+i*26;s+=`<path d="M${x} 150L${x+o[i]} 54H${x+26+o[i+1]}L${x+26} 150Z" fill="${CF}" stroke="${CS}" stroke-width="1.4"/>`+nuc(x+13+(o[i]+o[i+1])/2*(1-ny[i]),54+96*ny[i],6.5,10)}
+    for(let x=24;x<280;x+=6)s+=`<line x1="${x}" y1="54" x2="${x+5*Math.sin(t*5-x*.12)}" y2="40" stroke="${CS}" stroke-width="1.6" stroke-linecap="round"/>`;
+    s+=`<ellipse cx="${30+((t*26)%240)}" cy="30" rx="22" ry="7" style="fill:var(--s)" opacity=".55"/><text x="150" y="14" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--mute)">Cilia move the mucus</text>`}
+  else if(epI===4){const H=[24,20,15,11,8],W=[26,31,38,46,54];let y=150;H.forEach((h,i)=>{y-=h;s+=rowC(y,h,W[i],(i%2)*W[i]/2,[Math.min(7,W[i]*.22),Math.min(7,h*.28)])})}
+  else if(epI===5){s+=rowC(113,37,37,0,[9,9])+rowC(76,37,37,18,[9,9])}
+  else if(epI===6){s+=rowC(110,40,30,0,[8,8])+rowC(40,70,30,15,[7,11],.6)}
+  else{const q=reduce?0:.5-.5*Math.cos(t*1.3),h0=lerp(22,13,q),h1=lerp(24,12,q),ht=lerp(40,13,q);let y=150-h0;s+=rowC(y,h0,lerp(26,36,q),0,[6,Math.min(6,h0*.3)]);y-=h1;s+=rowC(y,h1,lerp(32,44,q),14,[7,Math.min(7,h1*.3)]);y-=h1;s+=rowC(y,h1,lerp(36,50,q),6,[7,Math.min(7,h1*.3)]);y-=ht;
+    const w=lerp(52,65,q);for(let x=20;x<280;x+=w){const b=Math.min(280,x+w);s+=`<rect x="${x}" y="${y}" width="${b-x}" height="${ht+6}" rx="${lerp(22,5,q)}" fill="${CF}" stroke="${CS}" stroke-width="1.4"/>`+(b-x>w*.6?nuc((x+b)/2,y+ht*.55,8,Math.min(8,ht*.3)):'')}
+    s=s+`<text x="150" y="20" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--s)">${q<.5?'Relaxed: dome-shaped apical cells':'Stretched: flattened apical cells'}</text>`}
+  $('#epiS').innerHTML=s+'<rect x="20" y="150" width="260" height="5" fill="#b79bd1"/><rect x="20" y="155" width="260" height="12" fill="#e8eef5"/>'}
+
+let last=performance.now();
+function frame(){drawLay();drawPln();drawSec();drawPos();drawMov();drawEp()}
+function loop(t){T+=Math.max(0,Math.min(60,t-last))/1000;last=t;frame();requestAnimationFrame(loop)}
+if(reduce){T=1;frame();$$('.btns button').forEach(b=>b.addEventListener('click',()=>setTimeout(frame,0)))}else requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
