@@ -1,5 +1,5 @@
 /* كل مادة تعرض ما أُرسل لها فقط، بدون أي إضافة.
-   محاضرة: {id:'المادة-اسم', t:'العنوان', dir:'lectures/المجلد', n:عدد الصفحات, h:ارتفاع الصورة لعرض 1600, no:رقمها في جدول المقرر, neat:رقم نسخة المحاضرة المرتبة إن وُجد ملف neat/index.html داخل مجلدها} والترتيب يكون تلقائيًا حسب no، والصور p-01.jpg وهكذا
+   محاضرة: {id:'المادة-اسم', t:'العنوان', dir:'lectures/المجلد', n:عدد الصفحات, h:ارتفاع الصورة لعرض 1600, no:رقمها في جدول المقرر} والترتيب يكون تلقائيًا حسب no، والصور p-01.jpg وهكذا
    groups: أزرار الأجهزة بترتيب الجدول، و nos أرقام محاضراتها. المحاضرة تدخل جهازها تلقائيًا حسب no.
    رابط أو نص: {t:'العنوان', url:'اختياري', p:'اختياري'} */
 window.SITE = [
@@ -55,7 +55,7 @@ window.SITE = [
   {id:'anatomy-l30', t:"The cardiac pump", dir:'lectures/l30', n:20, h:1200, no:30},
   {id:'anatomy-lymphatic-system', t:"Anatomy of the Lymphatic System", dir:'lectures/lymphatic-system', n:14, h:2263, no:4},
   {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38},
-  {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1, neat:3}
+  {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1}
 ] },
 { id:'ff2', name:'FF2', items:[] },
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },

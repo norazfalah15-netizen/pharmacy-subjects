@@ -30,8 +30,8 @@ h1{font-size:clamp(24px,5.5vw,32px);font-weight:600;line-height:1.25;letter-spac
 .p{display:grid;gap:12px}.p img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)}
 @media(hover:hover) and (pointer:fine){.g a:hover,.b:hover{border-color:var(--acc)}.r:hover{background:var(--tint)}.r:hover .n{background:var(--card)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="neat.css?v=2"></head><body><main id="main"></main>
-<script src="content.js?v=4"></script><script src="neat.js?v=2"></script>
+</style></head><body><main id="main"></main>
+<script src="content.js"></script>
 <script>{
 const S=window.SITE;for(const s of S)s.items.sort((a,b)=>(a.no??999)-(b.no??999));
 const main=document.getElementById('main');
@@ -47,18 +47,18 @@ const item=x=>`<div class="i">${x.url?`<a href="${esc(x.url)}" target="_blank" r
 const list=a=>{let n=0;const L=a.filter(x=>x.n),O=a.filter(x=>!x.n);return (L.length?`<div class="list">${L.map(x=>row(x.id,++n,x.t)).join('')}</div>`:'')+O.map(item).join('')};
 const back=id=>`<a class="b" href="#${id}" aria-label="Back">←</a>`;
 const fname=x=>x.t.replace(/[^A-Za-z0-9 ,&-]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf';
-const tools=(x,on)=>`<span class="sp"></span>${x.neat?`<a class="b${on?' on':''}" href="#${x.id}${on?'':'/neat'}" aria-label="Organized lecture" aria-pressed="${!!on}"><svg viewBox="0 0 24 24"><path d="M10 4l1.700 4.300L16 10l-4.300 1.700L10 16l-1.700-4.300L4 10l4.300-1.700zM17.500 14.500l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg></a>`:''}${navigator.share?`<button class="b" id="sh" type="button" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>`:''}<a class="b" href="${esc(x.dir)}/lecture.pdf" download="${esc(fname(x))}" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11.5 12 16l4.5-4.5M5 20h14"/></svg></a>`;
+const tools=x=>`<span class="sp"></span>${navigator.share?`<button class="b" id="sh" type="button" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>`:''}<a class="b" href="${esc(x.dir)}/lecture.pdf" download="${esc(fname(x))}" aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 4v11.5M7.5 11.5 12 16l4.5-4.5M5 20h14"/></svg></a>`;
 let pdf=null;
 const share=async x=>{const b=document.getElementById('sh'),u=new URL(x.dir+'/lecture.pdf',location.href).href;b.setAttribute('aria-busy','true');
 try{const blob=await pdf,f=new File([blob],fname(x),{type:'application/pdf'});
 if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else await navigator.share({title:x.t,url:u})}
 catch(e){if(e&&e.name!=='AbortError'){try{await navigator.share({title:x.t,url:u})}catch(e2){if(e2&&e2.name!=='AbortError')location.href=u}}}
 b.removeAttribute('aria-busy')};
-const route=()=>{const H=location.hash,[h,mode]=H.slice(1).split('/'),G=s=>s.groups||[];
+const route=()=>{const h=location.hash.slice(1),G=s=>s.groups||[];
 const s=S.find(s=>s.id===h||G(s).some(g=>g.id===h)||s.items.some(x=>x.id===h)),x=s&&s.items.find(x=>x.id===h),g=s&&G(s).find(g=>g.id===h||x&&g.nos.includes(x.no));
-const N=x&&x.neat&&mode==='neat';main.innerHTML=N?`<div class="top">${back((g||s).id)}${tools(x,1)}</div><div class="nt" id="nt"></div>`:x?`<div class="top">${back((g||s).id)}${tools(x)}</div><h1>${esc(x.t)}</h1><div class="p">${pages(x)}</div>`
+main.innerHTML=x?`<div class="top">${back((g||s).id)}${tools(x)}</div><h1>${esc(x.t)}</h1><div class="p">${pages(x)}</div>`
 :g?`${back(s.id)}<h1>${esc(g.t)}</h1>${list(s.items.filter(x=>g.nos.includes(x.no)))}`
 :s?`${back('home')}<h1>${esc(s.name)}</h1>${s.groups?`<div class="list">${s.groups.map((g,i)=>row(g.id,i+1,g.t)).join('')}</div>`:''}${list(s.items.filter(x=>!G(s).some(g=>g.nos.includes(x.no))))}`
-:`<div class="g">${S.map(s=>`<a href="#${s.id}"><span class="ic">${art[s.id]}</span><span>${esc(s.name)}</span></a>`).join('')}</div>`;pdf=null;if(x&&navigator.share){pdf=fetch(x.dir+'/lecture.pdf').then(r=>{if(!r.ok)throw 0;return r.blob()});pdf.catch(()=>{});document.getElementById('sh').onclick=()=>share(x)}if(N)fetch(x.dir+'/neat/index.html?v='+x.neat).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const e=document.getElementById('nt');if(e&&location.hash===H){e.innerHTML=t;NEAT.init(e)}}).catch(()=>{if(location.hash===H)location.replace('#'+x.id)});scrollTo(0,0)};
+:`<div class="g">${S.map(s=>`<a href="#${s.id}"><span class="ic">${art[s.id]}</span><span>${esc(s.name)}</span></a>`).join('')}</div>`;pdf=null;if(x&&navigator.share){pdf=fetch(x.dir+'/lecture.pdf').then(r=>{if(!r.ok)throw 0;return r.blob()});pdf.catch(()=>{});document.getElementById('sh').onclick=()=>share(x)}scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 }</script></body></html>
