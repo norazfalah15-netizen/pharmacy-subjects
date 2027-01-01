@@ -3,23 +3,31 @@
 <title>مواد الصيدلة</title>
 <meta name="claude:search" content="صفحة بسيطة بأربعة أزرار لمواد الصيدلة: Anatomy و FF2 و Pharmaceutical Chemistry و Microbiology. كل زر يفتح صفحة المادة، ومحاضرات Anatomy مقسمة حسب الجهاز. A simple pharmacy course menu with four large illustrated buttons, one per subject, each opening its lecture slides.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--wall:light-dark(#f5bac4,#4a1c31);--card:light-dark(#fffaf9,#2a1521);--ink:light-dark(#1f1b4d,#fbe8ec)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f0,#12161b);--card:light-dark(#ffffff,#1b2128);--ink:light-dark(#1c2430,#e9edf1);--mute:light-dark(#7a828c,#8b95a1);--line:light-dark(#e3e0d8,#2a323b);--acc:light-dark(#0f5c63,#6fc3c9);--tint:light-dark(#e6f0f0,#1f3235)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{min-height:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 "Readex Pro",Tahoma,sans-serif}
-main{max-width:860px;margin:auto;padding:clamp(20px,5vw,56px) 16px}
-svg{display:block;width:100%;max-width:190px;margin:auto;direction:ltr}svg text{font-family:"Readex Pro",Tahoma,sans-serif}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,24px)}
-.g a{background:var(--card);border-radius:20px;padding:20px 10px 16px;text-align:center;text-decoration:none;color:inherit;font-weight:600;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 #1f1b4d;transition:transform .1s,box-shadow .1s}
-.g a:hover{transform:translateY(2px);box-shadow:0 4px 0 #1f1b4d}.g a:active{transform:translateY(6px);box-shadow:none}
-.g span{margin:auto;direction:ltr;line-height:1.35}
-:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.b{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;border-radius:12px;background:#1f1b4d;color:#fff;text-decoration:none;font-weight:600}
-h1{font-size:clamp(28px,6vw,42px);line-height:1.25;text-align:center;margin:24px 0;direction:ltr}
-.i{background:var(--card);border-radius:14px;padding:16px 20px;margin-top:12px}.i a{color:inherit;font-weight:600}.i p{margin:4px 0 0;white-space:pre-line}
-.l{display:block;text-align:center;direction:ltr;color:inherit;text-decoration:none;font-weight:600;font-size:19px;box-shadow:0 5px 0 #1f1b4d;margin-top:20px}.s{direction:ltr;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.s .l{margin:0;padding:16px 10px;min-height:88px;display:grid;place-items:center;font-size:17px;line-height:1.35}.p{display:grid;gap:12px}.p img{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:auto;padding:clamp(20px,5vw,48px) 18px 64px;direction:ltr;text-align:left}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.g a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 14px 22px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-weight:500;font-size:16px;line-height:1.35;transition:border-color .15s,transform .15s}
+.g a:hover{border-color:var(--acc)}.g a:active{transform:scale(.98)}
+.g .ic{width:64px;height:64px;border-radius:50%;background:var(--tint);display:grid;place-items:center}
+.g svg{width:32px;height:32px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:20px;line-height:1;color:var(--ink);transition:border-color .15s}
+.b:hover{border-color:var(--acc)}
+h1{font-size:clamp(24px,5.5vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:22px 0 20px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.r{display:flex;align-items:center;gap:14px;padding:16px 16px;border-top:1px solid var(--line);font-weight:500;line-height:1.4;transition:background .15s}
+.r:first-child{border-top:0}.r:hover,.r:active{background:var(--tint)}
+.r .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--acc);display:grid;place-items:center;font-size:13.5px;font-weight:600}
+.r .t{flex:1}
+.r .c{flex:none;color:var(--mute);font-size:18px}
+.i{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}.i a{font-weight:500;color:var(--acc)}.i p{margin:4px 0 0;white-space:pre-line;color:var(--mute)}
+.p{display:grid;gap:12px}.p img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main id="main"></main>
 <script src="content.js"></script>
@@ -27,22 +35,21 @@ h1{font-size:clamp(28px,6vw,42px);line-height:1.25;text-align:center;margin:24px
 const S=window.SITE;for(const s of S)s.items.sort((a,b)=>(a.no??999)-(b.no??999));
 const main=document.getElementById('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const label=(x,y,w,a,b)=>`<rect x="${x}" y="${y}" width="${w}" height="${b?50:38}" rx="3" fill="#fffdf7"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${b?42:30}" rx="2" fill="none" stroke="#b9304a" stroke-width="1.5"/><text x="${x+w/2}" y="${y+(b?22:25)}" text-anchor="middle" font-size="${b?14:17}" font-weight="600" fill="#1f1b4d">${a}${b?`<tspan x="${x+w/2}" dy="17">${b}</tspan>`:''}</text>`;
 const art={
-anatomy:`<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#fff6dd"/><stop offset="1" stop-color="#f3cf9a"/></linearGradient></defs><ellipse cx="112" cy="246" rx="84" ry="6" opacity=".2"/><path d="M34 58q0-16 16-16h100q16 0 16 16v174q0 16-16 16H50q-16 0-16-16z" fill="#fff" opacity=".55"/><path d="M40 76h120v152q0 14-14 14H54q-14 0-14-14z" fill="url(#g1)"/><rect x="44" y="12" width="112" height="32" rx="7" fill="#1f1b4d"/><rect x="52" y="18" width="96" height="6" rx="3" fill="#6d69a6"/>
-<path d="M76 84v34" stroke="#3b57c9" stroke-width="13" stroke-linecap="round"/><path d="M93 122V98q0-15 14-15t14 15v14" fill="none" stroke="#e2485f" stroke-width="13"/><path d="M104 122q2-18 28-22" fill="none" stroke="#3b57c9" stroke-width="12" stroke-linecap="round"/><path d="M70 118c16-12 48-12 62 0 12 12 8 34-8 50-8 8-14 12-22 12-22-4-42-30-32-62z" fill="#c9304a"/><path d="M126 114c16 12 12 36-2 54-8 8-14 12-22 12 22-16 30-40 24-66z" fill="#8e1d36"/><path d="M84 126q6 30 22 46M98 148l12-10" fill="none" stroke="#ffb5a6" stroke-width="3" stroke-linecap="round"/><path d="M50 64v156" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>${label(48,190,104,'Anatomy')}</svg>`,
-ff2:`<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop stop-color="#d9822b"/><stop offset="1" stop-color="#8a3f12"/></linearGradient></defs><ellipse cx="112" cy="246" rx="74" ry="6" opacity=".2"/><rect x="76" y="16" width="48" height="36" rx="5" fill="#fffdf7"/><path d="M84 20v28M92 20v28M100 20v28M108 20v28M116 20v28" stroke="#d8cfc4" stroke-width="3"/><path d="M80 52h40v20q0 12 18 20 22 10 22 34v106q0 16-16 16H56q-16 0-16-16V126q0-24 22-34 18-8 18-20z" fill="url(#g2)"/><path d="M128 84q32 12 32 42v106q0 16-16 16h-18q14-4 14-20V128q0-26-12-44z" fill="#5f270b" opacity=".45"/><path d="M52 128q2-14 14-20M52 142v74" fill="none" stroke="#ffd9a0" stroke-width="7" stroke-linecap="round"/><rect x="62" y="140" width="92" height="72" rx="3" fill="#fffdf7"/><rect x="67" y="145" width="82" height="62" rx="2" fill="none" stroke="#b9304a" stroke-width="1.5"/><text x="108" y="188" text-anchor="middle" font-size="34" font-weight="600" fill="#1f1b4d">FF2</text></svg>`,
-chemistry:`<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="g3" x1="0" x2="1"><stop stop-color="#4f74ff"/><stop offset="1" stop-color="#2338a8"/></linearGradient></defs><ellipse cx="110" cy="246" rx="90" ry="6" opacity=".2"/><path d="M78 22h44v72l62 130q8 24-16 24H32q-24 0-16-24L78 94z" fill="#fff" opacity=".6"/><path d="M62 138h76l40 86q7 18-12 18H34q-19 0-12-18z" fill="url(#g3)"/><path d="M138 138l40 86q7 18-12 18h-30q22-8 12-34z" fill="#17267a" opacity=".5"/><ellipse cx="100" cy="138" rx="38" ry="7" fill="#9db2ff"/><rect x="70" y="14" width="60" height="12" rx="6" fill="#1f1b4d"/><path d="M87 34v62l-22 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M100 148l17 10v19l-17 10-17-10v-19zM117 158l13-7M90 162v11M100 180l10-6M100 155l10 6"/></g><circle cx="136" cy="148" r="6" fill="#ffb5a6"/><circle cx="106" cy="118" r="5" fill="#9db2ff"/><circle cx="96" cy="102" r="3.5" fill="#9db2ff"/>${label(36,193,128,'Pharmaceutical','Chemistry')}</svg>`,
-microbiology:`<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3e6"/><stop offset="1" stop-color="#f08ba0"/></linearGradient></defs><ellipse cx="108" cy="246" rx="82" ry="6" opacity=".2"/><path d="M30 206h140l10 42H20z" fill="#1f1b4d"/><circle cx="100" cy="122" r="92" fill="#fff" opacity=".7"/><circle cx="100" cy="122" r="82" fill="url(#g4)"/><path d="M166 74a82 82 0 0 1-116 113 92 92 0 0 0 116-113z" fill="#c24e70" opacity=".45"/><path d="M52 88q20-22 42 0t44-4M50 112q24-20 48 0t52-4M58 136q20-16 40 0t48-4" fill="none" stroke="#fff6dd" stroke-width="8" stroke-linecap="round"/><g fill="#74389b"><circle cx="70" cy="164" r="10"/><circle cx="96" cy="174" r="7"/><circle cx="122" cy="162" r="12"/><circle cx="144" cy="148" r="6"/><circle cx="92" cy="156" r="4"/></g><g fill="#b98ad6"><circle cx="67" cy="161" r="3"/><circle cx="118" cy="158" r="4"/></g><path d="M30 92a78 78 0 0 1 48-46" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>${label(34,204,132,'Microbiology')}</svg>`};
-// x.k = slides per image file (only in the artifact's packed copy); without it each slide is its own file
+anatomy:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27C9 22 4.5 17.5 4.5 12.2A5.7 5.7 0 0 1 16 9.5a5.7 5.7 0 0 1 11.5 2.7C27.5 17.5 23 22 16 27z"/><path d="M8 15h4l2-3.5 3 6 2-2.5h5"/></svg>',
+ff2:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="11" width="25" height="10" rx="5" transform="rotate(-35 16 16)"/><path d="M12.2 9.800l7.6 12.4" transform="rotate(5 16 16)"/></svg>',
+chemistry:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.5 4.5h7M13.5 4.5v8L6.2 24.300A2.2 2.2 0 0 0 8.100 27.5h15.800a2.2 2.2 0 0 0 1.900-3.2L18.5 12.5v-8"/><path d="M9.5 20h13"/></svg>',
+microbiology:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5"/><circle cx="12" cy="13" r="2.2"/><circle cx="20" cy="12.5" r="1.4"/><circle cx="19.5" cy="20" r="2.6"/><circle cx="12.5" cy="20.5" r="1.2"/></svg>'};
 const pages=x=>Array.from({length:x.n},(_,i)=>{const K=x.k||1,f=Math.floor(i/K),m=Math.min(K,x.n-f*K),y=m>1?(i%K)/(m-1)*100:0;return `<img src="${esc(x.dir)}/${K>1?'s':'p'}-${String(f+1).padStart(2,'0')}.${window.EXT||'jpg'}" alt="${esc(x.t)} ${i+1}" width="1600" height="${x.h}" style="aspect-ratio:1600/${x.h};object-fit:cover;object-position:0 ${y}%" ${i>1?'loading="lazy"':''}>`}).join('');
-const item=(x,n)=>x.n?`<a class="i l" href="#${esc(x.id)}">${n?n+'. ':''}${esc(x.t)}</a>`:`<div class="i">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}${x.p?`<p>${esc(x.p)}</p>`:''}</div>`;
-const back=id=>`<a class="b" href="#${id}">رجوع</a>`;
+const row=(href,n,t)=>`<a class="r" href="#${esc(href)}"><span class="n">${n}</span><span class="t">${esc(t)}</span><span class="c" aria-hidden="true">›</span></a>`;
+const item=x=>`<div class="i">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}${x.p?`<p>${esc(x.p)}</p>`:''}</div>`;
+const list=a=>{let n=0;const L=a.filter(x=>x.n),O=a.filter(x=>!x.n);return (L.length?`<div class="list">${L.map(x=>row(x.id,++n,x.t)).join('')}</div>`:'')+O.map(item).join('')};
+const back=id=>`<a class="b" href="#${id}" aria-label="Back">←</a>`;
 const route=()=>{const h=location.hash.slice(1),G=s=>s.groups||[];
 const s=S.find(s=>s.id===h||G(s).some(g=>g.id===h)||s.items.some(x=>x.id===h)),x=s&&s.items.find(x=>x.id===h),g=s&&G(s).find(g=>g.id===h||x&&g.nos.includes(x.no));
 main.innerHTML=x?`${back((g||s).id)}<h1>${esc(x.t)}</h1><div class="p">${pages(x)}</div>`
-:g?`${back(s.id)}<h1>${esc(g.t)}</h1>${s.items.filter(x=>g.nos.includes(x.no)).map((x,i)=>item(x,i+1)).join('')}`
-:s?`${back('home')}<h1>${esc(s.name)}</h1>${art[s.id]}${s.groups?`<div class="s">${s.groups.map((g,i)=>`<a class="i l" href="#${g.id}">${i+1}. ${esc(g.t)}</a>`).join('')}</div>`:''}${s.items.filter(x=>!G(s).some(g=>g.nos.includes(x.no))).map(x=>item(x)).join('')}`
-:`<div class="g">${S.map(s=>`<a href="#${s.id}">${art[s.id]}<span>${esc(s.name)}</span></a>`).join('')}</div>`;scrollTo(0,0)};
+:g?`${back(s.id)}<h1>${esc(g.t)}</h1>${list(s.items.filter(x=>g.nos.includes(x.no)))}`
+:s?`${back('home')}<h1>${esc(s.name)}</h1>${s.groups?`<div class="list">${s.groups.map((g,i)=>row(g.id,i+1,g.t)).join('')}</div>`:''}${list(s.items.filter(x=>!G(s).some(g=>g.nos.includes(x.no))))}`
+:`<div class="g">${S.map(s=>`<a href="#${s.id}"><span class="ic">${art[s.id]}</span><span>${esc(s.name)}</span></a>`).join('')}</div>`;scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 }</script></body></html>
