@@ -1,0 +1,64 @@
+/* كل مادة تعرض ما أُرسل لها فقط، بدون أي إضافة.
+   محاضرة: {id:'المادة-اسم', t:'العنوان', dir:'lectures/المجلد', n:عدد الصفحات, h:ارتفاع الصورة لعرض 1600, no:رقمها في جدول المقرر} والترتيب يكون تلقائيًا حسب no، والصور p-01.jpg وهكذا
+   groups: أزرار الأجهزة بترتيب الجدول، و nos أرقام محاضراتها. المحاضرة تدخل جهازها تلقائيًا حسب no.
+   رابط أو نص: {t:'العنوان', url:'اختياري', p:'اختياري'} */
+window.SITE = [
+{ id:'anatomy', name:'Anatomy', groups:[
+  {id:'anatomy-general', t:'General Anatomy', nos:[1,2,3,4]},
+  {id:'anatomy-nervous', t:'Body fluid and Nervous system', nos:[5,6,7,8,9,10,11,12,13,14,15,16,17]},
+  {id:'anatomy-muscle', t:'Muscle Physiology', nos:[18,19,20]},
+  {id:'anatomy-endocrine', t:'Endocrine system', nos:[21,22,23,24]},
+  {id:'anatomy-reproductive', t:'Reproductive system', nos:[25,26,27,28]},
+  {id:'anatomy-cardiovascular', t:'Cardiovascular system', nos:[29,30,31,32,33]},
+  {id:'anatomy-digestive', t:'Digestive system', nos:[34,35,36,42,43,44,45]},
+  {id:'anatomy-respiratory', t:'Respiratory system', nos:[37,38,39,40,41]},
+  {id:'anatomy-renal', t:'Renal System and Acid/Base', nos:[46,47,48,49,50,51,52]}
+], items:[
+  {id:'anatomy-l44', t:"GI Lecture 3", dir:'lectures/l44', n:15, h:1200, no:44},
+  {id:'anatomy-l43', t:"GI Lecture 2", dir:'lectures/l43', n:23, h:1200, no:43},
+  {id:'anatomy-l28', t:"Fertilization, pregnancy, parturition and lactation", dir:'lectures/l28', n:10, h:1200, no:28},
+  {id:'anatomy-l26', t:"Reproductive Physiology: Male and Female", dir:'lectures/l26', n:28, h:1200, no:26},
+  {id:'anatomy-l24', t:"Plasma Calcium & Phosphate Regulation", dir:'lectures/l24', n:6, h:1200, no:24},
+  {id:'anatomy-l21', t:"Endocrine Physiology", dir:'lectures/l21', n:69, h:1200, no:21},
+  {id:'anatomy-l20', t:"Contraction and Relaxation of Smooth Muscle Cells", dir:'lectures/l20', n:18, h:1200, no:20},
+  {id:'anatomy-l19', t:"Contraction and Relaxation of Cardiac Muscle Cells", dir:'lectures/l19', n:18, h:1200, no:19},
+  {id:'anatomy-l18', t:"Contraction of skeletal muscle cells", dir:'lectures/l18', n:19, h:1200, no:18},
+  {id:'anatomy-l17', t:"Barriers of CNS", dir:'lectures/l17', n:22, h:1200, no:17},
+  {id:'anatomy-l16', t:"Thermoregulation", dir:'lectures/l16', n:18, h:1200, no:16},
+  {id:'anatomy-l15', t:"Voluntary Movement", dir:'lectures/l15', n:13, h:1200, no:15},
+  {id:'anatomy-l11', t:"Synaptic transmission", dir:'lectures/l11', n:19, h:1200, no:11},
+  {id:'anatomy-l10', t:"Nerve conduction", dir:'lectures/l10', n:33, h:1200, no:10},
+  {id:'anatomy-body-fluids', t:"Body Fluids", dir:'lectures/body-fluids', n:18, h:900, no:5},
+  {id:'anatomy-l46', t:"Anatomy of the urinary system", dir:'lectures/l46', n:20, h:900, no:46},
+  {id:'anatomy-l37', t:"Anatomy of the respiratory system", dir:'lectures/l37', n:16, h:900, no:37},
+  {id:'anatomy-l25', t:"Male and female reproductive system", dir:'lectures/l25', n:43, h:900, no:25},
+  {id:'anatomy-l09', t:"Autonomic nervous system", dir:'lectures/l09', n:21, h:1200, no:9},
+  {id:'anatomy-l07', t:"Meninges and ventricles", dir:'lectures/l07', n:26, h:900, no:7},
+  {id:'anatomy-l02', t:"Connective tissue and microscopic structure of muscle tissues", dir:'lectures/l02', n:40, h:900, no:2},
+  {id:'anatomy-l51', t:"Acid base balance and disorders", dir:'lectures/l51', n:21, h:1200, no:51},
+  {id:'anatomy-l50', t:"Regulation of Body Water", dir:'lectures/l50', n:16, h:1200, no:50},
+  {id:'anatomy-l49', t:"Renal Tubular Transport Mechanisms", dir:'lectures/l49', n:14, h:1200, no:49},
+  {id:'anatomy-l48', t:"Glomerular Filtration", dir:'lectures/l48', n:14, h:1200, no:48},
+  {id:'anatomy-l47', t:"Introduction to Renal Physiology", dir:'lectures/l47', n:12, h:1200, no:47},
+  {id:'anatomy-l42', t:"GI Lecture 1", dir:'lectures/l42', n:5, h:1132, no:42},
+  {id:'anatomy-l29', t:"Anatomy of the Heart", dir:'lectures/l29', n:26, h:900, no:29},
+  {id:'anatomy-l03', t:"Histology of bone and skin", dir:'lectures/l03', n:8, h:2263, no:3},
+  {id:'anatomy-l36', t:"Histology of the Pancreas, Liver and Gallbladder", dir:'lectures/l36', n:23, h:1132, no:36},
+  {id:'anatomy-l35', t:"Histology of Salivary glands, Stomach, Intestine", dir:'lectures/l35', n:8, h:1132, no:35},
+  {id:'anatomy-l06', t:"Organization of nervous system and structure of nervous tissue", dir:'lectures/l06', n:10, h:2263, no:6},
+  {id:'anatomy-l41', t:"Tissue hypoxia and control of breathing", dir:'lectures/l41', n:16, h:1200, no:41},
+  {id:'anatomy-l40', t:"Pulmonary circulation and blood gas transport", dir:'lectures/l40', n:15, h:1200, no:40},
+  {id:'anatomy-l39', t:"Pulmonary function tests, ventilation and alveolar gas exchange", dir:'lectures/l39', n:19, h:1200, no:39},
+  {id:'anatomy-l33', t:"Arterial blood pressure", dir:'lectures/l33', n:15, h:1200, no:33},
+  {id:'anatomy-l32', t:"Blood flow", dir:'lectures/l32', n:27, h:1200, no:32},
+  {id:'anatomy-l31', t:"Excitation of the heart and Electrocardiography", dir:'lectures/l31', n:23, h:1200, no:31},
+  {id:'anatomy-l30', t:"The cardiac pump", dir:'lectures/l30', n:20, h:1200, no:30},
+  {id:'anatomy-lymphatic-system', t:"Anatomy of the Lymphatic System", dir:'lectures/lymphatic-system', n:14, h:2263, no:4},
+  {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38},
+  {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1}
+] },
+{ id:'ff2', name:'FF2', items:[] },
+{ id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },
+{ id:'microbiology', name:'Microbiology', items:[] }
+];
+window.EXT='webp';
