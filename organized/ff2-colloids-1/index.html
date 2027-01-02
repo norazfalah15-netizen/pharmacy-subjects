@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disperse Systems: Colloids (Part 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one calm column, each idea = one card with a drawing you can play with */
+:root{--bg:#f1f6fa;--card:#fff;--ink:#15263b;--mute:#5b6e85;--line:#d9e3ec;--lung:#ea6f8e;--lungsoft:#fde3ea;--air:#2783d6;--airsoft:#dcecfb;--bone:#c9b79a;--ok:#1c9a69;--bad:#d4435b;--warm:#e99a22;--disp:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 10px 56px;display:flex;flex-direction:column;gap:22px}
+section{scroll-margin-top:60px;display:flex;flex-direction:column;gap:12px;border:2.5px solid var(--s);border-radius:26px;overflow:hidden;padding:0 10px 16px;box-shadow:0 7px 0 var(--s);background:color-mix(in srgb,var(--s) 9%,var(--card))}
+.k0{--s:#ef5d78}.k1{--s:#3b86ee}.k2{--s:#12a87a}.k3{--s:#ee8420}.k4{--s:#8767ee}.k5{--s:#0fa3b5}.k6{--s:#d9539f}.k7{--s:#7c9a1e}.k8{--s:#a9683a}.k9{--s:#4b57d1}.k10{--s:#c79a10}.k11{--s:#2aa3dc}.k12{--s:#c2384f}.ks{--s:#44597a}
+.sh{direction:ltr;display:flex;align-items:center;gap:10px;margin:0 -10px;padding:11px 14px;background:var(--s);color:#fff}
+.sh i{margin-left:auto;font-style:normal;font-size:24px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--s);display:grid;place-items:center;font:800 18px var(--disp)}
+h2{font:600 19px/1.3 var(--body);margin:0;text-wrap:balance}.lead{font:800 23px/1.5 var(--disp);text-wrap:balance}.lead span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--s) 32%,transparent) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.f{direction:ltr;text-align:center;font:600 22px/1.4 var(--body);color:var(--s);margin:4px 0;font-variant-numeric:tabular-nums}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--s);border-color:var(--s);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}svg text{font-family:var(--body);fill:var(--ink)}
+.chain{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr span{padding:0 6px}
+.st{direction:ltr;display:grid;gap:6px}.st div{background:var(--bg);border-radius:12px;padding:6px 12px;font-size:14px}.st b{display:block}.st span{color:var(--mute)}
+.chain span{background:var(--bg);border-radius:10px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;padding:26px 16px 24px;text-align:center}
+header h1{position:relative;font:800 42px/1.15 var(--disp);margin:0}
+header .en{position:relative;color:var(--mute);font-size:17px}
+header svg{position:relative;width:96px;margin:0 auto 4px;animation:puff 4s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+#vb{position:relative;margin-top:14px;font:700 17px var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:11px 24px;cursor:pointer;direction:ltr}
+#vm{position:fixed;inset:0;z-index:50;background:rgb(8 14 24/.88);display:none;place-items:center;padding:14px}
+#vm.on{display:grid}#vm video{max-width:100%;max-height:86vh;border-radius:18px;background:#000}
+#vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#15263b;font:700 22px var(--body);cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{direction:ltr;max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+nav a{flex:none;font:600 13px var(--body);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.big{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.big span{flex:none;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:6px 10px;color:var(--mute);background:var(--card)}
+.big span b{color:var(--air)}.big .on{background:var(--air);border-color:var(--air);color:#fff}.big .on b{color:#fff}
+</style>
+<style>
+.bk{z-index:2;position:absolute;left:14px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink);text-decoration:none}
+header h1{font:800 30px/1.25 var(--disp);direction:ltr;padding:0 44px;text-wrap:balance}
+.map{direction:ltr;display:grid;gap:8px;text-align:center}
+.map .top{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 18px/1.4 var(--body)}
+.map .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map .bx{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
+.map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 20px/1.25 var(--disp);color:var(--s)}
+.map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.tree{direction:ltr;display:grid;gap:8px}
+.tree .root{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 17px/1.4 var(--body);text-align:center}
+.tree .grp{font:800 18px/1.3 var(--disp);margin-top:6px}
+.tree .br{display:grid;gap:7px;border-left:3px solid var(--line);margin-left:10px;padding-left:12px}
+.nd{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:7px 10px;text-decoration:none;color:var(--ink);position:relative}
+.nd::before{content:"";position:absolute;left:-12px;top:50%;width:12px;border-top:3px solid var(--line)}
+.nd b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 16px var(--disp)}
+.nd strong{display:block;font-weight:600}.nd em{display:block;font-style:normal;font-size:13px;color:var(--mute);direction:rtl;text-align:left}
+.tb{overflow-x:auto;direction:ltr}table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+#pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
+.hd{direction:ltr;text-align:left;font-weight:600}
+.ph{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.cap{direction:ltr;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.bigt{direction:ltr;text-align:center;font:800 21px/1.3 var(--disp);color:var(--s);min-height:28px}
+svg{direction:ltr}.btns{direction:ltr}
+.def{direction:ltr;text-align:center;font-size:15px;font-weight:600;min-height:46px}
+.eg{direction:ltr;text-align:center;font-size:14px;color:var(--mute);min-height:22px}
+.btn{font-size:14px;padding:7px 13px}
+.stage{display:grid;place-items:center}.stage svg{max-width:300px}
+#regW{position:relative;direction:ltr}#regV{display:block;width:100%;max-width:none;height:auto;border-radius:14px;background:#fff}
+.mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid var(--s);box-shadow:0 0 0 3px #fff,inset 0 0 0 2px #fff;pointer-events:none;animation:mk 1.1s ease-in-out infinite alternate}
+@keyframes mk{from{transform:scale(.75)}to{transform:scale(1.25)}}
+.ck{font:600 14px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:5px 10px;cursor:pointer}
+.ck[aria-pressed="true"]{background:var(--s);color:#fff}
+.stage{position:relative}.pz{outline:3px dashed var(--s);outline-offset:4px;border-radius:12px}
+.qb{align-self:center;font:700 16px var(--body);color:#fff;background:var(--s);border:0;border-radius:999px;padding:10px 28px;cursor:pointer;margin-top:4px}
+#qv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qh{position:sticky;top:0;z-index:1;direction:ltr;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s);color:#fff;font:600 17px var(--body)}
+.qx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--s);font-size:20px;cursor:pointer}
+#qb{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.qs{display:grid;gap:10px}.q{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:9px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.qt{direction:ltr;text-align:left;font-weight:600}.qt b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--s);color:#fff;font:800 14px var(--disp);margin-right:8px}
+.ops{display:grid;gap:7px;direction:ltr}.op{text-align:left;font:500 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.op.ok{background:var(--ok);border-color:var(--ok);color:#fff}.op.no{background:var(--bad);border-color:var(--bad);color:#fff}.ex{font-size:14px;color:var(--mute)}
+.leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+</style>
+<style>
+.flow{direction:ltr;display:grid;gap:4px;text-align:center}.flow i{font-style:normal;color:var(--s);font-size:20px;line-height:1;font-weight:700}
+.fb{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13.5px;color:var(--mute);line-height:1.5}.fb b{display:block;color:var(--ink);font-size:15px}.fb.on{background:var(--s);color:#fff;font-weight:600;font-size:15px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.f .fr{font-size:.82em}.f sub,.f sup{font-size:.62em}.st sub,.st sup{font-size:.72em}
+.st div>span{display:block}
+</style>
+<header>
+  <a class="bk" href="../../#ff2-colloids-1" aria-label="Back">←</a>
+  <h1>Disperse Systems: Colloids (Part 1)</h1>
+</header>
+<nav><div>
+  <a href="#pic" class="k0">Overview</a><a href="#dis" class="k1">Disperse systems</a><a href="#col" class="k2">Colloid</a><a href="#app" class="k3">Applications</a><a href="#typ" class="k4">Types</a><a href="#pre" class="k5">Preparation</a><a href="#pur" class="k6">Purification</a><a href="#kin" class="k7">Kinetic</a><a href="#opt" class="k8">Optical</a><a href="#ele" class="k9">Electric</a><a href="#stb" class="k10">Stability</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="pic" class="k0">
+  <header class="sh"><h2>The lecture in one picture</h2><i>🗺️</i></header>
+  <p class="ar">المحاضرة عن الـ colloids: جزيئات صغيرة متوزعة داخل وسط ثاني.</p>
+  <p class="ar">شنو هي، شلون نحضرها وننظفها، شنو صفاتها، ومتى تخرب.</p>
+  <p class="hd">How the lecture is divided</p>
+  <div class="card tree">
+    <div class="root">Disperse systems: Colloids</div>
+    <div class="grp">What a colloid is</div>
+    <div class="br"><a class="nd k1" href="#dis"><b>1</b><span><strong>Disperse systems</strong><em class="ar">التعريف وأنواع الـ disperse systems</em></span></a><a class="nd k2" href="#col"><b>2</b><span><strong>What is a colloid?</strong><em class="ar">تعريف الـ colloid والـ sol</em></span></a><a class="nd k3" href="#app"><b>3</b><span><strong>Pharmaceutical applications</strong><em class="ar">وين نستخدم الـ colloids</em></span></a><a class="nd k4" href="#typ"><b>4</b><span><strong>Types of colloids</strong><em class="ar">lyophilic و lyophobic و association</em></span></a></div>
+    <div class="grp">Making a colloid</div>
+    <div class="br"><a class="nd k5" href="#pre"><b>5</b><span><strong>Preparation</strong><em class="ar">طرق التحضير</em></span></a><a class="nd k6" href="#pur"><b>6</b><span><strong>Purification</strong><em class="ar">طرق التنظيف</em></span></a></div>
+    <div class="grp">Properties of colloids</div>
+    <div class="br"><a class="nd k7" href="#kin"><b>7</b><span><strong>Kinetic properties</strong><em class="ar">حركة الجزيئات</em></span></a><a class="nd k8" href="#opt"><b>8</b><span><strong>Optical properties</strong><em class="ar">الـ colloid والضوء</em></span></a><a class="nd k9" href="#ele"><b>9</b><span><strong>Electric properties</strong><em class="ar">الـ charge والـ zeta potential</em></span></a></div>
+    <div class="grp">Stability</div>
+    <div class="br"><a class="nd k10" href="#stb"><b>10</b><span><strong>Stability of colloids</strong><em class="ar">flocculation و coagulation و coalescence</em></span></a></div>
+  </div>
+</section>
+
+<section id="dis" class="k1">
+  <header class="sh"><b>1</b><h2>Disperse systems</h2><i>🫧</i></header>
+  <p class="lead"><span class="ar">phase متوزع داخل phase ثاني</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">A disperse system is a two-phase system</p>
+    <div class="st">
+      <div><b>Disperse phase (dispersed phase)</b><span>dispersed as particles or droplets</span></div>
+      <div><b>Dispersion medium (continuous phase)</b><span>the phase the particles are dispersed throughout</span></div>
+    </div>
+    <p class="hd">Other names</p>
+    <div class="chain"><span>Dispersed systems</span><span>Dispersions</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">A. Types based on particle size of the dispersed phase</p>
+    <div class="btns" id="szB">
+      <button class="btn" data-k="mol" aria-pressed="false">Molecular</button>
+      <button class="btn" data-k="col" aria-pressed="true">Colloidal</button>
+      <button class="btn" data-k="coa" aria-pressed="false">Coarse</button>
+    </div>
+    <div class="stage"><svg id="szS" viewBox="0 0 320 240" style="max-width:340px" role="img" aria-label="Particles of the chosen system meeting a filter paper and a semipermeable membrane"></svg></div>
+    <div class="bigt" id="szT"></div>
+    <div class="eg" id="szE"></div>
+    <div class="st" id="szL"></div>
+  </div>
+  <div class="card tb" style="display:grid;gap:8px">
+    <p class="hd">B. Types based on the physical state of the components</p>
+    <table>
+      <tr><th>Dispersed phase</th><th>Dispersion medium</th><th>Examples</th></tr>
+      <tr><td>Liquid</td><td>Gas</td><td>Liquid aerosol</td></tr>
+      <tr><td>Solid</td><td>Gas</td><td>Powder aerosol</td></tr>
+      <tr><td>Gas</td><td>Liquid</td><td>Foam</td></tr>
+      <tr><td>Liquid</td><td>Liquid</td><td>Pharmaceutical emulsions</td></tr>
+      <tr><td>Solid</td><td>Liquid</td><td>Pharmaceutical suspensions</td></tr>
+      <tr><td>Gas</td><td>Solid</td><td>Solid foam</td></tr>
+      <tr><td>Liquid</td><td>Solid</td><td>Liquids in soft paraffin</td></tr>
+      <tr><td>Solid</td><td>Solid</td><td>Solid dispersions</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="col" class="k2">
+  <header class="sh"><b>2</b><h2>What is a colloid?</h2><i>🔬</i></header>
+  <p class="lead"><span class="ar">الحجم بين 1 nm و 1 µm</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Definition</p>
+    <p class="hd" style="font-weight:400">A colloid is a disperse system in which one phase is dispersed in the form of small particles or droplets with a size of 1 nm to 1 µm in a continuous medium.</p>
+    <div class="stage"><svg viewBox="0 0 320 84" style="max-width:380px" role="img" aria-label="Size scale: below 1 nm molecular, 1 nm to 1 µm colloidal, above 1 µm coarse">
+      <rect x="10" y="30" width="90" height="22" rx="6" fill="var(--bg)" stroke="var(--line)"/><rect x="100" y="26" width="120" height="30" rx="6" style="fill:var(--s)"/><rect x="220" y="30" width="90" height="22" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="55" y="45" text-anchor="middle" font-size="11" font-weight="600">Molecular</text><text x="160" y="46" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">Colloid</text><text x="265" y="45" text-anchor="middle" font-size="11" font-weight="600">Coarse</text>
+      <text x="100" y="74" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--s)">1 nm</text><text x="220" y="74" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--s)">1 µm</text>
+      <path d="M100 20V62M220 20V62" stroke-width="2" stroke-dasharray="4 3" style="stroke:var(--s)"/>
+    </svg></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The name depends on what is dispersed in the liquid</p>
+    <div class="st">
+      <div><b>Liquid-in-liquid colloid</b><span>an emulsion system</span><span style="display:block">e.g. a microemulsion or nanoemulsion</span></div>
+      <div><b>Solid-in-liquid colloid</b><span>called a "sol" when present in the liquid state</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Sol</p>
+    <div class="st">
+      <div><b>Usual meaning</b><span>colloidal dispersions of solids in liquids when present in the liquid state</span></div>
+      <div><b>Also</b><span>may be used for dispersions in gaseous media</span></div>
+    </div>
+    <p class="hd">Examples of sols</p>
+    <div class="st">
+      <div><b>Hydrosol</b><span>a dispersion in water</span></div>
+      <div><b>Alcosol</b><span>a dispersion in alcohol</span></div>
+      <div><b>Aerosol</b><span>a dispersion in air</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="app" class="k3">
+  <header class="sh"><b>3</b><h2>Pharmaceutical applications of colloids</h2><i>💊</i></header>
+  <p class="lead"><span class="ar">نبي surface area أكبر شي</span></p>
+  <p class="ar">الـ colloidal dispersions نختارها لما نحتاج نكبر الـ surface area مال الـ dispersed phase</p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Colloid and what it is used for</p>
+    <div class="st">
+      <div><b>Colloidal kaolin</b><span>toxin absorption in the gastrointestinal tract</span></div>
+      <div><b>Colloidal aluminum hydroxide</b><span>antacid</span></div>
+      <div><b>Psyllium hydrophilic colloid (Metamucil®)</b><span>oral laxative</span></div>
+      <div><b>Colloidal dispersion of amphotericin B and sodium cholesteryl sulfate (Amphocil®)</b><span>antifungal agent</span></div>
+      <div><b>Colloidal silver chloride, silver iodide and silver protein</b><span>effective germicides</span><span style="display:block">They do not cause irritation compared to ionic silver salts.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Colloids as drug delivery systems</p>
+    <div class="chain"><span>Microemulsions</span><span>Micelles</span><span>Nanoparticles</span><span>Nanocrystals</span></div>
+  </div>
+</section>
+
+<section id="typ" class="k4">
+  <header class="sh"><b>4</b><h2>Types of colloids</h2><i>🧪</i></header>
+  <p class="lead"><span class="ar">الجزيئات تحب الـ solvent أو تكرهه؟</span></p>
+  <p class="ar">التقسيم على حسب الـ interaction بين الـ dispersed particles والـ dispersion medium</p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 3 types</p>
+    <div class="btns" id="tyB">
+      <button class="btn" data-k="0" aria-pressed="true">Lyophilic</button>
+      <button class="btn" data-k="1" aria-pressed="false">Lyophobic</button>
+      <button class="btn" data-k="2" aria-pressed="false">Association</button>
+    </div>
+    <div class="stage"><svg id="tyS" viewBox="0 0 300 180" style="max-width:340px" role="img" aria-label="Drawing of the chosen type of colloid"></svg></div>
+    <div class="bigt" id="tyT"></div>
+    <div class="st" id="tyL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Comparison of properties of colloidal sols</p>
+    <div class="btns" id="cmB"></div>
+    <div class="st" id="cmL"></div>
+    <div class="st"><div><b>CMC</b><span>critical micelle concentration</span></div></div>
+  </div>
+</section>
+
+<section id="pre" class="k5">
+  <header class="sh"><b>5</b><h2>Preparation of colloids</h2><i>⚙️</i></header>
+  <p class="lead"><span class="ar">نكسر الكبير، أو نجمع الصغير</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Lyophilic colloids</p>
+    <div class="st"><div><b>Spontaneous</b><span>e.g. gelatin soaked in water</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Lyophobic colloids: 2 ways</p>
+    <div class="btns" id="prB">
+      <button class="btn" data-k="0" aria-pressed="true">A. Dispersion</button>
+      <button class="btn" data-k="1" aria-pressed="false">B. Condensation</button>
+    </div>
+    <div class="stage"><svg id="prS" viewBox="0 0 300 150" style="max-width:340px" role="img" aria-label="Animation of the chosen preparation method"></svg></div>
+    <div class="bigt" id="prT"></div>
+    <div class="def" id="prD"></div>
+    <p class="hd" id="prH"></p>
+    <div class="st" id="prL"></div>
+  </div>
+</section>
+
+<section id="pur" class="k6">
+  <header class="sh"><b>6</b><h2>Purification of colloids</h2><i>🧹</i></header>
+  <p class="lead"><span class="ar">الصغير يطلع، والـ colloid يبقى</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 3 methods</p>
+    <div class="btns" id="puB">
+      <button class="btn" data-k="0" aria-pressed="true">A. Dialysis</button>
+      <button class="btn" data-k="1" aria-pressed="false">B. Electrodialysis</button>
+      <button class="btn" data-k="2" aria-pressed="false">C. Ultrafiltration</button>
+    </div>
+    <div class="stage"><svg id="puS" viewBox="0 0 300 200" style="max-width:340px" role="img" aria-label="Animation of the chosen purification method"></svg></div>
+    <div class="bigt" id="puT"></div>
+    <div class="def" id="puD"></div>
+    <div class="leg"><span><i style="background:#e0569b"></i>Colloidal particle</span><span><i style="background:#2783d6"></i>Small molecule / ion</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Why a membrane and not a filter paper</p>
+    <div class="st">
+      <div><b>Semipermeable membrane</b><span>Colloidal particles cannot cross it, while small molecules pass through.</span></div>
+      <div><b>Regular filter papers</b><span>cannot retain colloidal particles due to their large pore sizes</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kin" class="k7">
+  <header class="sh"><b>7</b><h2>Kinetic properties</h2><i>🏃</i></header>
+  <p class="lead"><span class="ar">الجزيئات دايم تتحرك</span></p>
+  <p class="ar">الـ kinetic properties سببها حركة الجزيئات بالنسبة للـ dispersion medium</p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The 5 kinetic properties</p>
+    <div class="chain"><span>1 Brownian movement</span><span>2 Diffusion</span><span>3 Sedimentation</span><span>4 Osmotic pressure</span><span>5 Viscosity</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">1. Brownian movement</p>
+    <div class="stage"><svg id="brS" viewBox="0 0 300 150" style="max-width:360px" role="img" aria-label="Three particles of increasing size: the bigger the particle, the less Brownian movement"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="st">
+      <div><b>Cause</b><span>Bombardment of the colloidal particles by the molecules of the dispersion medium.</span></div>
+      <div><b>Result</b><span>Colloidal particles move randomly.</span></div>
+      <div><b>Particle size</b><span>Brownian movement decreases with an increase in the size of the colloidal particles.</span></div>
+      <div><b>Suspensions</b><span>do not have Brownian movement</span></div>
+    </div>
+    <p class="hd">Consequences of Brownian movement</p>
+    <div class="st">
+      <div><b>1. Stability of colloids</b><span>The force of gravity is counteracted by Brownian movement.</span></div>
+      <div><b>2. Diffusion</b><span>The colloidal sols migrate from a region of high concentration to a region of low concentration.</span></div>
+      <div><b>3. Colligative properties</b><span>Colloidal sols show colligative properties, e.g. colloids have osmotic pressure.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">2. Diffusion</p>
+    <p class="hd" style="font-weight:400">Diffusion of particles according to a concentration gradient.</p>
+    <div class="stage"><svg id="dfS" viewBox="0 0 300 110" style="max-width:360px" role="img" aria-label="Particles spreading from the crowded side to the empty side"></svg></div>
+    <p class="hd">Fick's law</p>
+    <p class="f"><span class="fr"><span>dm</span><span>dt</span></span> = − D A <span class="fr"><span>dC</span><span>dx</span></span></p>
+    <div class="st">
+      <div><b>dm/dt</b><span>mass of substance diffusing in time dt</span></div>
+      <div><b>A</b><span>area through which diffusion occurs</span></div>
+      <div><b>dC</b><span>change of concentration</span></div>
+      <div><b>dx</b><span>distance traveled</span></div>
+      <div><b>dC/dx</b><span>concentration gradient</span></div>
+      <div><b>D</b><span>diffusion coefficient</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">3. Sedimentation</p>
+    <div class="btns" id="sdB">
+      <button class="btn" data-k="0" aria-pressed="true">Gravity</button>
+      <button class="btn" data-k="1" aria-pressed="false">Centrifugal force</button>
+    </div>
+    <div class="stage"><svg id="sdS" viewBox="0 0 300 170" style="max-width:340px" role="img" aria-label="Colloidal particles under gravity and in a centrifuge"></svg></div>
+    <div class="def" id="sdD"></div>
+    <p class="hd" id="sdH"></p>
+    <p class="f" id="sdF"></p>
+    <div class="st" id="sdL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">4. Osmotic pressure</p>
+    <p class="hd" style="font-weight:400">Flow of a solvent (e.g. water) across a semipermeable membrane to make concentrations on both sides equal.</p>
+    <div class="stage"><svg id="osS" viewBox="0 0 300 130" style="max-width:340px" role="img" aria-label="Water crossing a semipermeable membrane toward the concentrated side"></svg></div>
+    <p class="hd">Van't Hoff equation</p>
+    <p class="f">π = M R T</p>
+    <div class="st">
+      <div><b>Used for</b><span>very dilute solutions (ideal, lyophobic or spherocolloidal sols)</span></div>
+      <div><b>π</b><span>osmotic pressure</span></div>
+      <div><b>M</b><span>molar concentration (number of moles per liter)</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">5. Viscosity</p>
+    <p class="hd">The Einstein equation for dilute colloidal dispersions</p>
+    <p class="f">η = η<sub>o</sub> ( 1 + 2.5 Φ )</p>
+    <div class="st">
+      <div><b>η<sub>o</sub></b><span>viscosity of the dispersion medium</span></div>
+      <div><b>η</b><span>viscosity of the disperse system</span></div>
+      <div><b>Φ</b><span>the volume fraction of colloidal particles (volume of the particles relative to the volume of the dispersion)</span></div>
+    </div>
+    <p class="hd">Relative viscosity</p>
+    <p class="f">η<sub>rel</sub> = <span class="fr"><span>η</span><span>η<sub>o</sub></span></span> = 1 + 2.5 Φ</p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Effect of the shape of the particles on viscosity</p>
+    <div class="stage"><svg viewBox="0 0 300 96" style="max-width:360px" role="img" aria-label="Particle shapes: sphere, rod, disc, random coil">
+      <circle cx="36" cy="40" r="20" fill="none" stroke-width="3" style="stroke:var(--s)"/>
+      <rect x="80" y="33" width="52" height="14" rx="7" fill="none" stroke-width="3" style="stroke:var(--s)"/>
+      <ellipse cx="176" cy="40" rx="24" ry="10" fill="none" stroke-width="3" transform="rotate(-25 176 40)" style="stroke:var(--s)"/>
+      <path d="M226 30c8-12 18 6 26-2s16 4 10 12-20-2-24 8 14 8 22 4 14 8 4 12-26 2-34-6-10-12-4-16z" fill="none" stroke-width="3" stroke-linejoin="round" style="stroke:var(--s)"/>
+      <text x="36" y="86" text-anchor="middle" font-size="12" font-weight="600">Sphere</text><text x="106" y="86" text-anchor="middle" font-size="12" font-weight="600">Rod</text><text x="176" y="86" text-anchor="middle" font-size="12" font-weight="600">Disc</text><text x="250" y="86" text-anchor="middle" font-size="12" font-weight="600">Random coil</text>
+    </svg></div>
+    <div class="st">
+      <div><b>At a fixed particle fraction</b><span>Colloids with spherical particles are of relatively low viscosity as compared to systems with linear particles.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="opt" class="k8">
+  <header class="sh"><b>8</b><h2>Optical properties</h2><i>🔦</i></header>
+  <p class="lead"><span class="ar">الـ colloid يبين مسار الضوء</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The Faraday-Tyndall effect</p>
+    <div class="stage"><svg id="tnS" viewBox="0 0 300 150" style="max-width:360px" role="img" aria-label="A beam of light through a solution and through a colloid"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="st">
+      <div><b>Light and the dispersed phase</b><span>Light may be absorbed, scattered, polarized or reflected by the dispersed phase of a colloid.</span></div>
+      <div><b>Tyndall effect</b><span>Light scattering and cone formation with turbid appearance of the colloid.</span></div>
+      <div><b>Cause</b><span>light scattering by colloidal particles</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ele" class="k9">
+  <header class="sh"><b>9</b><h2>Electric properties</h2><i>⚡</i></header>
+  <p class="lead"><span class="ar">الـ charge تبعد الجزيئات عن بعض</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Why particles in liquids are charged: 2 reasons</p>
+    <div class="st">
+      <div><b>1. Selective adsorption of a particular ionic species present in solution</b><span>H<sub>3</sub>O<sup>+</sup> or OH<sup>−</sup> in aqueous media.</span><span style="display:block">Added ions to colloidal dispersions.</span><span style="display:block">e.g. addition of dilute solution of KI to an equimolar solution of AgNO<sub>3</sub> results in a positively charged colloidal AgI.</span></div>
+      <div><b>2. Ionization of surface groups as COOH or NH<sub>2</sub></b><span>The charge depends on pH.</span><span style="display:block">e.g. proteins</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Protein charge depends on pH</p>
+    <div class="btns" id="phB">
+      <button class="btn" data-k="0" aria-pressed="true">Acidic</button>
+      <button class="btn" data-k="1" aria-pressed="false">Iso-electric point</button>
+      <button class="btn" data-k="2" aria-pressed="false">Alkaline</button>
+    </div>
+    <div class="stage"><svg id="phS" viewBox="0 0 300 150" style="max-width:320px" role="img" aria-label="A protein and its surface charges at the chosen pH"></svg></div>
+    <div class="bigt" id="phT"></div>
+    <div class="st" id="phL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Forces of interaction between colloidal particles</p>
+    <div class="btns" id="foB">
+      <button class="btn" data-k="0" aria-pressed="true">Electrostatic forces</button>
+      <button class="btn" data-k="1" aria-pressed="false">Van der Waals forces</button>
+    </div>
+    <div class="stage"><svg id="foS" viewBox="0 0 300 120" style="max-width:340px" role="img" aria-label="Two particles approaching each other under the chosen force"></svg></div>
+    <div class="bigt" id="foT"></div>
+    <div class="st" id="foL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Zeta (ζ) potential</p>
+    <div class="st">
+      <div><b>What it measures</b><span>degree of electric charge on particles relative to bulk medium in which they are suspended</span></div>
+      <div><b>What it represents</b><span>the sign and magnitude of electrical charge on surface of particles</span></div>
+      <div><b>Unit</b><span>millivolts, e.g. +10 mV, −30 mV</span></div>
+    </div>
+    <p class="hd">Large ζ</p>
+    <div class="st">
+      <div><span>Significant repulsion when particles have same charge</span></div>
+      <div><span>Large difference in charge between particle and medium</span></div>
+      <div><span>Thick diffuse layer</span></div>
+      <div><span>Dispersion stability may be sensitive to changes in ionic content of system</span></div>
+    </div>
+    <p class="hd">Small ζ</p>
+    <div class="st">
+      <div><span>Less repulsion</span></div>
+      <div><span>Small charge difference</span></div>
+      <div><span>Thin diffuse layer</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Effect of electrolytes on the double layer</p>
+    <div class="btns" id="zeB">
+      <button class="btn" data-k="0" aria-pressed="true">Low</button>
+      <button class="btn" data-k="1" aria-pressed="false">Intermediate</button>
+      <button class="btn" data-k="2" aria-pressed="false">High</button>
+    </div>
+    <div class="stage"><svg id="zeS" viewBox="0 0 300 150" style="max-width:360px" role="img" aria-label="Charged surface and its diffuse layer at the chosen electrolyte concentration"></svg></div>
+    <div class="bigt" id="zeT"></div>
+    <p class="hd">High concentration of electrolytes</p>
+    <div class="st">
+      <div><b>1</b><span>Compresses the double layer.</span></div>
+      <div><b>2</b><span>Decreases the magnitude of the zeta potential.</span></div>
+      <div><b>Example</b><span>Zeta potential may decrease from −20 mV to −10 mV with increase in NaCl concentration from 10<sup>−4</sup> M to 10<sup>−1</sup> M.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stb" class="k10">
+  <header class="sh"><b>10</b><h2>Stability of colloids</h2><i>⚖️</i></header>
+  <p class="lead"><span class="ar">إذا تجمعت: ترجع بالرج أو لا؟</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Colloids are more physically stable than suspensions and emulsions</p>
+    <div class="st">
+      <div><b>Reason</b><span>lower sedimentation rate</span></div>
+      <div><b>Due to</b><span>Smaller particle size</span><span style="display:block">Brownian movement</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Physical stability of a colloidal system</p>
+    <div class="flow">
+      <div class="fb on">Brownian movement</div><i>↓</i>
+      <div class="fb on">Collisions</div><i>↓</i>
+      <div class="f2">
+        <div class="fb"><b>Stable system</b>freely dispersed single particles</div>
+        <div class="fb"><b>Aggregation</b>collection of particles into groups</div>
+      </div>
+      <i style="text-align:right;padding-right:22%">↓</i>
+      <div class="f2">
+        <div class="fb"><b>Flocculation</b>Particles are loosely aggregated in open structures.<br>Reversible and temporary.</div>
+        <div class="fb"><b>Coagulation</b>Particles are closely aggregated and difficult to redisperse.<br>Destructive and permanent.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">What happens to the particles</p>
+    <div class="btns" id="stB">
+      <button class="btn" data-k="0" aria-pressed="true">Flocculation</button>
+      <button class="btn" data-k="1" aria-pressed="false">Coagulation</button>
+      <button class="btn" data-k="2" aria-pressed="false">Coalescence</button>
+    </div>
+    <div class="stage"><svg id="stS" viewBox="0 0 300 160" style="max-width:340px" role="img" aria-label="Animation of the chosen instability"></svg></div>
+    <div class="bigt" id="stT"></div>
+    <div class="st" id="stL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Side by side</p>
+    <div class="st">
+      <div><b>Flocculation</b><span>loosely packed, open structure</span><span>reversible (e.g. by shaking)</span></div>
+      <div><b>Coagulation</b><span>closely and tightly packed</span><span>irreversible</span></div>
+      <div><b>Coalescence</b><span>particle structure completely lost, a single layer</span><span>irreversible</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lerp=(a,b,u)=>a+(b-a)*u;
+const ez=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+const R=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
+const wob=(i,t,a,s=1)=>[a*(Math.sin(t*1.7*s+i*2.1)+.6*Math.sin(t*3.1*s+i*5.3)),a*(Math.cos(t*1.3*s+i*3.7)+.6*Math.sin(t*2.7*s+i*1.9))];
+const chips=(sel,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.k)});
+const rows=a=>a.map(r=>`<div>${r[0]?`<b>${r[0]}</b>`:''}<span>${r[1]}</span></div>`).join('');
+const tx=(x,y,t,a='middle',sz=12,c='var(--mute)',w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+const dot=(x,y,r,c,o=1)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" opacity="${o}"/>`;
+const enw=t=>t.replace(/[A-Za-z][A-Za-z0-9 \-\/(),']*[A-Za-z0-9)]/g,m=>'<span class="en">'+m+'</span>');
+$$('.ar').forEach(e=>e.innerHTML=enw(e.textContent));
+const WATER='var(--airsoft)',COL='#e0569b',ION='#2783d6';
+let T=0;
+
+/* 1 size */
+const SZ={mol:['Molecular dispersions','Homogenous system',[['Particle size','< 1.0 nm'],['Seen by','Particles invisible in electron microscope.'],['Passes through','Semipermeable membrane.'],['Diffusion','Particles undergo rapid diffusion.'],['e.g.','Ordinary ions, oxygen molecules.']],2,216,5,2.2],
+col:['Colloidal systems','Non homogenous system',[['Particle size','1.0 nm to 1.0 µm'],['Seen by','Not detected by ordinary microscope, but under ultra microscope. Visible in electron microscope.'],['Passes through','Filter paper, but not semipermeable membrane.'],['Diffusion','Diffuse very slowly.'],['e.g.','Natural and synthetic polymers.']],4.5,152,2,.7],
+coa:['Coarse dispersions','Non homogenous system',[['Particle size','> 1.0 µm'],['Seen by','Particles visible under microscope.'],['Passes through','Neither normal filter paper nor semipermeable membrane.'],['Diffusion','Particles do not diffuse.'],['e.g.','Pharmaceutical emulsions and suspensions.']],9,76,0,0]};
+let szK='col';
+function setSz(k){szK=k;const s=SZ[k];$('#szT').textContent=s[0];$('#szE').textContent=s[1];$('#szL').innerHTML=rows(s[2])}
+chips('#szB',setSz);setSz('col');
+function drawSz(){const s=SZ[szK],t=reduce?6:T%7;let h=`<rect x="20" y="10" width="180" height="220" rx="10" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/>`;
+  h+='<line x1="20" y1="92" x2="200" y2="92" stroke="#b79f76" stroke-width="5" stroke-dasharray="14 9"/><line x1="20" y1="166" x2="200" y2="166" stroke-width="4" stroke-dasharray="5 4" style="stroke:var(--s)"/>';
+  h+=tx(208,96,'Filter paper','start',12,'var(--ink)')+tx(208,164,'Semipermeable','start',12,'var(--ink)')+tx(208,178,'membrane','start',12,'var(--ink)');
+  for(let i=0;i<14;i++){const x0=34+R(i,1)*152,y0=20+R(i,2)*44,stop=s[4]-R(i,3)*(szK==='mol'?30:16),y=Math.min(y0+t*(34+R(i,4)*26),stop),w=wob(i,T,s[5],s[6]);
+    h+=dot(Math.max(28,Math.min(192,x0+w[0])),y+(y<stop?w[1]:w[1]*.4),s[3],'var(--s)')}
+  $('#szS').innerHTML=h}
+
+/* 4 types */
+const TY=[['Lyophilic colloids',[['Meaning','Solvent-loving.'],['Around the particle','Solvent sheath.'],['If the continuous phase is water','Hydrophilic.'],['Made of','Mostly organic molecules.'],['e.g. in water','Acacia, tragacanth and insulin.'],['e.g. in benzene','Rubber and polystyrene.']]],
+['Lyophobic colloids',[['Meaning','Solvent-hating.'],['If the continuous phase is water','Hydrophobic.'],['Made of','Mostly inorganic particles.'],['e.g.','Gold, silver, sulfur and silver iodide.']]],
+['Association colloids',[['Nature','Amphiphilic.'],['e.g.','Surfactant micelles.']]]];
+let tyI=0;function setTy(k){tyI=+k;$('#tyT').textContent=TY[tyI][0];$('#tyL').innerHTML=rows(TY[tyI][1])}
+chips('#tyB',setTy);setTy(0);
+function drawTy(){let h='';const t=T;
+  if(tyI===0){const p=reduce?1:ez((t%6)/2.6);for(let i=0;i<16;i++){const a=i/16*Math.PI*2,r=lerp(64+R(i,1)*22,37,p),w=wob(i,t,p>.95?1.2:3,1.4);h+=dot(150+Math.cos(a+ (1-p)*R(i,2)*2)*r*1.25+w[0],98+Math.sin(a+(1-p)*R(i,2)*2)*r*.8+w[1],5,ION)}
+    h+=`<ellipse cx="150" cy="98" rx="34" ry="24" fill="${COL}"/>`+tx(150,102,'Particle','middle',12,'#fff',700)+tx(150,16,p>.9?'Solvent sheath':'Solvent molecules','middle',13,'var(--s)',700)}
+  else if(tyI===1){for(let i=0;i<16;i++){const a=i/16*Math.PI*2+t*.15*(i%2?1:-1),r=62+R(i,1)*26,w=wob(i,t,4,1.3);h+=dot(150+Math.cos(a)*r*1.4+w[0],92+Math.sin(a)*r*.8+w[1],5,ION)}
+    h+=`<circle cx="150" cy="92" r="27" fill="#d9a520"/>`+tx(150,96,'Particle','middle',12,'#fff',700)+tx(150,16,'No solvent sheath','middle',13,'var(--s)',700)}
+  else{const c=t%8,p=reduce?1:ez((c-1.5)/2.6),N=14;
+    for(let i=0;i<N;i++){const a=i/N*Math.PI*2,ex=150+Math.cos(a)*38,ey=96+Math.sin(a)*38,sx=24+R(i,1)*252,sy=36+R(i,2)*120,sa=R(i,3)*6.28,w=wob(i,t,(1-p)*4+.6),x=lerp(sx,ex,p)+w[0],y=lerp(sy,ey,p)+w[1],ang=lerp(sa,a+Math.PI,p),tx2=x+Math.cos(ang)*22,ty2=y+Math.sin(ang)*22;
+      h+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#e99a22" stroke-width="3" stroke-linecap="round"/>`+dot(x,y,6,'var(--s)')}
+    h+=tx(150,18,p<.5?'Conc. below the CMC':'Conc. exceeds the CMC: micelle','middle',13,'var(--s)',700)}
+  $('#tyS').innerHTML=h}
+const CM=[['Dispersed phase','Large organic molecules lying within colloidal size range.','Aggregates (micelles) of small organic molecules or ions whose size individually is below the colloidal range.','Inorganic particles, such as gold or silver.'],
+['Solvation','Molecules of dispersed phase are solvated, i.e. they are associated with the molecules comprising the dispersion medium.','Hydrophilic or lipophilic portion of the molecule is solvated, depending on whether the dispersion medium is aqueous or non-aqueous.','Little if any interaction (solvation) occurs between particles and dispersion medium.'],
+['Formation','Molecules disperse spontaneously to form colloidal solution.','Colloidal aggregates are formed spontaneously when the conc. of amphiphil exceeds the CMC.','Material does not disperse spontaneously, and special procedures must be adopted to produce colloidal dispersion.'],
+['Viscosity','Viscosity of the dispersion medium is increased greatly by the presence of the dispersed phase.<br>At sufficiently high conc. the sol becomes a gel.<br>Viscosity and gel formation are related to solvation effects and to the shape of molecules (asymmetric).','Viscosity of the system increases as the concentration of the amphiphil increases, as micelles increase in number and become asymmetric.','Viscosity of the dispersion medium is not increased by the presence of lyophobic colloidal particles, which tend to be un-solvated and symmetric.'],
+['Electrolytes','Dispersions are stable in the presence of electrolytes.<br>They may be salted out by high conc. of very soluble electrolytes.','In aqueous solutions, the critical micelle conc. is reduced by the addition of electrolytes.<br>Salting out may occur at higher salt conc.','Lyophobic dispersions are unstable in the presence of small conc. of electrolytes.<br>Effect is due to neutralization of the charge on the particles.<br>Lyophilic colloids exert a protective effect.']];
+$('#cmB').innerHTML=CM.map((c,i)=>`<button class="btn" data-k="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+function setCm(k){const c=CM[+k];$('#cmL').innerHTML=rows([['Lyophilic',c[1]],['Association',c[2]],['Lyophobic',c[3]]])}
+chips('#cmB',setCm);setCm(0);
+
+/* 5 preparation */
+const PR=[['Dispersion methods','Breakdown of coarse particles.','The methods',[['Colloid mill',''],['Electric dispersion',''],['Ultrasonic irradiation',''],['Peptization','Addition of preferentially adsorbed ions at enough concentration to cause repulsion between particles.']]],
+['Condensation methods','Aggregation of subcolloidal particles.','The methods',[['1. Chemical reaction','Reduction, oxidation or hydrolysis.<br>Reduction e.g. preparation of colloidal Ag by reduction of silver nitrate.'],['2. Change of solvent (physical method)','Precipitation of colloidal sulfur from alcoholic solution by addition of water.']]]];
+let prI=0;function setPr(k){prI=+k;const p=PR[prI];$('#prT').textContent=p[0];$('#prD').textContent=p[1];$('#prH').textContent=p[2];$('#prL').innerHTML=p[3].map(r=>`<div><b>${r[0]}</b>${r[1]?`<span>${r[1]}</span>`:''}</div>`).join('')}
+chips('#prB',setPr);setPr(0);
+function drawPr(){const c=T%6,p=reduce?1:ez((c-.8)/2.8);let h=`<rect x="10" y="8" width="280" height="134" rx="12" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/>`;
+  if(prI===0){for(let i=0;i<16;i++){const ex=36+(i%8)*32+R(i,1)*10,ey=46+Math.floor(i/8)*56+R(i,2)*14,w=wob(i,T,p*1.6);h+=dot(lerp(150+(R(i,3)-.5)*40,ex,p)+w[0],lerp(75+(R(i,4)-.5)*40,ey,p)+w[1],6,'var(--s)',p>.05?1:0)}
+    h+=`<circle cx="150" cy="75" r="${lerp(42,0,ez(p*1.5))}" style="fill:var(--s)"/>`+tx(150,28,p<.5?'Coarse particle':'Colloidal particles','middle',12,'var(--ink)')}
+  else{const C=[[60,52],[150,44],[240,56],[95,108],[200,108]];for(let i=0;i<60;i++){const k=i%5,a=R(i,5)*6.28,r=R(i,6)*8,w=wob(i,T,(1-p)*2);h+=dot(lerp(20+R(i,1)*260,C[k][0]+Math.cos(a)*r,p)+w[0],lerp(18+R(i,2)*114,C[k][1]+Math.sin(a)*r,p)+w[1],1.8,'var(--s)')}
+    C.forEach(q=>h+=`<circle cx="${q[0]}" cy="${q[1]}" r="10" style="fill:var(--s)" opacity="${ez((p-.75)*4)}"/>`);h+=tx(150,28,p<.5?'Subcolloidal particles':'Colloidal particles','middle',12,'var(--ink)')}
+  $('#prS').innerHTML=h}
+
+/* 6 purification */
+const PU=[['Dialysis','The use of semipermeable membranes for separating particles of colloidal dimensions from smaller particles, molecules and ions.'],
+['Electrodialysis','Application of an electric potential across the semipermeable membrane.'],
+['Ultrafiltration','Application of a pressure or suction across a filter membrane.']];
+let puI=0;function setPu(k){puI=+k;$('#puT').textContent=PU[puI][0];$('#puD').textContent=PU[puI][1]}
+chips('#puB',setPu);setPu(0);
+function drawPu(){let h='';const cyc=puI===1?4.5:8,c=T%cyc;
+  if(puI<2){h+=`<rect x="14" y="26" width="272" height="164" rx="10" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/><rect x="100" y="46" width="100" height="124" rx="26" fill="var(--card)" stroke-width="3.500" stroke-dasharray="6 4" style="stroke:var(--s)"/>`;
+    h+=tx(150,18,'Semipermeable membrane','middle',12,'var(--ink)')+tx(puI?150:56,puI?186:44,'Solvent','middle',12);
+    if(puI){h+='<rect x="24" y="40" width="10" height="136" rx="3" fill="#d4435b"/><rect x="266" y="40" width="10" height="136" rx="3" fill="#44597a"/>'+tx(40,54,'Anode +','start',12,'var(--ink)')+tx(260,54,'Cathode −','end',12,'var(--ink)')}
+    for(let i=0;i<8;i++){const w=wob(i,T,3);h+=dot(122+R(i,1)*56+w[0],70+R(i,2)*76+w[1],7,COL)}
+    for(let i=0;i<14;i++){const left=i%2,p=reduce?1:ez((c-R(i,3)*cyc*.35)/(cyc*.5)),sx=116+R(i,4)*68,sy=62+R(i,5)*92,ex=left?(puI?44:26+R(i,6)*60):(puI?256:214+R(i,6)*60),ey=puI?sy:40+R(i,7)*140,w=wob(i,T,2.5,2);
+      h+=dot(lerp(sx,ex,p)+w[0],lerp(sy,ey,p)+w[1],2.8,ION)}}
+  else{h+=`<rect x="90" y="30" width="120" height="86" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><path d="M90 116H210V140L160 180H140L90 140Z" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/><line x1="90" y1="116" x2="210" y2="116" stroke-width="4" stroke-dasharray="5 4" style="stroke:var(--s)"/>`;
+    const a=reduce?0:4*Math.sin(T*3);[120,150,180].forEach(x=>h+=`<path d="M${x} ${8+a}V${24+a}M${x-5} ${18+a}L${x} ${25+a}L${x+5} ${18+a}" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--s)"/>`);
+    h+=tx(216,22,'Gas pressure','start',12,'var(--ink)')+tx(216,76,'Sol +','start',12,'var(--ink)')+tx(216,90,'electrolyte','start',12,'var(--ink)')+tx(216,120,'Ultrafilter','start',12,'var(--ink)')+tx(216,156,'Water +','start',12,'var(--ink)')+tx(216,170,'electrolyte','start',12,'var(--ink)');
+    for(let i=0;i<8;i++){const w=wob(i,T,2.5);h+=dot(104+R(i,1)*92+w[0],Math.min(106,lerp(46+R(i,2)*40,84+R(i,2)*20,ez(c/5))+w[1]),7,COL)}
+    for(let i=0;i<14;i++){const p=reduce?1:ez((c-R(i,3)*2.8)/4),w=wob(i,T,2,2);h+=dot(lerp(100+R(i,4)*100,128+R(i,4)*44,p)+w[0],lerp(40+R(i,5)*66,126+R(i,6)*34,p)+w[1],2.8,ION)}}
+  $('#puS').innerHTML=h}
+
+/* 7 kinetic */
+function drawBr(){let h='';const P=[['Small colloidal','particle',5,13],['Larger colloidal','particle',10,5],['Suspension','particle',17,0]];
+  P.forEach((q,k)=>{const x0=10+k*97;h+=`<rect x="${x0}" y="8" width="86" height="100" rx="10" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/>`;
+    for(let i=0;i<12;i++){const w=wob(i+k*20,T,5,3);h+=dot(x0+10+R(i+k*20,1)*66+w[0],18+R(i+k*20,2)*80+w[1],1.6,ION,.8)}
+    const w=wob(k*7+3,T,q[3],1.6),y=k===2?108-q[2]-2:58+w[1];h+=dot(x0+43+(k===2?0:w[0]),y,q[2],'var(--s)')+tx(x0+43,124,q[0],'middle',11,'var(--ink)')+tx(x0+43,138,q[1],'middle',11,'var(--ink)')});
+  $('#brS').innerHTML=h}
+function drawDf(){const c=T%8,p=reduce?.5:ez(c/5.5);let h=`<rect x="10" y="8" width="280" height="76" rx="10" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/>`;
+  for(let i=0;i<30;i++){const w=wob(i,T,2.5,1.5);h+=dot(lerp(18+R(i,1)*70,18+R(i,3)*264,p)+w[0],18+R(i,2)*56+w[1],4,'var(--s)')}
+  h+=tx(14,102,'High concentration','start',12,'var(--ink)')+tx(286,102,'Low concentration','end',12,'var(--ink)')+'<path d="M134 98H160M154 93L161 98L154 103" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--s)"/>';
+  $('#dfS').innerHTML=h}
+const SD=[['For a spherical particle under gravity.','Stokes\' law','v = <span class="fr"><span>dx</span><span>dt</span></span> = <span class="fr"><span>2 r<sup>2</sup> (σ − ρ<sub>o</sub>) g</span><span>9 η</span></span>',[['x','distance to be travelled'],['dx/dt','rate of sedimentation'],['r','radius of the particle'],['σ','density of the particle'],['ρ<sub>o</sub>','density of the medium'],['η','viscosity of the medium'],['g','acceleration due to gravity']]],
+['For colloidal particles, gravity is not enough to cause sedimentation, and centrifugal force is required.','In a centrifuge','v = <span class="fr"><span>dx</span><span>dt</span></span> = <span class="fr"><span>2 r<sup>2</sup> (σ − ρ<sub>o</sub>) w<sup>2</sup> x</span><span>9 η</span></span>',[['w','angular velocity'],['x','distance of the particle from the center of rotation']]]];
+let sdI=0;function setSd(k){sdI=+k;const s=SD[sdI];$('#sdD').textContent=s[0];$('#sdH').textContent=s[1];$('#sdF').innerHTML=s[2];$('#sdL').innerHTML=rows(s[3])}
+chips('#sdB',setSd);setSd(0);
+function drawSd(){let h='';
+  if(sdI===0){h+=`<rect x="120" y="10" width="60" height="150" rx="26" fill="${WATER}" stroke="var(--line)" stroke-width="2"/>`;for(let i=0;i<12;i++){const w=wob(i,T,4,1.4);h+=dot(132+R(i,1)*36+w[0],28+R(i,2)*112+w[1],4.5,'var(--s)')}
+    h+='<path d="M220 50V110M213 102L220 111L227 102" fill="none" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/>'+tx(232,84,'Gravity','start',12,'var(--ink)')}
+  else{const c=T%7,p=reduce?1:ez((c-.5)/4),ang=reduce?20:T*150;h+='<circle cx="150" cy="85" r="74" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>';
+    let g=`<rect x="14" y="-13" width="58" height="26" rx="12" fill="${WATER}" stroke="var(--line)" stroke-width="2"/><line x1="0" y1="0" x2="14" y2="0" stroke="var(--mute)" stroke-width="3"/>`;
+    for(let i=0;i<10;i++)g+=dot(lerp(22+R(i,1)*42,56+R(i,1)*10,p),-7+R(i,2)*14,3.2,'var(--s)');
+    h+=`<g transform="translate(150 85) rotate(${ang.toFixed(1)})">${g}</g><g transform="translate(150 85) rotate(${(ang+180).toFixed(1)})">${g}</g><circle cx="150" cy="85" r="6" fill="var(--mute)"/>`+tx(150,166,'Center of rotation','middle',12,'var(--ink)')}
+  $('#sdS').innerHTML=h}
+function drawOs(){const c=T%8,p=reduce?.6:ez(c/5.5),yl=lerp(50,66,p),yr=lerp(50,34,p);
+  let h=`<path d="M40 ${yl}H150V116H40Z" fill="${WATER}"/><path d="M150 ${yr}H260V116H150Z" fill="${WATER}"/><path d="M40 14V116H260V14" fill="none" stroke="var(--line)" stroke-width="2"/><line x1="150" y1="14" x2="150" y2="116" stroke-width="4" stroke-dasharray="5 4" style="stroke:var(--s)"/>`;
+  for(let i=0;i<4;i++){const w=wob(i,T,3);h+=dot(60+R(i,1)*70+w[0],76+R(i,2)*30+w[1],4.5,'var(--s)')}
+  for(let i=0;i<16;i++){const w=wob(i+9,T,3);h+=dot(166+R(i,3)*80+w[0],56+R(i,4)*50+w[1],4.5,'var(--s)')}
+  if(p<.98){const x=lerp(120,180,(T*.6)%1);h+=`<path d="M${x-14} 100H${x+8}M${x+2} 95L${x+9} 100L${x+2} 105" fill="none" stroke="${ION}" stroke-width="3" stroke-linecap="round"/>`}
+  h+=tx(95,128,'Dilute','middle',12,'var(--ink)')+tx(205,128,'Concentrated','middle',12,'var(--ink)')+tx(150,10,'Semipermeable membrane','middle',11);
+  $('#osS').innerHTML=h}
+
+/* 8 optical */
+function drawTn(){const c=T%5,p=reduce?1:Math.min(1,c/1.6);let h='';
+  [[20,'Solution',0],[170,'Colloid',1]].forEach(q=>{const x=q[0];h+=`<rect x="${x+30}" y="20" width="80" height="96" rx="8" fill="${q[2]?'#cfe0f7':WATER}" stroke="var(--line)" stroke-width="1.5"/>`;
+    h+=`<rect x="${x}" y="62" width="${30*Math.min(1,p*3)}" height="12" fill="#f5cf1c"/>`;
+    if(q[2]){const u=Math.max(0,Math.min(1,p*1.5-.5));h+=`<path d="M${x+30} 62L${x+30+80*u} ${62-16*u}V${74+16*u}L${x+30} 74Z" fill="#fff7c2" opacity=".95"/>`;
+      for(let i=0;i<22;i++){const px=x+36+R(i,1)*68,py=28+R(i,2)*80,w=wob(i,T,1.5),inb=px<x+30+80*u&&Math.abs(py-68)<6+16*(px-x-30)/80;h+=dot(px+w[0],py+w[1],inb?2.6:2,inb?'#e99a22':'#7d9cc9',inb?.6+.4*Math.sin(T*9+i*2):.8)}}
+    h+=tx(x+70,134,q[1],'middle',13,'var(--ink)',700)});
+  h+=tx(20,52,'Beam','start',11)+tx(170,52,'Beam','start',11);
+  $('#tnS').innerHTML=h}
+
+/* 9 electric */
+const PH=[['Cationic',[['In acidic solutions','Proteins tend to be cationic.']],['+','+','+','+','+','+']],
+['Zwitterion',[['Iso-electric point','A pH at which the protein exists as a zwitterion.'],['Net charge','Electrically neutral, although it has equal number of positive and negative charges.'],['Solubility','At a minimum, and the protein can precipitate easily.']],['+','−','+','−','+','−']],
+['Anionic',[['In alkaline solutions','Proteins tend to be anionic.']],['−','−','−','−','−','−']]];
+let phI=0;function setPh(k){phI=+k;$('#phT').textContent=PH[phI][0];$('#phL').innerHTML=rows(PH[phI][1])}
+chips('#phB',setPh);setPh(0);
+function drawPh(){const q=PH[phI],sink=phI===1&&!reduce?ez((T%6)/3.5)*38:phI===1?38:0,w=phI===1?[0,0]:wob(1,T,4,1),cx=150+w[0],cy=62+w[1]+sink;
+  let h=`<rect x="40" y="8" width="220" height="134" rx="12" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/><path d="M${cx-44} ${cy}c0-26 22-34 40-26s30-12 44 4 8 34-8 42-24-4-40 6-36-4-36-26z" style="fill:var(--s)"/>`+tx(cx,cy+6,'Protein','middle',13,'#fff',700);
+  q[2].forEach((s,i)=>{const a=i/6*6.28+.4,x=cx+Math.cos(a)*56,y=cy+6+Math.sin(a)*36;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${s==='+'?'#d4435b':'#2783d6'}"/>`+tx(x,y+5,s,'middle',15,'#fff',700)});
+  $('#phS').innerHTML=h}
+const FO=[['Repulsion',[['Cause','Overlapping of the electrical double layers of particles that are close to each other.'],['Same charge','The electrostatic forces result in repulsion between the particles.'],['Zeta potential','Higher zeta potential means stronger repulsion.']]],
+['Attraction',[['Van der Waals forces of attraction','They are strong when the distance between the particles is very small.']]]];
+let foI=0;function setFo(k){foI=+k;$('#foT').textContent=FO[foI][0];$('#foL').innerHTML=rows(FO[foI][1])}
+chips('#foB',setFo);setFo(0);
+function drawFo(){let d;const c=T%4;
+  if(foI===0)d=reduce?70:lerp(150,62,ez(c/1.6))+(c>1.6?lerp(0,88,ez((c-1.6)/1.2)):0);else d=reduce?40:lerp(120,40,ez(c/2));
+  const x1=150-d/2,x2=150+d/2,R1=foI===0?38:0;let h='';
+  [x1,x2].forEach(x=>{if(R1)h+=`<circle cx="${x}" cy="60" r="${R1}" style="fill:var(--s)" opacity=".22"/>`;h+=`<circle cx="${x}" cy="60" r="20" style="fill:var(--s)"/>`+(foI===0?tx(x,66,'−','middle',18,'#fff',700):'')});
+  if(foI===0)h+=tx(150,114,'Electrical double layers overlap','middle',12,'var(--ink)');else h+=tx(150,114,'Very small distance','middle',12,'var(--ink)');
+  $('#foS').innerHTML=h}
+const ZE=[['Low [electrolytes]: thick diffuse layer',230,8],['Intermediate [electrolytes]',140,16],['High [electrolytes]: double layer compressed',70,28]];
+let zeI=0,zeW=230;function setZe(k){zeI=+k;$('#zeT').textContent=ZE[zeI][0]}
+chips('#zeB',setZe);setZe(0);
+function drawZe(){const z=ZE[zeI];zeW=reduce?z[1]:zeW+(z[1]-zeW)*.12;const w=zeW;
+  let h=`<rect x="34" y="14" width="256" height="104" fill="#f6d5d9"/><rect x="34" y="14" width="${w.toFixed(1)}" height="104" fill="#dcecb8"/><rect x="14" y="14" width="20" height="104" rx="4" style="fill:var(--s)"/>`;
+  for(let i=0;i<6;i++)h+=tx(24,30+i*17,'−','middle',15,'#fff',700);
+  for(let i=0;i<z[2];i++){const q=wob(i,T,2.5,1.4),x=40+Math.pow(R(i,1),1.6)*(w-10)+q[0],y=24+R(i,2)*84+q[1];h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#d4435b"/>`+tx(x,y+4,'+','middle',11,'#fff',700)}
+  for(let i=0;i<6;i++){const q=wob(i+40,T,2.5),x=34+w+14+R(i,3)*(240-w)+q[0];if(x<284)h+=dot(x,24+R(i,4)*84+q[1],4,'#8aa23a')}
+  h+=`<path d="M34 130H${(34+w).toFixed(1)}M40 125L34 130L40 135M${(28+w).toFixed(1)} 125L${(34+w).toFixed(1)} 130L${(28+w).toFixed(1)} 135" fill="none" stroke-width="2" style="stroke:var(--s)"/>`+tx(34+w/2,146,w>110?'Debye-Huckel length (1/κ)':'1/κ','middle',11,'var(--ink)');
+  $('#zeS').innerHTML=h}
+
+/* 10 stability */
+const ST=[['Flocculation',[['Flocs','Open structure aggregates that are loosely packed, with dispersion medium in-between particles.'],['Shaking','They can be redispersed to single particles by shaking.'],['Problem','They may have poor appearance for consumers.']]],
+['Coagulation',[['Aggregates','Closely and tightly packed.'],['Process','Irreversible.'],['Forces','Attractive forces between particles are very strong.'],['Shaking','Cannot be redispersed to single particles by shaking.'],['Result','Irreversible failure / instability of the medicine.'],['In suspensions','These aggregates are called cakes.']]],
+['Coalescence',[['Where','May occur in emulsions / microemulsions / nanoemulsions.'],['What happens','Particle structure is completely lost, with formation of a single layer due to combining of particles (droplets).'],['Process','Irreversible, so the colloid cannot be reformed.'],['Result','Irreversible failure / instability of the medicine.']]]];
+let stI=0,stN='';function setSt(k){stI=+k;$('#stL').innerHTML=rows(ST[stI][1]);stN=''}
+chips('#stB',setSt);setSt(0);
+const FL=[[0,0],[13,-9],[26,-2],[38,-13],[22,13],[34,24],[-12,10],[-24,2]],CG=[[0,0],[11,0],[5.500,9.5],[-5.500,9.5],[16.5,9.5],[0,19],[11,19],[5.500,-9.5]];
+function drawSt(){const c=reduce?4:T%10;let h='',name=ST[stI][0],sh=0;
+  if(stI<2){const p=ez(c/3),shake=c>5&&c<6.5,back=stI===0?ez((c-6.5)/2):0,pp=p*(1-back),L=stI?CG:FL;
+    if(shake){sh=6*Math.sin(T*30);name='Shaking'}else if(c>=6.5)name=stI===0?'Redispersed to single particles':'Cannot be redispersed';
+    h+=`<g transform="translate(${sh.toFixed(1)} 0)"><rect x="20" y="10" width="260" height="140" rx="12" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/>`;
+    for(let i=0;i<16;i++){const k=i%8,g=i<8?0:1,ex=(g?200:92)+L[k][0],ey=(g?92:62)+L[k][1],w=wob(i,T,(1-pp)*5+.3);h+=dot(lerp(36+R(i,1)*228,ex,pp)+w[0],lerp(24+R(i,2)*112,ey,pp)+w[1],5.5,'var(--s)')}
+    h+='</g>'}
+  else{const p=ez((c-.5)/5);h+=`<rect x="20" y="10" width="260" height="140" rx="12" fill="${WATER}" stroke="var(--line)" stroke-width="1.5"/><path d="M20 ${150-26*p}H280V138A12 12 0 0 1 268 150H32A12 12 0 0 1 20 138Z" style="fill:var(--s)"/>`;
+    for(let i=0;i<16;i++){const u=ez((c-.5-R(i,3)*2.500)/2.500),w=wob(i,T,(1-u)*4);if(u<.98)h+=dot(36+R(i,1)*228+w[0],lerp(24+R(i,2)*90,146,u)+w[1]*(1-u),6,'var(--s)')}
+    if(p>.9)name='A single layer'}
+  $('#stS').innerHTML=h;if(name!==stN){stN=name;$('#stT').textContent=name}}
+
+/* questions */
+const QS={"dis": [["A disperse system is best described as:", ["A one-phase system", "A two-phase system in which one phase is dispersed throughout another", "A mixture of two gases only", "A solid dissolved completely in a liquid"], 1, "الـ disperse system فيه 2 phases: واحد متوزع داخل الثاني."], ["The phase that is present as particles or droplets is called the:", ["Continuous phase", "Dispersion medium", "Disperse phase", "Solvent sheath"], 2, "المتوزع على شكل particles أو droplets اسمه disperse phase أو dispersed phase."], ["Another name for the dispersion medium is the:", ["Dispersed phase", "Continuous phase", "Disperse phase", "Floc"], 1, "الـ dispersion medium اسمه الثاني continuous phase."], ["In milk, fat droplets are spread through water. The water is the:", ["Dispersed phase", "Disperse phase", "Dispersion medium", "Semipermeable membrane"], 2, "الماي هو الوسط اللي الـ droplets متوزعة فيه، يعني dispersion medium."], ["Which system is homogenous?", ["Molecular dispersion", "Colloidal system", "Coarse dispersion", "Pharmaceutical suspension"], 0, "الـ molecular dispersion بس هو homogenous. الـ colloidal والـ coarse non homogenous."], ["A system has particles of 0.5 nm. It is a:", ["Coarse dispersion", "Colloidal system", "Molecular dispersion", "Suspension"], 2, "أصغر من 1.0 nm يعني molecular dispersion."], ["A system has particles of 5 µm. It is a:", ["Molecular dispersion", "Colloidal system", "Coarse dispersion", "Sol"], 2, "أكبر من 1.0 µm يعني coarse dispersion."], ["Particles pass through filter paper but are stopped by a semipermeable membrane. The system is:", ["Molecular", "Colloidal", "Coarse", "A true solution"], 1, "الـ colloidal particles تعدي الـ filter paper بس ما تعدي الـ semipermeable membrane."], ["Particles that pass through a semipermeable membrane belong to a:", ["Molecular dispersion", "Colloidal system", "Coarse dispersion", "Suspension"], 0, "بس الـ molecular dispersion جزيئاته صغيرة لدرجة تعدي الـ semipermeable membrane."], ["Particles that cannot pass even normal filter paper belong to a:", ["Molecular dispersion", "Colloidal system", "Coarse dispersion", "Hydrosol"], 2, "الـ coarse particles كبيرة، ما تعدي لا filter paper ولا membrane."], ["Which particles diffuse very slowly?", ["Molecular", "Colloidal", "Coarse", "Ordinary ions"], 1, "الـ molecular rapid diffusion، الـ colloidal very slowly، والـ coarse ما تسوي diffusion."], ["Colloidal particles are:", ["Visible under an ordinary microscope", "Invisible even in the electron microscope", "Detected under the ultra microscope and visible in the electron microscope", "Visible by eye"], 2, "الـ colloidal particles ما تبين بالـ ordinary microscope، تبين بالـ ultra microscope والـ electron microscope."], ["Pharmaceutical emulsions and suspensions are examples of:", ["Molecular dispersions", "Colloidal systems", "Coarse dispersions", "Homogenous systems"], 2, "الـ emulsions والـ suspensions أمثلة على coarse dispersions."], ["Natural and synthetic polymers are examples of:", ["Molecular dispersions", "Colloidal systems", "Coarse dispersions", "Powder aerosols"], 1, "الـ polymers حجمها بالـ colloidal range."], ["A gas dispersed in a liquid is a:", ["Foam", "Liquid aerosol", "Solid foam", "Emulsion"], 0, "gas داخل liquid يعطي foam."], ["A solid dispersed in a gas is a:", ["Foam", "Powder aerosol", "Suspension", "Solid dispersion"], 1, "solid داخل gas يعطي powder aerosol."], ["A liquid dispersed in a liquid is a pharmaceutical:", ["Suspension", "Emulsion", "Foam", "Aerosol"], 1, "liquid داخل liquid يعطي emulsion."], ["A solid dispersed in a liquid is a pharmaceutical:", ["Emulsion", "Foam", "Suspension", "Solid foam"], 2, "solid داخل liquid يعطي suspension."], ["A gas dispersed in a solid is a:", ["Solid foam", "Foam", "Solid dispersion", "Liquid aerosol"], 0, "gas داخل solid يعطي solid foam."]], "col": [["The size range of colloidal particles is:", ["Less than 1 nm", "1 nm to 1 µm", "1 µm to 1 mm", "More than 1 mm"], 1, "الـ colloid حجم جزيئاته من 1 nm إلى 1 µm."], ["A disperse system has particles of 200 nm in a continuous medium. It is a:", ["Molecular dispersion", "Colloid", "Coarse dispersion", "True solution"], 1, "200 nm بين 1 nm و 1 µm، فهو colloid."], ["A liquid-in-liquid colloid is:", ["A sol", "An emulsion system", "A suspension", "A powder aerosol"], 1, "liquid داخل liquid بحجم colloidal يعتبر emulsion system."], ["Which is an example of a liquid-in-liquid colloid?", ["Hydrosol", "Microemulsion", "Colloidal kaolin", "Powder aerosol"], 1, "الـ microemulsion والـ nanoemulsion أمثلة على liquid-in-liquid colloid."], ["A solid-in-liquid colloid present in the liquid state is called a:", ["Gel", "Sol", "Foam", "Floc"], 1, "solid داخل liquid وهو بالحالة السايلة اسمه sol."], ["The term sol can also be used for dispersions in:", ["Solid media", "Gaseous media", "Membranes", "Filter paper"], 1, "الـ sol ممكن تنقال بعد للـ dispersions بالـ gaseous media."], ["A colloidal dispersion of a solid in water is a:", ["Alcosol", "Aerosol", "Hydrosol", "Emulsion"], 2, "hydro يعني ماي، فالـ dispersion بالماي اسمه hydrosol."], ["A colloidal dispersion in alcohol is an:", ["Alcosol", "Aerosol", "Hydrosol", "Emulsion"], 0, "الـ dispersion بالـ alcohol اسمه alcosol."], ["An aerosol is a dispersion in:", ["Water", "Alcohol", "Air", "Benzene"], 2, "الـ aerosol هو dispersion بالهوا."]], "app": [["Colloidal dispersions are preferred in pharmaceutical applications when we need to:", ["Minimize the surface area of the dispersed phase", "Maximize the surface area of the dispersed phase", "Increase the particle size", "Make the particles settle quickly"], 1, "نختار الـ colloids لما نبي أكبر surface area للـ dispersed phase."], ["Colloidal kaolin is used for:", ["Toxin absorption in the gastrointestinal tract", "Antifungal treatment", "Killing germs on skin", "Neutralizing stomach acid"], 0, "الـ colloidal kaolin يمتص الـ toxins بالـ gastrointestinal tract."], ["Colloidal aluminum hydroxide is used as:", ["A laxative", "An antacid", "A germicide", "An antifungal"], 1, "الـ colloidal aluminum hydroxide يستخدم antacid."], ["Psyllium hydrophilic colloid (Metamucil) is used as:", ["An antacid", "An oral laxative", "An antifungal", "A germicide"], 1, "الـ Metamucil هو psyllium hydrophilic colloid ويستخدم oral laxative."], ["Amphocil is a colloidal dispersion used as:", ["An antifungal agent", "An antacid", "A laxative", "A toxin adsorbent"], 0, "الـ Amphocil فيه amphotericin B، وهو antifungal."], ["Colloidal silver preparations are preferred over ionic silver salts because they:", ["Are cheaper", "Do not cause irritation", "Are not germicides", "Dissolve completely"], 1, "الـ colloidal silver germicide قوي وما يسبب irritation مثل الـ ionic silver salts."], ["Which of these is NOT listed as a colloidal drug delivery system?", ["Micelles", "Nanocrystals", "Coarse suspensions", "Microemulsions"], 2, "الـ drug delivery systems المذكورة: microemulsions و micelles و nanoparticles و nanocrystals."], ["Which colloids are effective germicides?", ["Colloidal kaolin and aluminum hydroxide", "Colloidal silver chloride, silver iodide and silver protein", "Psyllium", "Amphotericin B"], 1, "مركبات الـ colloidal silver هي الـ germicides."]], "typ": [["Colloids are classified as lyophilic, lyophobic and association based on:", ["Particle size", "Physical state of the components", "Interaction of the dispersed particles with the dispersion medium", "Colour"], 2, "هذا التقسيم على حسب الـ interaction بين الـ particles والـ dispersion medium."], ["Lyophilic means:", ["Solvent-hating", "Solvent-loving", "Amphiphilic", "Charged"], 1, "الـ lyophilic يعني solvent-loving."], ["A lyophilic colloid whose continuous phase is water is called:", ["Hydrophobic", "Hydrophilic", "Lipophilic", "Amphiphilic"], 1, "إذا الـ continuous phase ماي، الـ lyophilic نسميه hydrophilic."], ["Which feature surrounds a lyophilic particle?", ["A solvent sheath", "A filter paper", "A floc", "Nothing"], 0, "الـ lyophilic particle يحب الـ solvent، فيتكون حوله solvent sheath."], ["Lyophilic colloids are mostly:", ["Inorganic particles", "Organic molecules", "Surfactant micelles", "Metals"], 1, "الـ lyophilic غالباً organic molecules."], ["Which is a lyophobic colloid?", ["Acacia in water", "Gold sol", "Tragacanth in water", "Rubber in benzene"], 1, "الـ gold inorganic وما يحب الـ solvent، فهو lyophobic."], ["Rubber dispersed in benzene is:", ["Lyophilic", "Lyophobic", "Association", "A coarse dispersion"], 0, "الـ rubber والـ polystyrene بالـ benzene أمثلة على lyophilic."], ["Association colloids are:", ["Solvent-hating inorganic particles", "Amphiphilic in nature", "Large polymers", "Always gases"], 1, "الـ association colloids amphiphilic، ومثالها surfactant micelles."], ["Micelles form when the concentration of the amphiphile:", ["Is zero", "Is below the CMC", "Exceeds the CMC", "Equals the iso-electric point"], 2, "الـ aggregates تتكون spontaneously لما الـ concentration يتعدى الـ CMC."], ["In association colloids, the individual molecules or ions are:", ["Within the colloidal range", "Below the colloidal range", "Above the colloidal range", "Larger than coarse particles"], 1, "الجزيء بروحه أصغر من الـ colloidal range، والـ micelle المتجمعة هي اللي بالـ range."], ["Which type does NOT disperse spontaneously and needs special procedures?", ["Lyophilic", "Association", "Lyophobic", "All of them"], 2, "الـ lyophobic ما يتوزع بروحه، لازم special procedures."], ["In which type is there little if any solvation?", ["Lyophilic", "Lyophobic", "Association", "Hydrophilic"], 1, "الـ lyophobic تقريباً ماكو interaction بينه وبين الـ dispersion medium."], ["Adding a lyophilic colloid to water increases the viscosity greatly, and at high concentration the sol becomes:", ["A gas", "A gel", "A floc", "A crystal"], 1, "بالـ lyophilic الـ viscosity تزيد واجد، وعند concentration عالي الـ sol يصير gel."], ["The viscosity of the medium is NOT increased by:", ["Lyophilic colloids", "Lyophobic colloidal particles", "Micelles at high concentration", "Asymmetric molecules"], 1, "الـ lyophobic particles un-solvated و symmetric، فما تزيد الـ viscosity."], ["A sol is unstable when a small concentration of electrolyte is added. It is most likely:", ["Lyophilic", "Lyophobic", "A molecular dispersion", "A gel"], 1, "الـ lyophobic unstable مع small conc. من الـ electrolytes، لأن الـ charge مالته يصير له neutralization."], ["Lyophilic dispersions in the presence of electrolytes are:", ["Unstable at small concentrations", "Stable, but may be salted out by high conc. of very soluble electrolytes", "Always precipitated", "Converted to micelles"], 1, "الـ lyophilic stable مع الـ electrolytes، بس ممكن يصير salting out عند high conc."], ["Adding electrolytes to an aqueous surfactant solution:", ["Increases the CMC", "Reduces the CMC", "Has no effect on the CMC", "Destroys the surfactant"], 1, "بالـ aqueous solutions الـ critical micelle concentration تقل بإضافة electrolytes."], ["Which colloids can exert a protective effect on lyophobic colloids?", ["Lyophilic colloids", "Other lyophobic colloids", "Coarse particles", "Electrolytes"], 0, "الـ lyophilic colloids تسوي protective effect للـ lyophobic."]], "pre": [["Lyophilic colloids are prepared:", ["Only by a colloid mill", "Spontaneously", "Only by chemical reaction", "By ultrafiltration"], 1, "الـ lyophilic يتكون spontaneously، مثل gelatin soaked in water."], ["Dispersion methods work by:", ["Aggregation of subcolloidal particles", "Breakdown of coarse particles", "Removing electrolytes", "Adding a membrane"], 1, "الـ dispersion methods تكسر الـ coarse particles لين توصل colloidal size."], ["Condensation methods work by:", ["Breakdown of coarse particles", "Aggregation of subcolloidal particles", "Filtering the sol", "Shaking"], 1, "الـ condensation methods تجمع الـ subcolloidal particles لين تصير colloidal."], ["Which is a dispersion method?", ["Reduction of silver nitrate", "Change of solvent", "Colloid mill", "Hydrolysis"], 2, "الـ colloid mill يكسر الجزيئات، فهو dispersion method."], ["Which is a condensation method?", ["Ultrasonic irradiation", "Electric dispersion", "Chemical reaction", "Peptization"], 2, "الـ chemical reaction (reduction, oxidation, hydrolysis) من الـ condensation methods."], ["Peptization is:", ["Addition of preferentially adsorbed ions at enough concentration to cause repulsion between particles", "Application of pressure across a filter", "Reduction of a salt", "Adding water to an alcoholic solution"], 0, "بالـ peptization نضيف ions تلصق على الجزيئات وتسوي repulsion بينها."], ["Colloidal Ag prepared by reduction of silver nitrate is an example of:", ["Dispersion by a colloid mill", "Condensation by chemical reaction", "Condensation by change of solvent", "Peptization"], 1, "الـ reduction تفاعل كيميائي يجمع atoms صغيرة، فهو condensation by chemical reaction."], ["Colloidal sulfur precipitated from an alcoholic solution by adding water is an example of:", ["Chemical reaction", "Change of solvent (physical method)", "Electric dispersion", "Dialysis"], 1, "غيرنا الـ solvent بإضافة ماي، وهذا physical method من الـ condensation."], ["A method starts with particles smaller than colloidal size and ends with colloidal particles. It is a:", ["Dispersion method", "Condensation method", "Purification method", "Filtration method"], 1, "من الأصغر للأكبر يعني تجميع، وهذا condensation."], ["The three chemical reactions listed under condensation are:", ["Reduction, oxidation, hydrolysis", "Dialysis, electrodialysis, ultrafiltration", "Milling, irradiation, peptization", "Flocculation, coagulation, coalescence"], 0, "الـ chemical reaction: reduction أو oxidation أو hydrolysis."]], "pur": [["Dialysis separates colloidal particles from smaller particles using:", ["Filter paper", "A semipermeable membrane", "A colloid mill", "A centrifuge only"], 1, "الـ dialysis يستخدم semipermeable membrane."], ["During dialysis, which stay inside the membrane?", ["Ions", "Small molecules", "Colloidal particles", "Solvent only"], 2, "الـ colloidal particles ما تقدر تعدي الـ membrane، والصغار يطلعون."], ["Why can't regular filter paper be used to purify a colloid?", ["Its pores are too small", "Its pores are too large to retain colloidal particles", "It dissolves in water", "It is charged"], 1, "الـ pore size مال الـ filter paper كبير، فالـ colloidal particles تعدي منه."], ["Electrodialysis differs from dialysis by the application of:", ["Pressure", "Suction", "An electric potential across the semipermeable membrane", "Heat"], 2, "الـ electrodialysis نفس الـ dialysis بس نضيف electric potential."], ["Ultrafiltration uses:", ["An electric potential", "A pressure or suction across a filter membrane", "A chemical reaction", "Shaking"], 1, "الـ ultrafiltration نطبق pressure أو suction على filter membrane."], ["In ultrafiltration of a sol containing an electrolyte, what passes through the ultrafilter?", ["Colloidal particles only", "Water + electrolyte", "Nothing", "The membrane"], 1, "الماي والـ electrolyte يعدون، والـ sol particles تبقى فوق الـ ultrafilter."], ["A student wants to remove dissolved ions from a sol faster than simple dialysis, using electrodes. The method is:", ["Ultrafiltration", "Electrodialysis", "Peptization", "Coagulation"], 1, "الـ electrodes تسحب الـ ions، وهذا electrodialysis."], ["All three purification methods depend on the fact that colloidal particles are:", ["Smaller than ions", "Too large to cross the membrane", "Uncharged", "Soluble"], 1, "كل الطرق تعتمد إن الـ colloidal particles أكبر من فتحات الـ membrane."]], "kin": [["Kinetic properties of colloids are due to:", ["The colour of the particles", "The movement of the particles with respect to the dispersion medium", "The charge on the membrane", "Light scattering"], 1, "الـ kinetic properties سببها حركة الجزيئات بالنسبة للـ dispersion medium."], ["Brownian movement is caused by:", ["Gravity", "Bombardment of the colloidal particles by the molecules of the dispersion medium", "Light", "Electrodes"], 1, "جزيئات الـ medium تضرب الـ colloidal particles، فتتحرك randomly."], ["As the size of the particles increases, Brownian movement:", ["Increases", "Decreases", "Stays the same", "Reverses"], 1, "كل ما كبر الجزيء قلت الـ Brownian movement."], ["Suspensions:", ["Have strong Brownian movement", "Do not have Brownian movement", "Are molecular dispersions", "Pass through membranes"], 1, "جزيئات الـ suspension كبيرة، فما فيها Brownian movement."], ["Colloids resist settling because the force of gravity is counteracted by:", ["Viscosity only", "Brownian movement", "Osmotic pressure", "The Tyndall effect"], 1, "الـ Brownian movement تعاكس الـ gravity، وهذا سبب الـ stability."], ["Which is NOT a consequence of Brownian movement?", ["Stability of colloids", "Diffusion", "Colligative properties", "Tyndall effect"], 3, "الـ Tyndall effect من الـ optical properties، مو من نتايج الـ Brownian movement."], ["In diffusion, colloidal sols migrate from:", ["Low to high concentration", "High to low concentration", "Bottom to top only", "Anode to cathode"], 1, "الـ diffusion من high concentration إلى low concentration."], ["In Fick's law, D is the:", ["Density", "Distance", "Diffusion coefficient", "Dispersion medium"], 2, "الـ D هو diffusion coefficient."], ["In Fick's law, dC/dx is the:", ["Concentration gradient", "Rate of sedimentation", "Area", "Osmotic pressure"], 0, "الـ dC/dx هو concentration gradient."], ["According to Fick's law, if the area A through which diffusion occurs is doubled, dm/dt:", ["Is halved", "Doubles", "Does not change", "Becomes zero"], 1, "الـ dm/dt يتناسب طردي مع A، فإذا تضاعفت A يتضاعف."], ["Stokes' law is written for a particle that is:", ["Spherical", "Rod-shaped", "A random coil", "Charged"], 0, "الـ Stokes' law for a spherical particle."], ["According to Stokes' law, if the radius of the particle doubles, the rate of sedimentation becomes:", ["2 times", "4 times", "Half", "Unchanged"], 1, "الـ rate يتناسب مع r تربيع، فإذا r صار الضعف الـ rate يصير 4 مرات."], ["According to Stokes' law, increasing the viscosity of the medium makes sedimentation:", ["Faster", "Slower", "Unchanged", "Upward"], 1, "الـ η بالمقام، فكل ما زادت الـ viscosity قل الـ sedimentation rate."], ["If the density of the particle equals the density of the medium, the rate of sedimentation is:", ["Maximum", "Zero", "Doubled", "Negative"], 1, "إذا σ = ρo يصير الفرق صفر، فالـ rate صفر."], ["To make colloidal particles sediment we need:", ["Gravity alone", "Centrifugal force", "A filter paper", "A beam of light"], 1, "الـ gravity ما تكفي للـ colloidal particles، نحتاج centrifugal force."], ["In the centrifuge equation, g is replaced by:", ["w x", "w² x", "π M", "2.5 Φ"], 1, "بدل g نحط w² x، حيث w الـ angular velocity و x البعد عن الـ center of rotation."], ["Osmotic pressure involves the flow of:", ["Colloidal particles across filter paper", "Solvent across a semipermeable membrane to make concentrations on both sides equal", "Ions toward electrodes", "Light through the sol"], 1, "الـ solvent هو اللي يتحرك عبر الـ membrane لين يتساوى الـ concentration."], ["In the Van't Hoff equation π = MRT, M is the:", ["Mass", "Molar concentration", "Membrane area", "Medium viscosity"], 1, "الـ M هو molar concentration، يعني number of moles per liter."], ["The Van't Hoff equation applies to:", ["Very concentrated sols", "Very dilute solutions", "Gels", "Coarse suspensions"], 1, "المعادلة للـ very dilute solutions: ideal أو lyophobic أو spherocolloidal sols."], ["In the Einstein equation, Φ is the:", ["Viscosity of the medium", "Volume fraction of colloidal particles", "Diffusion coefficient", "Angular velocity"], 1, "الـ Φ هو volume fraction: حجم الجزيئات بالنسبة لحجم الـ dispersion."], ["According to the Einstein equation, increasing the volume fraction of particles makes the viscosity of the dispersion:", ["Decrease", "Increase", "Stay the same", "Become zero"], 1, "η = ηo(1 + 2.5Φ)، فكل ما زادت Φ زادت الـ viscosity."], ["Relative viscosity is:", ["η × ηo", "η / ηo", "ηo / η", "η − ηo"], 1, "الـ relative viscosity = η / ηo = 1 + 2.5Φ."], ["At a fixed particle fraction, which particles give the lowest viscosity?", ["Linear particles", "Spherical particles", "Rods", "Random coils"], 1, "الـ spherical particles الـ viscosity مالتها أقل مقارنة بالـ linear particles."]], "opt": [["The Tyndall effect is due to:", ["Absorption of water", "Light scattering by colloidal particles", "Sedimentation", "Ionization"], 1, "الـ Tyndall effect سببه light scattering من الـ colloidal particles."], ["A beam of light passed through a colloid shows:", ["No visible path", "A visible cone with turbid appearance", "A colour change to red", "Precipitation"], 1, "بالـ colloid يبين cone من الضوء ويكون شكله turbid."], ["Two clear-looking liquids are tested with a light beam. Only liquid B shows the path of the beam. Liquid B is most likely:", ["A true solution", "A colloid", "Pure water", "A molecular dispersion"], 1, "الـ colloid هو اللي يبين مسار الضوء. الـ solution ما يبينه."], ["Light striking the dispersed phase of a colloid may be:", ["Only absorbed", "Absorbed, scattered, polarized or reflected", "Only reflected", "Unaffected"], 1, "الضوء ممكن يصير له absorbed أو scattered أو polarized أو reflected."], ["The Tyndall effect belongs to which group of properties?", ["Kinetic", "Optical", "Electric", "Colligative"], 1, "الـ Faraday-Tyndall effect من الـ optical properties."]], "ele": [["One reason particles in liquids are charged is:", ["Selective adsorption of a particular ionic species present in solution", "Brownian movement", "Light scattering", "Sedimentation"], 0, "السبب الأول: selective adsorption لـ ions من الـ solution."], ["In aqueous media, which ions may be adsorbed onto particles?", ["H3O+ or OH−", "Only Na+", "Only Cl−", "None"], 0, "بالـ aqueous media الـ ions هي H3O+ أو OH−."], ["Adding dilute KI to an equimolar solution of AgNO3 gives colloidal AgI that is:", ["Uncharged", "Positively charged", "Negatively charged", "A zwitterion"], 1, "حسب المحاضرة ينتج positively charged colloidal AgI."], ["The second reason for charge is ionization of surface groups such as:", ["COOH or NH2", "CH3", "Gold atoms", "Water"], 0, "الـ surface groups مثل COOH أو NH2 يصير لها ionization."], ["The charge produced by ionization of surface groups depends on:", ["Light", "pH", "Particle shape", "Gravity"], 1, "الـ charge تعتمد على الـ pH."], ["In acidic solutions, proteins tend to be:", ["Anionic", "Cationic", "Neutral always", "Insoluble always"], 1, "بالـ acidic solutions الـ proteins تصير cationic."], ["In alkaline solutions, proteins tend to be:", ["Anionic", "Cationic", "Zwitterions", "Uncharged"], 0, "بالـ alkaline solutions الـ proteins تصير anionic."], ["At the iso-electric point a protein exists as a:", ["Cation", "Anion", "Zwitterion", "Micelle"], 2, "عند الـ iso-electric point الـ protein يكون zwitterion."], ["A zwitterion is electrically neutral because it has:", ["No charges at all", "Equal number of positive and negative charges", "Only positive charges", "Only negative charges"], 1, "فيه charges موجبة وسالبة بنفس العدد، فالمحصلة neutral."], ["A protein solution is adjusted to its iso-electric point. What is most likely to happen?", ["Solubility is maximum", "Solubility is minimum and it can precipitate easily", "It becomes anionic", "Nothing changes"], 1, "عند الـ iso-electric point الـ solubility أقل شي، فيترسب بسهولة."], ["Electrostatic forces between colloidal particles are due to:", ["Overlapping of the electrical double layers of particles that are close to each other", "Gravity", "Light scattering", "Centrifugal force"], 0, "الـ electrostatic forces تطلع لما الـ electrical double layers تتداخل."], ["Two particles with the same charge experience electrostatic:", ["Attraction", "Repulsion", "Coalescence", "No force"], 1, "نفس الـ charge يعني repulsion."], ["Van der Waals forces of attraction are strong when the distance between the particles is:", ["Very large", "Very small", "Equal to 1 µm", "Changing"], 1, "الـ Van der Waals forces قوية لما المسافة very small."], ["Zeta potential measures:", ["The size of the particles", "The degree of electric charge on particles relative to the bulk medium", "The viscosity of the medium", "The pH"], 1, "الـ zeta potential تقيس الـ charge على الجزيئات بالنسبة للـ bulk medium."], ["Zeta potential is measured in:", ["Nanometers", "Millivolts", "Moles per liter", "Pascals"], 1, "تنقاس بالـ millivolts، مثل +10 mV أو −30 mV."], ["A dispersion with a large zeta potential has:", ["A thin diffuse layer and less repulsion", "A thick diffuse layer and significant repulsion", "No charge", "No double layer"], 1, "الـ large ζ معناه thick diffuse layer و significant repulsion."], ["Which dispersion is expected to have stronger repulsion between its particles?", ["ζ = −5 mV", "ζ = −30 mV", "ζ = +2 mV", "ζ = 0 mV"], 1, "اللي يهم الـ magnitude. −30 mV أعلى، فالـ repulsion أقوى."], ["A high concentration of electrolytes:", ["Expands the double layer", "Compresses the double layer", "Has no effect", "Increases the zeta potential"], 1, "الـ high concentration من الـ electrolytes تضغط الـ double layer."], ["Adding NaCl to a sol changes its zeta potential from −20 mV to −10 mV. The repulsion between particles:", ["Increases", "Decreases", "Is unchanged", "Becomes attraction by gravity"], 1, "الـ magnitude قل، فالـ repulsion يقل."], ["A small zeta potential means:", ["More repulsion", "Less repulsion, small charge difference and thin diffuse layer", "Thick diffuse layer", "Large charge difference"], 1, "الـ small ζ: less repulsion و small charge difference و thin diffuse layer."]], "stb": [["Colloidal dispersions are generally more physically stable than suspensions and emulsions because they have:", ["Higher sedimentation rate", "Lower sedimentation rate", "Larger particles", "No Brownian movement"], 1, "الـ colloids الـ sedimentation rate مالها أقل."], ["The lower sedimentation rate of colloids is due to:", ["Larger particle size and gravity", "Smaller particle size and Brownian movement", "High density", "Coalescence"], 1, "السببين: smaller particle size و Brownian movement."], ["In the stability scheme, Brownian movement leads to:", ["Collisions", "Dialysis", "Ionization", "Light scattering"], 0, "الـ Brownian movement تسبب collisions بين الجزيئات."], ["After collisions, a system whose particles remain freely dispersed as single particles is:", ["Coagulated", "Flocculated", "A stable system", "Coalesced"], 2, "إذا الجزيئات بقت single particles متوزعة، فهو stable system."], ["Aggregation means:", ["Breakdown of particles", "Collection of particles into groups", "Loss of charge only", "Dissolving"], 1, "الـ aggregation هو تجمع الجزيئات بمجموعات."], ["Loosely packed aggregates that can be separated by shaking are called:", ["Cakes", "Flocs", "Micelles", "Sols"], 1, "الـ aggregate الرخو اللي يرجع بالرج اسمه floccule أو floc."], ["Flocculation is:", ["Irreversible", "Reversible", "Permanent", "Destructive"], 1, "الـ flocculation reversible و temporary."], ["Coagulation is:", ["Reversible by shaking", "An irreversible process", "The same as flocculation", "Temporary"], 1, "الـ coagulation irreversible و permanent."], ["A sol forms aggregates on storage. After shaking the bottle, the particles are dispersed again. The sol had undergone:", ["Coagulation", "Coalescence", "Flocculation", "Hydrolysis"], 2, "رجعت بالرج، يعني flocculation."], ["A preparation forms tightly packed aggregates that do not redisperse on shaking. This is:", ["Flocculation", "Coagulation", "Peptization", "Diffusion"], 1, "tightly packed وما يرجع بالرج يعني coagulation."], ["In suspensions, coagulated aggregates are called:", ["Flocs", "Cakes", "Micelles", "Gels"], 1, "بالـ suspensions الـ aggregates هذي اسمها cakes."], ["Flocs contain between their particles:", ["Nothing", "Dispersion medium", "Air only", "Membrane"], 1, "الـ flocs open structure، وبين جزيئاتها dispersion medium."], ["A disadvantage of flocculation for a product is that flocs:", ["Cannot be redispersed", "May have poor appearance for consumers", "Destroy the drug", "Are toxic"], 1, "الـ flocs ترجع بالرج، بس شكلها ممكن يكون مو حلو للـ consumer."], ["In coagulation, the attractive forces between particles are:", ["Very weak", "Very strong", "Absent", "Repulsive"], 1, "بالـ coagulation الـ attractive forces very strong."], ["Coalescence may occur in:", ["Powders", "Emulsions, microemulsions and nanoemulsions", "Gold sols only", "Filter papers"], 1, "الـ coalescence يصير بالـ emulsions بأنواعها لأن فيها droplets."], ["In coalescence:", ["Particles stay separate but close", "Particle structure is completely lost with formation of a single layer", "Particles are loosely packed", "Particles are redispersed by shaking"], 1, "الـ droplets تندمج ويصير single layer، والـ particle structure يروح."], ["Which two processes lead to irreversible failure of the medicine?", ["Flocculation and diffusion", "Coagulation and coalescence", "Flocculation and dialysis", "Peptization and flocculation"], 1, "الـ coagulation والـ coalescence الاثنين irreversible."], ["Which is the correct match?", ["Flocculation: destructive and permanent", "Coagulation: reversible and temporary", "Flocculation: reversible and temporary", "Coalescence: reversible"], 2, "الـ flocculation reversible and temporary، والـ coagulation destructive and permanent."]]};
+const qv=document.createElement('div');qv.id='qv';qv.hidden=true;qv.innerHTML='<div class="qh"><button class="qx" aria-label="Back">←</button><span id="qn"></span></div><div class="qs" id="qb"></div>';document.body.appendChild(qv);
+qv.querySelector('.qx').onclick=()=>{qv.hidden=true;document.body.style.overflow=''};
+$('#qb').addEventListener('click',e=>{const o=e.target.closest('.op');if(!o)return;const q=o.closest('.q'),a=+q.dataset.a;q.querySelectorAll('.op').forEach(x=>{x.classList.toggle('ok',+x.dataset.j===a);x.classList.toggle('no',x===o&&+x.dataset.j!==a)});q.querySelector('.ex').hidden=false});
+Object.keys(QS).forEach(id=>{const sec=document.getElementById(id),b=document.createElement('button');b.className='qb';b.textContent='Questions';
+  b.onclick=()=>{qv.className=sec.className;$('#qn').textContent=sec.querySelector('h2').textContent;
+    $('#qb').innerHTML=QS[id].map((q,i)=>`<div class="q" data-a="${q[2]}"><p class="qt"><b>${i+1}</b>${q[0]}</p><div class="ops">${q[1].map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><p class="ex" hidden>${enw(q[3])}</p></div>`).join('');
+    qv.hidden=false;qv.scrollTop=0;document.body.style.overflow='hidden'};sec.appendChild(b)});
+
+let last=performance.now();
+const W=[['#szS',drawSz],['#tyS',drawTy],['#prS',drawPr],['#puS',drawPu],['#brS',drawBr],['#dfS',drawDf],['#sdS',drawSd],['#osS',drawOs],['#tnS',drawTn],['#phS',drawPh],['#foS',drawFo],['#zeS',drawZe],['#stS',drawSt]],tw=W.map(()=>0),pz=W.map(()=>false),vis=W.map(()=>true);
+W.forEach((w,i)=>{const e=$(w[0]);e.style.cursor='pointer';e.addEventListener('click',()=>{pz[i]=!pz[i];e.classList.toggle('pz',pz[i])});
+  if('IntersectionObserver' in window)new IntersectionObserver(r=>vis[i]=r[0].isIntersecting,{rootMargin:'100px'}).observe(e)});
+function frame(dt=0){W.forEach((w,i)=>{if(!vis[i]&&dt)return;if(!pz[i])tw[i]+=dt;T=tw[i];w[1]()})}
+function loop(t){const dt=Math.max(0,Math.min(60,t-last))/1000;last=t;frame(dt);requestAnimationFrame(loop)}
+$$('.btns button').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.card').querySelector('svg[id]');if(s){const i=W.findIndex(w=>w[0]==='#'+s.id);if(i>=0){tw[i]=0;if(reduce||pz[i])setTimeout(()=>{T=tw[i];W[i][1]()},0)}}}));
+if(reduce){tw.fill(3);frame()}else{frame();requestAnimationFrame(loop)}
+})();
+
+</script>
+</body>
+</html>

@@ -63,7 +63,7 @@ window.SITE = [
    أرقام no فيها فراغات مقصودة لمكان الناقص: 0 intro، 18-19 Granules، 24-27 Capsules، 28-29 Sterile. الترتيب يتعدل مع كل محاضرة جديدة.
    Powders (Maitham Bahman, ملفات May 2022): Micromeritics 6 May -> Powders I 8 May -> Powders II 12 May؛ Micromeritics مو مذكورة بالجدول كمحاضرة (بس كلاب) والاستنتاج إنها أول جزء Powders. */
 { id:'ff2', name:'FF2', items:[
-  {id:'ff2-colloids-1', t:'Disperse Systems: Colloids (Part 1)', dir:'lectures/ff2-colloids-1', n:37, h:1200, no:1},
+  {id:'ff2-colloids-1', t:'Disperse Systems: Colloids (Part 1)', dir:'lectures/ff2-colloids-1', n:37, h:1200, no:1, org:'organized/ff2-colloids-1/'},
   {id:'ff2-colloids-2', t:'Disperse Systems: Colloids (Part 2)', dir:'lectures/ff2-colloids-2', n:16, h:1200, no:2},
   {id:'ff2-suspensions-1', t:'Pharmaceutical Suspensions (Part 1)', dir:'lectures/ff2-suspensions-1', n:23, h:1200, no:6},
   {id:'ff2-suspensions-2', t:'Pharmaceutical Suspensions (Part 2)', dir:'lectures/ff2-suspensions-2', n:28, h:1200, no:7},
