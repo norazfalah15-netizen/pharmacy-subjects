@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction: Pharmaceutical Chemistry Fundamentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one calm column, each idea = one card with a drawing you can play with */
+:root{--bg:#f1f6fa;--card:#fff;--ink:#15263b;--mute:#5b6e85;--line:#d9e3ec;--lung:#ea6f8e;--lungsoft:#fde3ea;--air:#2783d6;--airsoft:#dcecfb;--bone:#c9b79a;--ok:#1c9a69;--bad:#d4435b;--warm:#e99a22;--disp:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 10px 56px;display:flex;flex-direction:column;gap:22px}
+section{scroll-margin-top:60px;display:flex;flex-direction:column;gap:12px;border:2.5px solid var(--s);border-radius:26px;overflow:hidden;padding:0 10px 16px;box-shadow:0 7px 0 var(--s);background:color-mix(in srgb,var(--s) 9%,var(--card))}
+.k0{--s:#ef5d78}.k1{--s:#3b86ee}.k2{--s:#12a87a}.k3{--s:#ee8420}.k4{--s:#8767ee}.k5{--s:#0fa3b5}.k6{--s:#d9539f}.k7{--s:#7c9a1e}.k8{--s:#a9683a}.k9{--s:#4b57d1}.k10{--s:#c79a10}.k11{--s:#2aa3dc}.k12{--s:#c2384f}.ks{--s:#44597a}
+.sh{direction:ltr;display:flex;align-items:center;gap:10px;margin:0 -10px;padding:11px 14px;background:var(--s);color:#fff}
+.sh i{margin-left:auto;font-style:normal;font-size:24px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--s);display:grid;place-items:center;font:800 18px var(--disp)}
+h2{font:600 19px/1.3 var(--body);margin:0;text-wrap:balance}.lead{font:800 23px/1.5 var(--disp);text-wrap:balance}.lead span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--s) 32%,transparent) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.f{direction:ltr;text-align:center;font:600 22px/1.4 var(--body);color:var(--s);margin:4px 0;font-variant-numeric:tabular-nums}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--s);border-color:var(--s);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}svg text{font-family:var(--body);fill:var(--ink)}
+.chain{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr span{padding:0 6px}
+.st{direction:ltr;display:grid;gap:6px}.st div{background:var(--bg);border-radius:12px;padding:6px 12px;font-size:14px}.st b{display:block}.st span{color:var(--mute)}
+.chain span{background:var(--bg);border-radius:10px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;padding:26px 16px 24px;text-align:center}
+header h1{position:relative;font:800 42px/1.15 var(--disp);margin:0}
+header .en{position:relative;color:var(--mute);font-size:17px}
+header svg{position:relative;width:96px;margin:0 auto 4px;animation:puff 4s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+#vb{position:relative;margin-top:14px;font:700 17px var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:11px 24px;cursor:pointer;direction:ltr}
+#vm{position:fixed;inset:0;z-index:50;background:rgb(8 14 24/.88);display:none;place-items:center;padding:14px}
+#vm.on{display:grid}#vm video{max-width:100%;max-height:86vh;border-radius:18px;background:#000}
+#vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#15263b;font:700 22px var(--body);cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{direction:ltr;max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+nav a{flex:none;font:600 13px var(--body);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.big{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.big span{flex:none;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:6px 10px;color:var(--mute);background:var(--card)}
+.big span b{color:var(--air)}.big .on{background:var(--air);border-color:var(--air);color:#fff}.big .on b{color:#fff}
+</style>
+<style>
+.bk{z-index:2;position:absolute;left:14px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink);text-decoration:none}
+header h1{font:800 30px/1.25 var(--disp);direction:ltr;padding:0 44px;text-wrap:balance}
+.map{direction:ltr;display:grid;gap:8px;text-align:center}
+.map .top{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 18px/1.4 var(--body)}
+.map .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map .bx{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
+.map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 20px/1.25 var(--disp);color:var(--s)}
+.map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.tree{direction:ltr;display:grid;gap:8px}
+.tree .root{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 17px/1.4 var(--body);text-align:center}
+.tree .grp{font:800 18px/1.3 var(--disp);margin-top:6px}
+.tree .br{display:grid;gap:7px;border-left:3px solid var(--line);margin-left:10px;padding-left:12px}
+.nd{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:7px 10px;text-decoration:none;color:var(--ink);position:relative}
+.nd::before{content:"";position:absolute;left:-12px;top:50%;width:12px;border-top:3px solid var(--line)}
+.nd b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 16px var(--disp)}
+.nd strong{display:block;font-weight:600}.nd em{display:block;font-style:normal;font-size:13px;color:var(--mute);direction:rtl;text-align:left}
+.tb{overflow-x:auto;direction:ltr}table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+#pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
+.hd{direction:ltr;text-align:left;font-weight:600}
+.ph{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.cap{direction:ltr;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.bigt{direction:ltr;text-align:center;font:800 21px/1.3 var(--disp);color:var(--s);min-height:28px}
+svg{direction:ltr}.btns{direction:ltr}
+.def{direction:ltr;text-align:center;font-size:15px;font-weight:600;min-height:46px}
+.eg{direction:ltr;text-align:center;font-size:14px;color:var(--mute);min-height:22px}
+.btn{font-size:14px;padding:7px 13px}
+.stage{display:grid;place-items:center}.stage svg{max-width:300px}
+#regW{position:relative;direction:ltr}#regV{display:block;width:100%;max-width:none;height:auto;border-radius:14px;background:#fff}
+.mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid var(--s);box-shadow:0 0 0 3px #fff,inset 0 0 0 2px #fff;pointer-events:none;animation:mk 1.1s ease-in-out infinite alternate}
+@keyframes mk{from{transform:scale(.75)}to{transform:scale(1.25)}}
+.ck{font:600 14px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:5px 10px;cursor:pointer}
+.ck[aria-pressed="true"]{background:var(--s);color:#fff}
+.stage{position:relative}.pz{outline:3px dashed var(--s);outline-offset:4px;border-radius:12px}
+.qb{align-self:center;font:700 16px var(--body);color:#fff;background:var(--s);border:0;border-radius:999px;padding:10px 28px;cursor:pointer;margin-top:4px}
+#qv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qh{position:sticky;top:0;z-index:1;direction:ltr;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s);color:#fff;font:600 17px var(--body)}
+.qx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--s);font-size:20px;cursor:pointer}
+#qb{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.qs{display:grid;gap:10px}.q{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:9px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.qt{direction:ltr;text-align:left;font-weight:600}.qt b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--s);color:#fff;font:800 14px var(--disp);margin-right:8px}
+.ops{display:grid;gap:7px;direction:ltr}.op{text-align:left;font:500 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.op.ok{background:var(--ok);border-color:var(--ok);color:#fff}.op.no{background:var(--bad);border-color:var(--bad);color:#fff}.ex{font-size:14px;color:var(--mute)}
+.leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+</style>
+<style>
+.flow{direction:ltr;display:grid;gap:4px;text-align:center}.flow i{font-style:normal;color:var(--s);font-size:20px;line-height:1;font-weight:700}
+.fb{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13.5px;color:var(--mute);line-height:1.5}.fb b{display:block;color:var(--ink);font-size:15px}.fb.on{background:var(--s);color:#fff;font-weight:600;font-size:15px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.f .fr{font-size:.82em}.f sub,.f sup{font-size:.62em}.st sub,.st sup{font-size:.72em}
+.st div>span{display:block}
+</style>
+<style>
+.st a{color:var(--s);text-decoration:none;font-weight:600}
+.qt2{direction:ltr;text-align:center;font:600 16px/1.6 var(--body);text-wrap:balance}
+.ol{direction:ltr;display:grid;gap:6px}.ol div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:7px 10px;font-size:14px}
+.ol b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 13px var(--disp);margin-top:1px}
+.ol span{color:var(--mute)}.ol strong{color:var(--ink);font-weight:600}
+#asS rect,#stS g{cursor:pointer}#stB,#asB{display:grid;grid-template-columns:1fr 1fr}#asS rect{transition:opacity .25s}
+.ph{max-width:360px;margin:0 auto}
+</style>
+<header>
+  <a class="bk" href="../../#chem-intro" aria-label="Back">←</a>
+  <h1>Introduction: Pharmaceutical Chemistry Fundamentals</h1>
+</header>
+<nav><div>
+  <a href="#pic" class="k0">Overview</a><a href="#crs" class="k1">The course</a><a href="#cov" class="k2">Description</a><a href="#obj" class="k3">Objectives</a><a href="#out" class="k4">Outcomes</a><a href="#lrn" class="k5">Active learning</a><a href="#ass" class="k6">Assessments</a><a href="#bok" class="k7">Textbooks</a><a href="#end" class="k8">End of class</a><a href="#rul" class="k9">Rules</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="pic" class="k0">
+  <header class="sh"><h2>The lecture in one picture</h2><i>🗺️</i></header>
+  <p class="ar">المحاضرة تعريف بالـ course: شنو ندرس فيه، شلون ندرسه، وشلون تتوزع الدرجات.</p>
+  <p class="hd">How the lecture is divided</p>
+  <div class="card tree">
+    <div class="root">Pharmaceutical Chemistry Fundamentals (1120-105)</div>
+    <div class="grp">What the course is</div>
+    <div class="br"><a class="nd k1" href="#crs"><b>1</b><span><strong>The course</strong><em class="ar">معلومات الـ course والـ staff</em></span></a><a class="nd k2" href="#cov"><b>2</b><span><strong>Course description</strong><em class="ar">المواضيع اللي يغطيها الـ course</em></span></a></div>
+    <div class="grp">What you will be able to do</div>
+    <div class="br"><a class="nd k3" href="#obj"><b>3</b><span><strong>Course objectives</strong><em class="ar">الـ 10 objectives</em></span></a><a class="nd k4" href="#out"><b>4</b><span><strong>Expected competency (outcomes)</strong><em class="ar">الـ 9 outcomes</em></span></a></div>
+    <div class="grp">How the course runs</div>
+    <div class="br"><a class="nd k5" href="#lrn"><b>5</b><span><strong>Active learning</strong><em class="ar">الـ 4 stages بالـ class والـ lab</em></span></a><a class="nd k6" href="#ass"><b>6</b><span><strong>Assessments</strong><em class="ar">توزيع الدرجات والمواعيد</em></span></a><a class="nd k7" href="#bok"><b>7</b><span><strong>Textbooks</strong><em class="ar">الكتب المطلوبة</em></span></a></div>
+    <div class="grp">The goal and the rules</div>
+    <div class="br"><a class="nd k8" href="#end"><b>8</b><span><strong>At the end of the class</strong><em class="ar">شنو تقدرين تقولين عن أي drug molecule</em></span></a><a class="nd k9" href="#rul"><b>9</b><span><strong>Rules</strong><em class="ar">الـ pass mark والغياب</em></span></a></div>
+  </div>
+  <div class="card"><p class="qt2">“True Teaching Has Not Taken Place Until Learning Has Taken Place, and Learning Is Based Upon Understanding”</p></div>
+</section>
+
+<section id="crs" class="k1">
+  <header class="sh"><b>1</b><h2>The course</h2><i>🎓</i></header>
+  <p class="lead"><span class="ar">3 للـ class و 1 للـ lab</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Course details</p>
+    <div class="st">
+      <div><b>Course title</b><span>Pharmaceutical Chemistry Fundamentals</span></div>
+      <div><b>Course number</b><span>1120-105</span></div>
+      <div><b>Course credit hours</b><span>4 (3 + 1)</span></div>
+      <div><b>Academic year</b><span>2025-2026</span><span>PharmD Year 2</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Where the class materials are</p>
+    <p class="hd" style="font-weight:400">All Class and Lab Sessions materials will be posted online in MS Teams (Microsoft Teams).</p>
+    <div class="chain"><span>General Channel</span><i>→</i><span>File</span><i>→</i><span>Class materials folder</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Course Coordinator</p>
+    <div class="st">
+      <div><b>Prof. Oludotun Phillips</b><span>Room 2-81, 2nd Floor, College of Pharmacy</span></div>
+      <div><b>Telephone</b><span>2463-6070</span><span>Mobile: 9762-9499</span></div>
+      <div><b>E-mail</b><span>oludotun.phillips@ku.edu.kw</span></div>
+      <div><b>Complaints</b><span>Any complaints about the Classes / Labs should be directed to the Course Coordinator ASAP.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Academic staff</p>
+    <div class="st">
+      <div><b>Dr. Nada Al-Hasawi</b><span>room # 2-76</span></div>
+      <div><b>Dr. Samaa Al-Rushaid</b><span>room # 2-67</span></div>
+      <div><b>Dr. Ahmed Hemdan</b><span>room # 2-75</span></div>
+    </div>
+    <p class="hd">Academic support staff</p>
+    <div class="st">
+      <div><b>Ph. Leila Sharaf</b><span>room # 2-101-115</span></div>
+      <div><b>Ph. Dalal Al-Adwani</b><span>room # 2-175-1</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cov" class="k2">
+  <header class="sh"><b>2</b><h2>Course description</h2><i>📚</i></header>
+  <p class="lead"><span class="ar">من الـ functional groups لين الـ analysis</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The course will cover</p>
+    <div class="btns" id="cvB">
+      <button class="btn" data-k="0" aria-pressed="true">Structure</button>
+      <button class="btn" data-k="1" aria-pressed="false">Properties</button>
+      <button class="btn" data-k="2" aria-pressed="false">Receptor</button>
+      <button class="btn" data-k="3" aria-pressed="false">Basic concepts</button>
+      <button class="btn" data-k="4" aria-pressed="false">Analysis</button>
+      <button class="btn" data-k="5" aria-pressed="false">Lab</button>
+    </div>
+    <div class="stage"><svg id="cvS" viewBox="0 0 320 96" style="max-width:380px" role="img" aria-label="The six parts of the course in order, the chosen one highlighted"></svg></div>
+    <div class="bigt" id="cvT"></div>
+    <div class="st" id="cvL"></div>
+  </div>
+</section>
+
+<section id="obj" class="k3">
+  <header class="sh"><b>3</b><h2>Course objectives</h2><i>🎯</i></header>
+  <p class="lead"><span class="ar">10 objectives بنهاية الـ course</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">At the end of the course students will be able to</p>
+    <p class="hd">The compound itself</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>recognize</strong> functional and heterocyclic groups present in pharmaceutical compounds.</span></div>
+      <div><b>2</b><span><strong>predict</strong> physicochemical properties of pharmaceutical compounds including acid-base character (pKa, dissociation constant), chirality, partition coefficients (log P values) and solubility.</span></div>
+      <div><b>5</b><span><strong>assign</strong> the absolute configuration of pharmaceutical compounds.</span></div>
+    </div>
+    <p class="hd">What happens to the compound</p>
+    <div class="ol">
+      <div><b>3</b><span><strong>evaluate</strong> factors influencing in vitro degradation and instability of pharmaceutical compounds.</span></div>
+      <div><b>4</b><span><strong>predict</strong> in vivo metabolism of pharmaceutical compounds based on the functional groups.</span></div>
+      <div><b>6</b><span><strong>appraise</strong> concept of prodrugs and drug latentiation in relation to pharmaceutical compounds bio-activation and action.</span></div>
+    </div>
+    <p class="hd">Pharmaceutical analysis</p>
+    <div class="ol">
+      <div><b>7</b><span><strong>evaluate</strong> sources of impurities in pharmaceutical compounds and official methods of control (BP, USP).</span></div>
+      <div><b>8</b><span><strong>compare</strong> chemical methods (aqueous and non-aqueous titration) in pharmaceutical analysis.</span></div>
+      <div><b>9</b><span><strong>compare</strong> principles and applications of different instrumental techniques (UV/Vis spectrophotometry, Infrared and Near Infrared spectrophotometry, spectrofluorometry) in pharmaceutical analysis.</span></div>
+      <div><b>10</b><span><strong>evaluate</strong> principles and applications of different separation techniques namely, solvent-solvent extraction and chromatographic techniques.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Abbreviations</p>
+    <div class="st">
+      <div><b>BP</b><span>British Pharmacopoeia</span></div>
+      <div><b>USP</b><span>United States Pharmacopeia</span></div>
+      <div><b>UV/Vis</b><span>Ultraviolet / Visible</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="out" class="k4">
+  <header class="sh"><b>4</b><h2>Expected competency (outcomes)</h2><i>✅</i></header>
+  <p class="lead"><span class="ar">9 قدرات المفروض توصلين لها</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Students are expected to attain abilities to</p>
+    <p class="hd">Structure and properties</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>identify</strong> functional groups and heterocycles in pharmaceutical compounds</span></div>
+      <div><b>2</b><span><strong>discuss</strong> the physicochemical properties of pharmaceutical compounds based on the functional groups.</span></div>
+      <div><b>8</b><span><strong>assign</strong> absolute configuration of pharmaceutical compounds</span></div>
+    </div>
+    <p class="hd">Inside the body (in vivo)</p>
+    <div class="ol">
+      <div><b>4</b><span><strong>predict</strong> the extent of dissociation of pharmaceutical compounds in vivo at a given pH</span></div>
+      <div><b>5</b><span><strong>devise</strong> drug-receptor interaction of pharmaceutical compounds</span></div>
+      <div><b>6</b><span><strong>devise</strong> metabolic pathways of pharmaceutical compounds</span></div>
+    </div>
+    <p class="hd">Stability, storage and analysis</p>
+    <div class="ol">
+      <div><b>3</b><span><strong>evaluate</strong> handling and storage of pharmaceutical compounds</span></div>
+      <div><b>7</b><span><strong>predict</strong> products of chemical instability of pharmaceutical compounds</span></div>
+      <div><b>9</b><span><strong>appraise</strong> analytical methods for a given pharmaceutical compound</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="lrn" class="k5">
+  <header class="sh"><b>5</b><h2>Active learning</h2><i>🧩</i></header>
+  <p class="lead"><span class="ar">اثنين للـ class واثنين للـ lab</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Active learning modalities</p>
+    <div class="st"><div><b>Students in teams</b><span>5 or 7 students per group</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 4 stages</p>
+    <div class="stage"><svg id="stS" viewBox="0 0 320 150" style="max-width:380px" role="img" aria-label="Four stages: pre-class and in-class for the class, pre-laboratory and in-laboratory for the lab"></svg></div>
+    <div class="btns" id="stB">
+      <button class="btn" data-k="0" aria-pressed="true">Stage 1</button>
+      <button class="btn" data-k="1" aria-pressed="false">Stage 2</button>
+      <button class="btn" data-k="2" aria-pressed="false">Stage 3</button>
+      <button class="btn" data-k="3" aria-pressed="false">Stage 4</button>
+    </div>
+    <div class="bigt" id="stT"></div>
+    <div id="stL" style="display:grid;gap:8px"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Laboratory sessions</p>
+    <p class="hd" style="font-weight:400">Some labs will be performed once to twice.</p>
+    <div class="f2" style="direction:ltr">
+      <div class="st"><div><b>Formative</b><span>Students will work in teams / groups.</span></div></div>
+      <div class="st"><div><b>Summative</b><span>Students will work individually and will be assessed individually.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ass" class="k6">
+  <header class="sh"><b>6</b><h2>Assessments</h2><i>📊</i></header>
+  <p class="lead"><span class="ar">الـ Final عليه 40% والـ Lab 22%</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">How the 100% is divided (Formative &amp; Summative)</p>
+    <div class="stage"><svg id="asS" viewBox="0 0 320 74" style="max-width:400px" role="img" aria-label="Bar of 100%: Participation 18%, Mid-semester 20%, Final 40%, Lab 22%"></svg></div>
+    <div class="btns" id="asB">
+      <button class="btn" data-k="0" aria-pressed="true">Participation</button>
+      <button class="btn" data-k="1" aria-pressed="false">Mid-semester</button>
+      <button class="btn" data-k="2" aria-pressed="false">Final</button>
+      <button class="btn" data-k="3" aria-pressed="false">Lab</button>
+    </div>
+    <div class="bigt" id="asT"></div>
+    <div class="st" id="asL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Dates in order</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Quiz #1</strong><br>Thursday, March 5, 2026</span></div>
+      <div><b>2</b><span><strong>In-course assessment (Mid-semester)</strong><br>Thursday, March 26, 2026</span></div>
+      <div><b>3</b><span><strong>Quiz #2</strong><br>Thursday, April 2, 2026<br>9:00 a.m. – 9:30 a.m.</span></div>
+      <div><b>4</b><span><strong>Lab Final examination</strong><br>Thursday, May 14, 2026</span></div>
+      <div><b>5</b><span><strong>Final examination</strong><br>Date will be announced before the final exams period.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Type of exam questions</p>
+    <div class="st"><div><b>MCQ's</b><span>Multiple Choice Questions</span></div><div><b>and / or</b><span>Short answer / notes based</span></div></div>
+    <p class="hd">Learning modalities</p>
+    <div class="st">
+      <div><b>Active learning Sessions</b><span>3 hrs / week</span></div>
+      <div><b>Laboratory Session (1 weekly)</b><span>3 hrs / week</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="bok" class="k7">
+  <header class="sh"><b>7</b><h2>Textbooks</h2><i>📖</i></header>
+  <p class="lead"><span class="ar">قراية الـ textbooks أساسية</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Recommended textbooks to read</p>
+    <div class="st">
+      <div><b>Introduction to Medicinal Organic Chemistry with CD</b><span>For: Review of Organic Functional Groups</span><span>Thomas Lemke, Lippincott Williams &amp; Wilkins</span><span>2011 edition</span><span>ISBN-10: 1608310167</span><span>ISBN-13: 978-1608310166</span></div>
+      <div><b>Essentials of pharmaceutical chemistry</b><span>Donald Cairns, Pharmaceutical Press</span><span>2012 edition</span><span>ISBN 0-85369-570-9</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Recommended laboratory textbooks to read</p>
+    <div class="st">
+      <div><b>Pharmaceutical Analysis, A Textbook for Pharmacy Students and Pharmaceutical Chemists</b><span>David G. Watson, 3rd Edition</span><span>Elsevier, Churchill Livingstone, 2012</span><span>ISBN: 978-0702046216</span><span>ISBN-10: 0702046213</span></div>
+      <div><b>Lab Manual</b><span>is also available</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Reference text</p>
+    <div class="st">
+      <div><b>Foye's Principles of Medicinal Chemistry</b><span>5th Edition, Lippincott Williams &amp; Wilkins</span><span>ISBN 978-0-7817-6879-5 (2008)</span></div>
+      <div><b>Other references</b><span>Internet sites and other references may also be recommended to the students.</span></div>
+    </div>
+    <p class="f" style="font-size:17px">Reading textbooks is essential to pass the exams with high grades!</p>
+  </div>
+</section>
+
+<section id="end" class="k8">
+  <header class="sh"><b>8</b><h2>At the end of the class</h2><i>💊</i></header>
+  <p class="lead"><span class="ar">تشوفين أي drug molecule وتقيمين صفاته</span></p>
+  <p class="ar">بنهاية الـ class الطالب يقدر يقيّم الـ physicochemical properties حق أي drug molecule</p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 3 example drugs</p>
+    <div class="btns" id="drB">
+      <button class="btn" data-k="0" aria-pressed="true">Cefaclor</button>
+      <button class="btn" data-k="1" aria-pressed="false">Raloxifene</button>
+      <button class="btn" data-k="2" aria-pressed="false">Aspirin</button>
+    </div>
+    <img class="ph" id="drI" alt="" width="969" height="540">
+    <div class="bigt" id="drT"></div>
+    <div class="st" id="drL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The 6 things you assess in the molecule</p>
+    <div class="ol">
+      <div><b>1</b><span>identify types of <strong>Functional groups</strong> present in the molecule.</span></div>
+      <div><b>2</b><span>predict <strong>water-solubility</strong> of the drug.</span></div>
+      <div><b>3</b><span>if <strong>not water-soluble</strong>. How can you <strong>improve water-solubility</strong>?</span></div>
+      <div><b>4</b><span>stability and which functional groups are prone to <strong>chemical instability</strong>.</span></div>
+      <div><b>5</b><span>is compound <strong>basic</strong> or <strong>acid in character</strong>?</span></div>
+      <div><b>6</b><span><strong>is molecule chiral?</strong> If so <strong>how many chiral carbons (R or S)</strong>?</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="rul" class="k9">
+  <header class="sh"><b>9</b><h2>Rules</h2><i>⚠️</i></header>
+  <p class="lead"><span class="ar">الـ Pass Mark هو 60%</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Grades</p>
+    <div class="st">
+      <div><b>Pass Mark is 60%</b><span>These are not subject to negotiations or pleading!</span></div>
+      <div><b>Petitions about final examination grades</b><span>should be directed to the Vice Dean for Academic &amp; Students Affairs' / Dean's office.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Attendance and registration</p>
+    <div class="st">
+      <div><b>Absences</b><span>Students are "allowed certain number of hours of absences" to be allowed to write examinations.</span></div>
+      <div><b>Registration</b><span>Make sure you are OFFICIALLY REGISTERED for this Course!</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Where to find more details</p>
+    <div class="st">
+      <div><b>College of Pharmacy Student Handbook 2025-2026</b><span>For more details on College of Pharmacy Standard Procedures.</span></div>
+      <div><b>Medical Excuses</b><span>Check the Student Handbook for issues regarding Medical Excuses!</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const chips=(sel,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.k)});
+const press=(sel,k)=>$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===k));
+const rows=a=>a.map(r=>`<div>${r[0]?`<b>${r[0]}</b>`:''}${r.slice(1).map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+const enw=t=>t.replace(/[A-Za-z][A-Za-z0-9 \-\/(),'&]*[A-Za-z0-9)]/g,m=>'<span class="en">'+m+'</span>').replace(/\d[\d.]*%/g,m=>'<span class="en">'+m+'</span>');
+$$('.ar').forEach(e=>e.innerHTML=enw(e.textContent));
+const tx=(x,y,t,sz=11,c='var(--ink)',w=600)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+
+/* 2 description */
+const CV=[['Functional groups and heterocycles',[['Review','functional groups and heterocyclic moieties found in pharmaceutical compounds.']]],
+['Physicochemical properties',[['The properties','acidity','basicity','partitioning','degradation (instability)','solubility'],['Why','how these factors affect the behavior of drugs in biological systems.']]],
+['Drug receptor interactions',[['Covered','roles of functional groups in drug receptor interactions','types of chemical bonding']]],
+['Selected basic concepts of pharmaceutical chemistry',[['The concepts','drug latentiation','prodrug approach','drug metabolism','the effects of stereochemistry features on biological activity']]],
+['Pharmaceutical analysis',[['Some concepts, including','chemical analyses','instrumental analyses'],['Focus on','separation techniques','spectrometric techniques']]],
+['Laboratory sessions',[['Cover','practical problems related to qualitative and quantitative pharmaceutical analysis.']]]];
+const CN=['Structure','Properties','Receptor','Concepts','Analysis','Lab'];
+function setCv(k){press('#cvB',k);const c=CV[k];$('#cvT').textContent=c[0];$('#cvL').innerHTML=rows(c[1]);
+  let h='';for(let i=0;i<6;i++){const x=6+(i%3)*104,y=6+Math.floor(i/3)*46,on=i===k;
+    h+=`<g data-k="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="100" height="38" rx="10" style="fill:${on?'var(--s)':'var(--bg)'};stroke:${on?'var(--s)':'var(--line)'};transition:fill .25s" stroke-width="1.5"/>`+
+      `<circle cx="${x+16}" cy="${y+19}" r="9" style="fill:${on?'#fff':'var(--s)'}"/>`+tx(x+16,y+23,i+1,11,on?'var(--s)':'#fff',800)+tx(x+62,y+23,CN[i],11,on?'#fff':'var(--ink)')+'</g>'}
+  $('#cvS').innerHTML=h}
+$('#cvS').addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setCv(+g.dataset.k)});
+chips('#cvB',setCv);setCv(0);
+
+/* 5 stages */
+const ST=[['Stage 1: Pre-class activities',[['Study Guide',[['When','will be provided to students 2 – 4 days before the summary discussion.'],['Submission','Teams need to submit the study guide before the class session.']]],
+ ['The study guide will include all or some of',[['Pre-class reading material','relevant source of information: students are directed to specific sections within the textbook'],['Learning objectives',''],['Questions','MCQ','completing partial diagram','chemical equations','short note']]],
+ ['Also',[['Assignments','reaction mechanisms, concept maps, … etc']]]]],
+['Stage 2: In-class activities',[['What happens in class',[['','Summary discussion'],['','Going through the study guide'],['','Clickers / Socrative'],['','MS Teams applications'],['','In-class quizzes'],['','Concept maps, etc.']]]]],
+['Stage 3: Pre-Laboratory activities',[['Study guide',[['When','will be provided to students several days before the lab.'],['Includes','items and questions related to the laboratory session, which should be completed and resolved by the teams / groups before the lab.'],['Introduces','students to the relevant test compounds, reagents and procedures, which should assist students in resolving the laboratory experimental procedures and to resolve related questions.'],['Reading','refers students to appropriate reading materials (i.e. lab manual, plus other related resources to the experiment)'],['Videos','directs students to watch the recorded videos (lab demos): showing how the different experiments are conducted in the laboratory.']]]]],
+['Stage 4: In-Laboratory activities',[['Type of lab',[['','Formative'],['','Summative']]],['What students do',[['','To perform the experiments'],['','Complete and submit lab reports'],['Summary discussion &amp; group presentation','Each group will present their findings to the class']]]]]];
+const SN=[['Stage 1','Pre-class'],['Stage 2','In-class'],['Stage 3','Pre-Laboratory'],['Stage 4','In-Laboratory']];
+function setSt(k){press('#stB',k);const s=ST[k];$('#stT').textContent=s[0];
+  $('#stL').innerHTML=s[1].map(g=>`<p class="hd">${g[0]}</p><div class="st">${rows(g[1].map(r=>r[1]===''?[r[0]]:r))}</div>`).join('');
+  let h=tx(82,14,'Class',13,'var(--mute)',700)+tx(238,14,'Lab',13,'var(--mute)',700)+'<path d="M160 6V146" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  for(let i=0;i<4;i++){const x=12+Math.floor(i/2)*156,y=24+(i%2)*66,on=i===k;
+    h+=`<g data-k="${i}"><rect x="${x}" y="${y}" width="140" height="48" rx="12" style="fill:${on?'var(--s)':'var(--bg)'};stroke:${on?'var(--s)':'var(--line)'};transition:fill .25s" stroke-width="1.5"/>`+tx(x+70,y+20,SN[i][0],11,on?'#fff':'var(--mute)',600)+tx(x+70,y+37,SN[i][1],13,on?'#fff':'var(--ink)',700)+'</g>';
+    if(i%2===0)h+=`<path d="M${x+70} ${y+50}v12m-5 -6l5 6l5 -6" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--s)"/>`}
+  $('#stS').innerHTML=h}
+$('#stS').addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setSt(+g.dataset.k)});
+chips('#stB',setSt);setSt(0);
+
+/* 6 assessments */
+const AS=[['Participation',18,[['Total','18%','in-class assessments: oral discussion, group discussion activities'],['Pre-class activities','5%','reading pre-class materials, Study guide (completion and submission)','10 × 0.5 = 5% (0.50 / session)'],['In-class activity','3%','Participation during study guide discussion, Clickers, MS Teams and / or Socrative'],['Quiz #1 (summative)','5%'],['Quiz #2 (summative)','5%']]],
+['Mid-semester',20,[['Mid-semester (Summative)','20%']]],
+['Final',40,[['Final (Summative)','40%']]],
+['Lab',22,[['Total','22%'],['Pre-class activities','1%','Reading materials, Study guide preparation'],['In-class activities and students\' assessment','11%','participation (0.5%)','Lab reports (7%)','pre-lab quizzes (1.5%)','individual Global Assessment (2%)'],['Lab Final Exam (summative)','10%']]]];
+function setAs(k){press('#asB',k);const a=AS[k];$('#asT').textContent=a[0]+' '+a[1]+'%';$('#asL').innerHTML=rows(a[2]);
+  let h='',x=4;AS.forEach((s,i)=>{const w=s[1]*3.12,on=i===k;
+    h+=`<g data-k="${i}"><rect x="${x+1}" y="${on?8:14}" width="${w-2}" height="${on?44:32}" rx="8" style="fill:var(--s);opacity:${on?1:.32};transition:all .25s"/>`+tx(x+w/2,35,s[1]+'%',on?15:12,on?'#fff':'var(--ink)',700)+'</g>';x+=w});
+  h+=tx(160,68,'100%',11,'var(--mute)');
+  $('#asS').innerHTML=h}
+$('#asS').addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setAs(+g.dataset.k)});
+chips('#asB',setAs);setAs(0);
+
+/* 8 drugs */
+const DR=[['cefaclor','Cefaclor',969,540,[['Class','A Cephalosporin'],['Type','β-lactam antibiotic']]],
+['raloxifene','Raloxifene',1315,655,[['Class','Selective estrogen receptor modulator'],['Use','prevents osteoporosis']]],
+['aspirin','Aspirin',526,587,[['Other name','Acetylsalicylic Acid'],['Use','for aches &amp; pain']]]];
+function setDr(k){const d=DR[k],im=$('#drI');im.width=d[2];im.height=d[3];im.src='img/'+d[0]+'.webp';im.alt='Chemical structure of '+d[1];im.style.maxWidth=(k===2?170:k===1?360:300)+'px';$('#drT').textContent=d[1];$('#drL').innerHTML=rows(d[4])}
+chips('#drB',setDr);setDr(0);
+
+/* questions */
+const QS={"crs": [["The course is 4 credit hours, written as 4 (3 + 1). What does the \"1\" stand for?", ["The final exam", "The laboratory part", "The study guide", "The quizzes"], 1, "الـ 4 credit hours مقسومة 3 + 1: الـ 3 حق الـ class والـ 1 حق الـ lab."], ["Where are the class and lab materials posted?", ["In the College of Pharmacy Student Handbook", "On the course coordinator's office door", "In MS Teams, inside the Class materials folder", "In the lab manual"], 2, "كل الـ materials تنزل بالـ MS Teams: General Channel ثم File ثم Class materials folder."], ["A student has a complaint about a lab session. Who should it go to?", ["The Course Coordinator", "The Vice Dean", "The academic support staff", "Another team"], 0, "أي complaint عن الـ Classes أو الـ Labs يروح حق الـ Course Coordinator بأسرع وقت."]], "cov": [["Acidity, basicity, partitioning, degradation and solubility are all examples of:", ["Separation techniques", "Heterocyclic moieties", "Physicochemical properties", "Types of chemical bonding"], 2, "هذي كلها physicochemical properties، والـ course يدرس شلون تأثر على behavior of drugs in biological systems."], ["Which of these is part of the \"selected basic concepts of pharmaceutical chemistry\"?", ["Prodrug approach", "Spectrometric techniques", "Qualitative analysis", "Solvent-solvent extraction"], 0, "الـ basic concepts هي drug latentiation و prodrug approach و drug metabolism و stereochemistry. الباقي يتبع الـ pharmaceutical analysis."], ["The laboratory sessions of this course deal with:", ["Drug receptor interactions", "Qualitative and quantitative pharmaceutical analysis", "Synthesis of new drugs", "Drug metabolism in patients"], 1, "الـ laboratory sessions تغطي practical problems حق الـ qualitative and quantitative pharmaceutical analysis."], ["The course studies the roles of functional groups in drug receptor interactions together with:", ["Types of chemical bonding", "Chromatographic techniques", "Titration", "Impurities"], 0, "مع الـ drug receptor interactions ندرس types of chemical bonding."]], "obj": [["pKa, log P, chirality and solubility all belong to which objective?", ["Evaluating sources of impurities", "Predicting physicochemical properties", "Comparing instrumental techniques", "Appraising prodrugs"], 1, "الـ objective رقم 2: predict physicochemical properties، ومنها الـ acid-base character (pKa) والـ chirality والـ partition coefficients (log P) والـ solubility."], ["\"In vitro degradation\" and \"in vivo metabolism\" are two different objectives. In vivo metabolism is predicted based on:", ["The functional groups", "The official methods of control", "The partition coefficient only", "The lab manual"], 0, "الـ objective رقم 4: predict in vivo metabolism based on the functional groups."], ["Aqueous and non-aqueous titration are examples of:", ["Separation techniques", "Instrumental techniques", "Chemical methods in pharmaceutical analysis", "Drug latentiation"], 2, "الـ titration من الـ chemical methods. أما الـ UV/Vis والـ Infrared فهذي instrumental techniques."], ["Solvent-solvent extraction and chromatographic techniques are:", ["Separation techniques", "Spectrophotometric techniques", "Sources of impurities", "Types of prodrugs"], 0, "الـ objective رقم 10 يسميهم separation techniques."]], "out": [["Which outcome is about what happens to a drug at a certain pH inside the body?", ["Assign absolute configuration", "Predict the extent of dissociation in vivo at a given pH", "Evaluate handling and storage", "Appraise analytical methods"], 1, "الـ outcome رقم 4: predict the extent of dissociation in vivo at a given pH."], ["Deciding how a compound should be handled and stored is most closely linked to knowing its:", ["Chemical instability", "Course number", "Absolute configuration only", "Receptor"], 0, "الـ handling and storage مرتبطين بالـ chemical instability: إذا عرفتي شنو يخرب الـ compound تعرفين شلون تحفظينه."], ["According to the outcomes, the physicochemical properties of a compound are discussed based on its:", ["Price", "Functional groups", "Dosage form", "Brand name"], 1, "الـ outcome رقم 2: discuss the physicochemical properties based on the functional groups."]], "lrn": [["When does a team submit the study guide?", ["After the final exam", "During the lab", "Before the class session", "After the summary discussion"], 2, "الـ study guide ينعطى قبل 2 – 4 days، والـ teams يسلمونه before the class session."], ["Which of these happens in Stage 2 (In-class activities)?", ["Watching the recorded lab demos", "Going through the study guide", "Submitting lab reports", "Performing the experiments"], 1, "الـ Stage 2 فيه summary discussion و going through the study guide و Clickers / Socrative و in-class quizzes."], ["In a summative lab assessment, students work:", ["Individually and are assessed individually", "In teams of 5 or 7", "Only by watching videos", "With another group"], 0, "الـ formative يكون teams / groups، والـ summative كل طالب individually."], ["The recorded videos (lab demos) belong to which stage?", ["Stage 1: Pre-class", "Stage 2: In-class", "Stage 3: Pre-Laboratory", "Stage 4: In-Laboratory"], 2, "الـ study guide حق الـ lab بالـ Stage 3 يوجه الطلبة يشوفون الـ recorded videos قبل الـ lab."], ["At the end of an in-laboratory session, each group:", ["Writes the final exam", "Presents their findings to the class", "Gets a new study guide", "Changes its team members"], 1, "الـ Stage 4 ينتهي بـ summary discussion & group presentation: كل group يعرض الـ findings."]], "ass": [["Which part carries the largest share of the total grade?", ["Lab", "Mid-semester", "Participation", "Final"], 3, "الـ Final عليه 40%، أكبر جزء."], ["How much of the total grade is the whole Lab part?", ["10%", "22%", "11%", "18%"], 1, "الـ Lab كله 22%: pre-class 1% + in-class 11% + Lab Final Exam 10%."], ["Each of the two quizzes is worth:", ["5%", "3%", "10%", "0.5%"], 0, "كل quiz عليه 5%، والاثنين داخل الـ Participation اللي مجموعها 18%."], ["Inside the lab in-class 11%, which item is worth the most?", ["Pre-lab quizzes", "Participation", "Lab reports", "Individual Global Assessment"], 2, "الـ Lab reports عليها 7% من الـ 11%."], ["The exam questions are:", ["Essays only", "MCQ's and / or short answer / notes based", "Oral only", "Practical only"], 1, "الـ exams تكون Multiple Choice Questions and / or short answer / notes based."]], "bok": [["Which book is recommended for the review of organic functional groups?", ["Foye's Principles of Medicinal Chemistry", "Pharmaceutical Analysis (Watson)", "Introduction to Medicinal Organic Chemistry (Lemke)", "The Student Handbook"], 2, "كتاب Lemke هو المخصص حق Review of Organic Functional Groups."], ["Which book is the recommended laboratory textbook?", ["Pharmaceutical Analysis (Watson)", "Essentials of pharmaceutical chemistry (Cairns)", "Foye's Principles of Medicinal Chemistry", "Introduction to Medicinal Organic Chemistry (Lemke)"], 0, "كتاب Watson هو الـ laboratory textbook، ومعاه الـ Lab Manual."], ["Foye's Principles of Medicinal Chemistry is listed as:", ["The lab manual", "The reference text", "A study guide", "Not needed"], 1, "كتاب Foye هو الـ reference text."]], "end": [["Asking \"is the compound basic or acid in character?\" is part of assessing the drug's:", ["Physicochemical properties", "Price", "Dosage form", "Course credit hours"], 0, "كل الأسئلة الـ 6 هي تقييم حق الـ physicochemical properties مال الـ drug molecule."], ["If a drug is found to be not water-soluble, the next question the lecture asks is:", ["How can you improve water-solubility?", "Who discovered it?", "Is it expensive?", "Which company makes it?"], 0, "بعد predict water-solubility: if not water-soluble, how can you improve water-solubility?"], ["When a molecule is chiral, what else should you find out?", ["Its colour", "How many chiral carbons it has (R or S)", "Its boiling point", "Its brand name"], 1, "إذا الـ molecule chiral نعرف how many chiral carbons وكل وحدة R or S."], ["Cefaclor is described in the lecture as:", ["A selective estrogen receptor modulator", "Acetylsalicylic acid", "A cephalosporin (β-lactam antibiotic)", "A drug for aches and pain"], 2, "الـ Cefaclor: A Cephalosporin (β-lactam antibiotic). الـ Raloxifene هو الـ selective estrogen receptor modulator، والـ Aspirin هو Acetylsalicylic Acid."]], "rul": [["What is the pass mark of the course?", ["50%", "60%", "70%", "40%"], 1, "الـ Pass Mark is 60% وما فيه negotiations."], ["A petition about a final examination grade should go to:", ["The Vice Dean for Academic & Students Affairs' / Dean's office", "The lab staff", "The team leader", "The textbook author"], 0, "الـ petitions حق الـ final examinations grades تروح حق الـ Vice Dean for Academic & Students Affairs' / Dean's office."], ["Where should a student look for issues regarding medical excuses?", ["The lab manual", "The College of Pharmacy Student Handbook", "The study guide", "MS Teams chat"], 1, "الـ Medical Excuses تفاصيلها بالـ College of Pharmacy Student Handbook 2025-2026."]]};
+const qv=document.createElement('div');qv.id='qv';qv.hidden=true;qv.innerHTML='<div class="qh"><button class="qx" aria-label="Back">←</button><span id="qn"></span></div><div class="qs" id="qb"></div>';document.body.appendChild(qv);
+qv.querySelector('.qx').onclick=()=>{qv.hidden=true;document.body.style.overflow=''};
+$('#qb').addEventListener('click',e=>{const o=e.target.closest('.op');if(!o)return;const q=o.closest('.q'),a=+q.dataset.a;q.querySelectorAll('.op').forEach(x=>{x.classList.toggle('ok',+x.dataset.j===a);x.classList.toggle('no',x===o&&+x.dataset.j!==a)});q.querySelector('.ex').hidden=false});
+Object.keys(QS).forEach(id=>{const sec=document.getElementById(id),b=document.createElement('button');b.className='qb';b.textContent='Questions';
+  b.onclick=()=>{qv.className=sec.className;$('#qn').textContent=sec.querySelector('h2').textContent;
+    $('#qb').innerHTML=QS[id].map((q,i)=>`<div class="q" data-a="${q[2]}"><p class="qt"><b>${i+1}</b>${q[0]}</p><div class="ops">${q[1].map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><p class="ex" hidden>${enw(q[3])}</p></div>`).join('');
+    qv.hidden=false;qv.scrollTop=0;document.body.style.overflow='hidden'};sec.appendChild(b)});
+})();
+</script>
+</body>
+</html>

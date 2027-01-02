@@ -83,7 +83,7 @@ window.SITE = [
    -> S7 Drug latentiation and prodrugs (Phillips) -> S8 Separation techniques -> S9 Chromatographic techniques -> S10 Instrumental Analysis UV/Vis-IR (Hemdan).
    عندنا: intro + S1 + S2 (slides) و S3 + S4 (study guide solutions). الناقص: S5 إلى S10 (أرقام no من 9 وفوق محجوزة لهم). Midterm 9 Apr، Lab final 14 May 2026. */
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[
-  {id:'chem-intro', t:'Introduction', dir:'lectures/chem-intro', n:19, h:1066, no:1},
+  {id:'chem-intro', t:'Introduction', dir:'lectures/chem-intro', n:19, h:1066, no:1, org:'organized/chem-intro/'},
   {id:'chem-sg-hydrocarbons', t:'Hydrocarbons & Alkyl Halides (Study Guide)', dir:'lectures/chem-sg-hydrocarbons', n:12, h:2071, no:4},
   {id:'chem-sg-phenols-alcohols', t:'Phenols, Alcohols, Thiols, Thioethers (Study Guide)', dir:'lectures/chem-sg-phenols-alcohols', n:18, h:2071, no:5},
   {id:'chem-sg-nitrogen', t:'Nitrogen Containing Functional Groups (Study Guide)', dir:'lectures/chem-sg-nitrogen', n:10, h:2071, no:6},
