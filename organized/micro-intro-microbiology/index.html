@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Microbiology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one calm column, each idea = one card with a drawing you can play with */
+:root{--bg:#f1f6fa;--card:#fff;--ink:#15263b;--mute:#5b6e85;--line:#d9e3ec;--lung:#ea6f8e;--lungsoft:#fde3ea;--air:#2783d6;--airsoft:#dcecfb;--bone:#c9b79a;--ok:#1c9a69;--bad:#d4435b;--warm:#e99a22;--disp:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 10px 56px;display:flex;flex-direction:column;gap:22px}
+section{scroll-margin-top:60px;display:flex;flex-direction:column;gap:12px;border:2.5px solid var(--s);border-radius:26px;overflow:hidden;padding:0 10px 16px;box-shadow:0 7px 0 var(--s);background:color-mix(in srgb,var(--s) 9%,var(--card))}
+.k0{--s:#ef5d78}.k1{--s:#3b86ee}.k2{--s:#12a87a}.k3{--s:#ee8420}.k4{--s:#8767ee}.k5{--s:#0fa3b5}.k6{--s:#d9539f}.k7{--s:#7c9a1e}.k8{--s:#a9683a}.k9{--s:#4b57d1}.k10{--s:#c79a10}.k11{--s:#2aa3dc}.k12{--s:#c2384f}.k13{--s:#b23fc0}.ks{--s:#44597a}
+.sh{direction:ltr;display:flex;align-items:center;gap:10px;margin:0 -10px;padding:11px 14px;background:var(--s);color:#fff}
+.sh i{margin-left:auto;font-style:normal;font-size:24px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--s);display:grid;place-items:center;font:800 18px var(--disp)}
+h2{font:600 19px/1.3 var(--body);margin:0;text-wrap:balance}.lead{font:800 23px/1.5 var(--disp);text-wrap:balance}.lead span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--s) 32%,transparent) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.f{direction:ltr;text-align:center;font:600 22px/1.4 var(--body);color:var(--s);margin:4px 0;font-variant-numeric:tabular-nums}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--s);border-color:var(--s);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}svg text{font-family:var(--body);fill:var(--ink)}
+.chain{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr span{padding:0 6px}
+.st{direction:ltr;display:grid;gap:6px}.st div{background:var(--bg);border-radius:12px;padding:6px 12px;font-size:14px}.st b{display:block}.st span{color:var(--mute)}
+.chain span{background:var(--bg);border-radius:10px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;padding:26px 16px 24px;text-align:center}
+header h1{position:relative;font:800 42px/1.15 var(--disp);margin:0}
+header .en{position:relative;color:var(--mute);font-size:17px}
+header svg{position:relative;width:96px;margin:0 auto 4px;animation:puff 4s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+#vb{position:relative;margin-top:14px;font:700 17px var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:11px 24px;cursor:pointer;direction:ltr}
+#vm{position:fixed;inset:0;z-index:50;background:rgb(8 14 24/.88);display:none;place-items:center;padding:14px}
+#vm.on{display:grid}#vm video{max-width:100%;max-height:86vh;border-radius:18px;background:#000}
+#vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#15263b;font:700 22px var(--body);cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{direction:ltr;max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+nav a{flex:none;font:600 13px var(--body);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.big{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.big span{flex:none;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:6px 10px;color:var(--mute);background:var(--card)}
+.big span b{color:var(--air)}.big .on{background:var(--air);border-color:var(--air);color:#fff}.big .on b{color:#fff}
+</style>
+<style>
+.bk{z-index:2;position:absolute;left:14px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink);text-decoration:none}
+header h1{font:800 30px/1.25 var(--disp);direction:ltr;padding:0 44px;text-wrap:balance}
+.map{direction:ltr;display:grid;gap:8px;text-align:center}
+.map .top{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 18px/1.4 var(--body)}
+.map .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map .bx{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
+.map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 20px/1.25 var(--disp);color:var(--s)}
+.map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.tree{direction:ltr;display:grid;gap:8px}
+.tree .root{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 17px/1.4 var(--body);text-align:center}
+.tree .grp{font:800 18px/1.3 var(--disp);margin-top:6px}
+.tree .br{display:grid;gap:7px;border-left:3px solid var(--line);margin-left:10px;padding-left:12px}
+.nd{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:7px 10px;text-decoration:none;color:var(--ink);position:relative}
+.nd::before{content:"";position:absolute;left:-12px;top:50%;width:12px;border-top:3px solid var(--line)}
+.nd b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 16px var(--disp)}
+.nd strong{display:block;font-weight:600}.nd em{display:block;font-style:normal;font-size:13px;color:var(--mute);direction:rtl;text-align:left}
+.tb{overflow-x:auto;direction:ltr}table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+#pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
+.hd{direction:ltr;text-align:left;font-weight:600}
+.ph{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.cap{direction:ltr;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.bigt{direction:ltr;text-align:center;font:800 21px/1.3 var(--disp);color:var(--s);min-height:28px}
+svg{direction:ltr}.btns{direction:ltr}
+.def{direction:ltr;text-align:center;font-size:15px;font-weight:600;min-height:46px}
+.eg{direction:ltr;text-align:center;font-size:14px;color:var(--mute);min-height:22px}
+.btn{font-size:14px;padding:7px 13px}
+.stage{display:grid;place-items:center}.stage svg{max-width:300px}
+#regW{position:relative;direction:ltr}#regV{display:block;width:100%;max-width:none;height:auto;border-radius:14px;background:#fff}
+.mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid var(--s);box-shadow:0 0 0 3px #fff,inset 0 0 0 2px #fff;pointer-events:none;animation:mk 1.1s ease-in-out infinite alternate}
+@keyframes mk{from{transform:scale(.75)}to{transform:scale(1.25)}}
+.ck{font:600 14px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:5px 10px;cursor:pointer}
+.ck[aria-pressed="true"]{background:var(--s);color:#fff}
+.stage{position:relative}.pz{outline:3px dashed var(--s);outline-offset:4px;border-radius:12px}
+.qb{align-self:center;font:700 16px var(--body);color:#fff;background:var(--s);border:0;border-radius:999px;padding:10px 28px;cursor:pointer;margin-top:4px}
+#qv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qh{position:sticky;top:0;z-index:1;direction:ltr;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s);color:#fff;font:600 17px var(--body)}
+.qx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--s);font-size:20px;cursor:pointer}
+#qb{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.qs{display:grid;gap:10px}.q{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:9px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.qt{direction:ltr;text-align:left;font-weight:600}.qt b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--s);color:#fff;font:800 14px var(--disp);margin-right:8px}
+.ops{display:grid;gap:7px;direction:ltr}.op{text-align:left;font:500 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.op.ok{background:var(--ok);border-color:var(--ok);color:#fff}.op.no{background:var(--bad);border-color:var(--bad);color:#fff}.ex{font-size:14px;color:var(--mute)}
+.leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+</style>
+<style>
+.flow{direction:ltr;display:grid;gap:4px;text-align:center}.flow i{font-style:normal;color:var(--s);font-size:20px;line-height:1;font-weight:700}
+.fb{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13.5px;color:var(--mute);line-height:1.5}.fb b{display:block;color:var(--ink);font-size:15px}.fb.on{background:var(--s);color:#fff;font-weight:600;font-size:15px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.f .fr{font-size:.82em}.f sub,.f sup{font-size:.62em}.st sub,.st sup{font-size:.72em}
+.st div>span{display:block}
+.fb.on b{color:#fff}
+.f2 .st{align-content:start}
+</style>
+<header>
+  <a class="bk" href="../../#micro-intro-microbiology" aria-label="Back">←</a>
+  <h1>Introduction to Microbiology</h1>
+</header>
+<nav><div>
+  <a href="#pic" class="k0">Overview</a><a href="#mic" class="k1">Microorganisms</a><a href="#pve" class="k2">Prokaryotes vs eukaryotes</a><a href="#pat" class="k3">Pathogens</a><a href="#flo" class="k4">Normal flora</a><a href="#mor" class="k5">Morphology</a><a href="#env" class="k6">Cell envelope</a><a href="#grm" class="k7">Gram + / −</a><a href="#cor" class="k8">Core</a><a href="#apn" class="k9">Appendages</a><a href="#gro" class="k10">Growth</a><a href="#vir" class="k11">Pathogenicity</a><a href="#eng" class="k12">Energy</a><a href="#idn" class="k13">Identification</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="pic" class="k0">
+  <header class="sh"><h2>The lecture in one picture</h2><i>🗺️</i></header>
+  <p class="ar">المحاضرة مقدمة عن الـ microorganisms، وأغلبها عن الـ bacteria.</p>
+  <p class="ar">شنو هي، شلون شكلها وتركيبها، شلون تسبب disease، وشلون نعرف نوعها.</p>
+  <p class="hd">How the lecture is divided</p>
+  <div class="card tree">
+    <div class="root">Introduction to Microbiology</div>
+    <div class="grp">Microorganisms and the host</div>
+    <div class="br"><a class="nd k1" href="#mic"><b>1</b><span><strong>Microorganisms and colonization</strong><em class="ar">شنو الـ microorganism وشنو يصير بعد الـ colonization</em></span></a><a class="nd k2" href="#pve"><b>2</b><span><strong>Prokaryotes vs eukaryotes</strong><em class="ar">الفرق بين النوعين من الـ cells</em></span></a><a class="nd k3" href="#pat"><b>3</b><span><strong>Types of pathogens</strong><em class="ar">bacteria و fungi و protozoa و helminths و viruses و prions</em></span></a><a class="nd k4" href="#flo"><b>4</b><span><strong>Normal flora</strong><em class="ar">الـ microorganisms اللي عايشة فينا</em></span></a></div>
+    <div class="grp">The bacterial cell</div>
+    <div class="br"><a class="nd k5" href="#mor"><b>5</b><span><strong>Morphology and taxonomy</strong><em class="ar">الشكل والتصنيف</em></span></a><a class="nd k6" href="#env"><b>6</b><span><strong>Cell envelope</strong><em class="ar">capsule و cell wall و membrane</em></span></a><a class="nd k7" href="#grm"><b>7</b><span><strong>Gram positive vs Gram negative</strong><em class="ar">الفرق بالـ cell wall</em></span></a><a class="nd k8" href="#cor"><b>8</b><span><strong>Core and gene transfer</strong><em class="ar">cytoplasm و plasmids ونقل الـ genes</em></span></a><a class="nd k9" href="#apn"><b>9</b><span><strong>Appendages and spores</strong><em class="ar">flagella و pili و fimbriae و spores</em></span></a></div>
+    <div class="grp">Growth and disease</div>
+    <div class="br"><a class="nd k10" href="#gro"><b>10</b><span><strong>Bacterial growth</strong><em class="ar">الـ phases مال النمو</em></span></a><a class="nd k11" href="#vir"><b>11</b><span><strong>Pathogenicity and virulence</strong><em class="ar">شلون الـ bacteria تسبب disease</em></span></a></div>
+    <div class="grp">Energy and identification</div>
+    <div class="br"><a class="nd k12" href="#eng"><b>12</b><span><strong>Energy production</strong><em class="ar">aerobic و anaerobic و fermentation</em></span></a><a class="nd k13" href="#idn"><b>13</b><span><strong>Identifying bacteria</strong><em class="ar">microscopy و culture و molecular و immunologic</em></span></a></div>
+  </div>
+</section>
+
+<section id="mic" class="k1">
+  <header class="sh"><b>1</b><h2>Microorganisms and colonization</h2><i>🦠</i></header>
+  <p class="lead"><span class="ar">كائن ما ينشاف إلا بالـ microscope</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Microorganism</p>
+    <p class="hd" style="font-weight:400">An organism that can be seen only through a microscope.</p>
+    <div class="chain"><span>Bacteria</span><span>Protozoa</span><span>Fungi</span></div>
+    <div class="st">
+      <div><b>Viruses</b><span>Not considered living organisms, but may be included in microorganisms.</span></div>
+      <div><b>Where they are found</b><span>In every ecosystem and in close association.</span></div>
+      <div><b>Pathogenic</b><span>Few of these microorganisms are pathogenic, i.e. cause disease.</span></div>
+    </div>
+    <p class="hd">How a pathogen causes disease</p>
+    <div class="chain"><span>Direct infection</span><i>or</i><span>Producing toxin</span><i>or</i><span>Both</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Colonization</p>
+    <p class="hd" style="font-weight:400">Establishment of proliferating microorganisms on the skin or mucous membranes.</p>
+    <div class="st">
+      <div><b>The major exceptions</b><span>Diseases caused by introduction of organisms directly into the bloodstream or internal organs, or bypassing normal colonization sites.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Possible fate of this colonization</p>
+    <div class="btns" id="coB">
+      <button class="btn" data-k="0" aria-pressed="true">1 Elimination</button>
+      <button class="btn" data-k="1" aria-pressed="false">2 Infection</button>
+      <button class="btn" data-k="2" aria-pressed="false">3 Carrier state</button>
+      <button class="btn" data-k="3" aria-pressed="false">4 Infectious disease</button>
+    </div>
+    <div class="stage"><svg id="coS" viewBox="0 0 300 150" style="max-width:340px" role="img" aria-label="Microorganisms on a layer of host cells, showing the chosen fate"></svg></div>
+    <div class="bigt" id="coT"></div>
+    <div class="def" id="coD"></div>
+    <div class="leg"><span><i style="background:#12a87a"></i>Microorganism</span><span><i style="background:#f3c9b5"></i>Host cells</span><span><i style="background:#e99a22"></i>Host response</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Key point: Infection ≠ Disease</p>
+    <div class="st">
+      <div><b>Infection</b><span>invasion + multiplication ± host response</span></div>
+      <div><b>Disease</b><span>Infection that produces observable harm (signs / symptoms) due to tissue / organ dysfunction.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pve" class="k2">
+  <header class="sh"><b>2</b><h2>Prokaryotes vs eukaryotes</h2><i>🔬</i></header>
+  <p class="lead"><span class="ar">الـ prokaryote ما عنده nucleus حقيقي</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The two cells</p>
+    <div class="btns" id="pvB"></div>
+    <div class="stage"><svg id="pvS" viewBox="0 0 320 170" style="max-width:380px" role="img" aria-label="A prokaryotic cell next to a eukaryotic cell, with the chosen characteristic coloured"></svg></div>
+    <div class="st" id="pvL"></div>
+  </div>
+  <div class="card tb" style="display:grid;gap:8px">
+    <p class="hd">All the characteristics together</p>
+    <table>
+      <tr><th>Characteristics</th><th>Prokaryotic cells</th><th>Eukaryotic cells</th></tr>
+      <tr><td>Chromosome</td><td>Usually single, circular</td><td>Multiple</td></tr>
+      <tr><td>Nucleus</td><td>No nuclear envelope or nucleoli</td><td>Membrane bound, nucleoli present</td></tr>
+      <tr><td>Membrane-bound organelles</td><td>Not present</td><td>Present (examples include mitochondria and endoplasmic reticulum)</td></tr>
+      <tr><td>Cell wall</td><td>Usually present, many contain peptidoglycan</td><td>Present in plant cells, no peptidoglycan</td></tr>
+      <tr><td>Plasma membrane</td><td>No carbohydrates, most lack sterols</td><td>Sterols and carbohydrates present</td></tr>
+      <tr><td>Ribosome</td><td>70S</td><td>80S (70S in organelles)</td></tr>
+      <tr><td>Average size</td><td>0.2–2 µm in diameter</td><td>10–100 µm in diameter</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="pat" class="k3">
+  <header class="sh"><b>3</b><h2>Types of pathogens</h2><i>🧫</i></header>
+  <p class="lead"><span class="ar">مو كل pathogen يعتبر cell</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The pathogens by type of cell</p>
+    <div class="flow">
+      <div class="fb on">Prokaryotic pathogens</div>
+      <div class="f2"><div class="fb"><b>Bacteria</b>typical and atypical</div><div class="fb"><b>Archaea</b></div></div>
+      <div class="fb on" style="margin-top:6px">Eukaryotic pathogens</div>
+      <div class="f2" style="grid-template-columns:1fr 1fr 1fr"><div class="fb"><b>Fungi</b></div><div class="fb"><b>Protozoa</b></div><div class="fb"><b>Helminths</b></div></div>
+      <div class="fb on" style="margin-top:6px">Not prokaryotic, not eukaryotic</div>
+      <div class="f2"><div class="fb"><b>Viruses</b></div><div class="fb"><b>Prions</b></div></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Prokaryotic pathogens: bacteria</p>
+    <div class="btns" id="tyB">
+      <button class="btn" data-k="0" aria-pressed="true">Typical bacteria</button>
+      <button class="btn" data-k="1" aria-pressed="false">Atypical bacteria</button>
+    </div>
+    <div class="stage"><svg id="tyS" viewBox="0 0 300 140" style="max-width:340px" role="img" aria-label="Where the chosen kind of bacteria lives compared to a host cell"></svg></div>
+    <div class="st" id="tyL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Eukaryotic pathogens</p>
+    <div class="st">
+      <div><b>Fungi</b><span>Contain a well-defined nucleus, mitochondria, Golgi bodies and endoplasmic reticulum.</span><span>Most fungi exist as either yeasts or molds; however, some fungi can assume either morphology.</span></div>
+      <div><b>Protozoa</b><span>Single-celled, nonphotosynthetic, eukaryotic organisms.</span><span>Free living or parasitic.</span></div>
+      <div><b>Helminths</b><span>Group of worms that live as parasites.</span><span>Multicellular, eukaryotic organisms with complex body organization.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Viruses</p>
+    <div class="st">
+      <div><b>What they are</b><span>Obligate intracellular parasites that do not have a cellular structure.</span></div>
+      <div><b>Made of</b><span>Genetic molecules, either DNA or RNA, surrounded by a protein coat.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Prions</p>
+    <div class="stage"><svg id="pnS" viewBox="0 0 300 130" style="max-width:340px" role="img" aria-label="A misfolded prion protein touching normal proteins and converting them to its abnormal shape"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="leg"><span><i style="background:#2783d6"></i>Normal PrP</span><span><i style="background:#d4435b"></i>Misfolded prion</span></div>
+    <div class="st">
+      <div><b>What it is</b><span>An infectious agent composed solely of abnormally folded (misfolded) proteins, with no nucleic acid (DNA or RNA).</span></div>
+      <div><b>How it causes disease</b><span>It can cause normal cellular PrP to assume the pathological configuration, leading to diseases.</span></div>
+      <div><b>Not alive</b><span>Unlike bacteria or viruses, prions are not cells, and they do not replicate like organisms do.</span></div>
+      <div><b>How it spreads</b><span>By converting healthy proteins into their abnormal shape.</span></div>
+      <div><b>Example</b><span>Mad Cow Disease (BSE) in cattle.</span></div>
+    </div>
+    <div class="st"><div><b>BSE</b><span>bovine spongiform encephalopathy</span></div><div><b>PrP</b><span>prion protein</span></div></div>
+  </div>
+</section>
+
+<section id="flo" class="k4">
+  <header class="sh"><b>4</b><h2>Normal flora</h2><i>🌿</i></header>
+  <p class="lead"><span class="ar">microorganisms عايشة فينا طبيعي</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">How we get it</p>
+    <div class="flow">
+      <div class="fb"><b>Before birth</b>The human fetus lives in a sterile environment.</div><i>↓</i>
+      <div class="fb"><b>By the time of birth</b>The infant gets exposed to microorganisms from the surrounding.</div><i>↓</i>
+      <div class="fb"><b>Over years</b>Microorganisms reside in surfaces.</div>
+    </div>
+    <p class="hd">Surfaces that have flora</p>
+    <div class="chain"><span>Skin</span><span>Oral cavity</span><span>Nasal cavity</span><span>GI tract</span><span>Genitourinary tract</span></div>
+    <p class="hd">Sterile</p>
+    <div class="chain"><span>Blood</span><span>Other body organs</span></div>
+    <div class="st"><div><b>GI</b><span>gastrointestinal</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The 2 kinds of flora</p>
+    <div class="f2">
+      <div class="st"><div><b>1. Resident flora</b><span>Constantly present (or at a given age).</span><span>Cannot be removed permanently.</span><span>e.g. E. coli in the intestine.</span></div></div>
+      <div class="st"><div><b>2. Transient flora</b><span>Varies over time.</span><span>Can be removed permanently.</span><span>e.g. Pneumococcus in nasopharynx.</span><span>Can be pathogenic.</span></div></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Advantages of normal flora</p>
+    <div class="st">
+      <div><b>1. Protection</b><span>Prevent the colonization of the body by pathogens.</span></div>
+      <div><b>2. Antimicrobial substances</b><span>Some bacteria of the bowel produce antimicrobial substances to which the producers themselves are not susceptible.</span></div>
+      <div><b>3. Nutrient metabolism</b><span>Breaks down indigestible fibers / carbs → short-chain fatty acids (SCFAs) for energy.</span><span>Synthesizes vitamins (e.g. K, B vitamins).</span></div>
+      <div><b>4. Immune system</b><span>The bacterial colonization of new-born infants acts as a powerful stimulus for the development of the immune system.</span><span>Bifidobacterium in infants helps establish tolerance, lowering allergy risk (e.g. atopic dermatitis).</span><span>Lactobacillus modulates gut immunity, possibly reducing IBD flares.</span></div>
+      <div><b>5. A lot more benefits</b><span>Helps digestion, influences fat storage, and mood behaviour via the gut-brain axis.</span></div>
+    </div>
+    <div class="st"><div><b>SCFAs</b><span>short-chain fatty acids</span></div><div><b>IBD</b><span>inflammatory bowel disease</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">What can go wrong?</p>
+    <div class="btns" id="wrB">
+      <button class="btn" data-k="0" aria-pressed="true">Changing site</button>
+      <button class="btn" data-k="1" aria-pressed="false">Overgrowth</button>
+      <button class="btn" data-k="2" aria-pressed="false">Antibiotics</button>
+      <button class="btn" data-k="3" aria-pressed="false">Chronic diseases</button>
+    </div>
+    <div class="stage"><svg id="wrS" viewBox="0 0 300 140" style="max-width:340px" role="img" aria-label="Animation of the chosen problem with normal flora"></svg></div>
+    <div class="bigt" id="wrT"></div>
+    <div class="st" id="wrL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Normal flora of each site</p>
+    <div class="btns" id="siB"></div>
+    <div class="bigt" id="siT"></div>
+    <div class="chain" id="siL"></div>
+  </div>
+</section>
+
+<section id="mor" class="k5">
+  <header class="sh"><b>5</b><h2>Morphology and taxonomy</h2><i>🔷</i></header>
+  <p class="lead"><span class="ar">الشكل والترتيب يعطون الاسم</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Bacterial shapes and arrangement</p>
+    <div class="btns" id="moB">
+      <button class="btn" data-k="0" aria-pressed="true">Cocci</button>
+      <button class="btn" data-k="1" aria-pressed="false">Bacilli</button>
+      <button class="btn" data-k="2" aria-pressed="false">Spiral</button>
+    </div>
+    <div class="stage"><svg id="moS" viewBox="0 0 320 210" style="max-width:380px" role="img" aria-label="Drawings of the arrangements of the chosen bacterial shape"></svg></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Bacteria taxonomy</p>
+    <div class="btns" id="taB">
+      <button class="btn" data-k="0" aria-pressed="true">Lactobacillus acidophilus</button>
+      <button class="btn" data-k="1" aria-pressed="false">Escherichia coli</button>
+    </div>
+    <div class="flow" id="taL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Even within the same species, there are different strains</p>
+    <div class="f2">
+      <div class="st"><div><b>E. coli K-12</b><span>Non-pathogenic.</span><span>Normal gut flora.</span></div></div>
+      <div class="st"><div><b>E. coli O157:H7</b><span>Pathogenic.</span><span>Toxin producing.</span></div></div>
+    </div>
+    <div class="st">
+      <div><b>Identifying strains and clonal groups</b><span>Comparative genomics: strain-specific genes.</span><span>Genetic fingerprinting.</span></div>
+      <div><b>Key clinical distinction</b><span>Genomic diversity drives pathogenicity and treatment, even within a single species.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="env" class="k6">
+  <header class="sh"><b>6</b><h2>Cell envelope</h2><i>🛡️</i></header>
+  <p class="lead"><span class="ar">3 طبقات من برا لي داخل</span></p>
+  <p class="hd">All bacteria are prokaryotes.</p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The cell envelope</p>
+    <div class="btns" id="enB">
+      <button class="btn" data-k="0" aria-pressed="true">Capsule</button>
+      <button class="btn" data-k="1" aria-pressed="false">Cell wall</button>
+      <button class="btn" data-k="2" aria-pressed="false">Cytoplasmic membrane</button>
+    </div>
+    <div class="stage"><svg id="enS" viewBox="0 0 300 150" style="max-width:340px" role="img" aria-label="A bacterium cut open, with the chosen layer of the cell envelope coloured"></svg></div>
+    <div class="bigt" id="enT"></div>
+    <div class="st" id="enL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Cell wall: peptidoglycan</p>
+    <p class="hd" style="font-weight:400">Peptidoglycan (sugar + amino acid) is the polymer that forms the basis of the cell wall.</p>
+    <div class="stage"><svg id="pgS" viewBox="0 0 320 170" style="max-width:380px" role="img" aria-label="Two chains of NAG and NAM sugars, and transpeptidase crosslinking their peptides"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="st">
+      <div><b>Sugars</b><span>N-acetyl glucosamine (NAG) and N-acetylmuramic acid (NAM).</span></div>
+      <div><b>Crosslinked with</b><span>oligopeptides (amino acids)</span></div>
+      <div><b>Crosslinking enzyme</b><span>Transpeptidase (Penicillin Binding Protein [PBP]).</span></div>
+      <div><b>Found in</b><span>Almost all bacterial walls.</span></div>
+      <div><b>Exception</b><span>Mycoplasmas lack cell wall.</span></div>
+      <div><b>Thickness of the cell wall</b><span>Determines Gram staining: Gram positive vs Gram negative.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="grm" class="k7">
+  <header class="sh"><b>7</b><h2>Gram positive vs Gram negative</h2><i>🟣</i></header>
+  <p class="lead"><span class="ar">thick wall، أو thin wall وفوقه outer membrane</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The wall of each one</p>
+    <div class="btns" id="grB">
+      <button class="btn" data-k="0" aria-pressed="true">Gram positive</button>
+      <button class="btn" data-k="1" aria-pressed="false">Gram negative</button>
+    </div>
+    <div class="stage"><svg id="grS" viewBox="0 0 320 200" style="max-width:380px" role="img" aria-label="Cross-section of the cell envelope of the chosen kind of bacteria"></svg></div>
+    <div class="bigt" id="grT"></div>
+    <div class="st" id="grL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">What Gram positive bacteria contain</p>
+    <div class="st">
+      <div><b>Teichoic acids (TA)</b><span>Covalently linked to peptidoglycan.</span></div>
+      <div><b>Lipoteichoic acid (LTA)</b><span>Covalently linked to the cytoplasmic membrane.</span><span>Essential to cell viability.</span><span>Plays a role in pathogenesis (adherence).</span></div>
+      <div><b>Both</b><span>Common surface antigens that distinguish bacterial serotypes.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The outer lipid membrane of Gram negative bacteria</p>
+    <div class="st">
+      <div><b>Job</b><span>Maintains the bacterial structure and provides protection.</span></div>
+      <div><b>Impairs the permeability of</b><span>Large molecules (e.g. proteins such as lysozyme).</span><span>Hydrophobic molecules (e.g. some antimicrobials).</span></div>
+      <div><b>Porin channel</b><span>Allows passage of metabolites and small hydrophilic antimicrobials.</span></div>
+    </div>
+    <p class="hd">Lipopolysaccharide (LPS)</p>
+    <p class="hd" style="font-weight:400">Imbedded in the outer membrane, and has two portions.</p>
+    <div class="st">
+      <div><b>Lipid portion (lipid A)</b><span>Toxic to humans and animals (endotoxin).</span></div>
+      <div><b>Polysaccharide portion</b><span>Antigenic, so it can be used to identify different strains and species.</span></div>
+    </div>
+  </div>
+  <div class="card tb" style="display:grid;gap:8px">
+    <p class="hd">Side by side</p>
+    <table>
+      <tr><th></th><th>Gram positive</th><th>Gram negative</th></tr>
+      <tr><td>Stains</td><td>Blue-violet (purple)</td><td>Red</td></tr>
+      <tr><td>Peptidoglycan</td><td>Thick, multi-layered</td><td>Thin layer</td></tr>
+      <tr><td>Outer membrane</td><td>No (only cytoplasmic membrane)</td><td>Present</td></tr>
+      <tr><td>Teichoic acids and LTA</td><td>Present</td><td></td></tr>
+      <tr><td>Periplasmic space</td><td>Absent</td><td>Exists</td></tr>
+      <tr><td>Lipopolysaccharide</td><td>Absent</td><td>Present</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="cor" class="k8">
+  <header class="sh"><b>8</b><h2>Core and gene transfer</h2><i>🧬</i></header>
+  <p class="lead"><span class="ar">الـ DNA حر داخل الـ cytoplasm</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Cytoplasm</p>
+    <p class="hd" style="font-weight:400">The cytoplasm has two distinct areas when seen in the electron microscope.</p>
+    <div class="st">
+      <div><b>1. An amorphous matrix</b><span>Contains ribosomes, nutrient granules, metabolites and plasmids.</span></div>
+      <div><b>2. An inner, nucleoid region</b><span>Composed of DNA.</span></div>
+    </div>
+    <p class="hd">The bacterial nucleoid contains</p>
+    <div class="chain"><span>No nuclear membrane</span><span>No nucleolus</span><span>No mitotic spindle</span><span>No histones</span></div>
+    <p class="hd" style="font-weight:400">So there is little resemblance to the eukaryotic nucleus.</p>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Plasmids</p>
+    <div class="st">
+      <div><b>What they are</b><span>Double-stranded, circular DNA molecules.</span></div>
+      <div><b>Replication</b><span>They replicate independently of the bacterial chromosome (extrachromosomal).</span></div>
+    </div>
+    <p class="hd">Plasmids carry genes for</p>
+    <div class="chain"><span>Antibiotic resistance</span><span>Exotoxins</span><span>Pili</span><span>Metabolic flexibility</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Mechanisms of horizontal gene transfer</p>
+    <div class="btns" id="hgB">
+      <button class="btn" data-k="0" aria-pressed="true">Transformation</button>
+      <button class="btn" data-k="1" aria-pressed="false">Conjugation</button>
+      <button class="btn" data-k="2" aria-pressed="false">Transduction</button>
+    </div>
+    <div class="stage"><svg id="hgS" viewBox="0 0 300 130" style="max-width:340px" role="img" aria-label="Animation of the chosen mechanism of horizontal gene transfer between two bacteria"></svg></div>
+    <div class="bigt" id="hgT"></div>
+    <div class="def" id="hgD"></div>
+  </div>
+</section>
+
+<section id="apn" class="k9">
+  <header class="sh"><b>9</b><h2>Appendages and spores</h2><i>🪶</i></header>
+  <p class="lead"><span class="ar">أشياء تطلع من الـ cell wall</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Appendages</p>
+    <p class="hd" style="font-weight:400">Hair-like appendages that project from the cell wall.</p>
+    <div class="btns" id="apB">
+      <button class="btn" data-k="0" aria-pressed="true">Flagella</button>
+      <button class="btn" data-k="1" aria-pressed="false">Pili</button>
+      <button class="btn" data-k="2" aria-pressed="false">Fimbriae</button>
+    </div>
+    <div class="stage"><svg id="apS" viewBox="0 0 300 140" style="max-width:340px" role="img" aria-label="A bacterium with the chosen appendage coloured"></svg></div>
+    <div class="st" id="apL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Spores formation</p>
+    <div class="stage"><svg id="spS" viewBox="0 0 300 130" style="max-width:340px" role="img" aria-label="A bacterium changing from the vegetative state to a spore in extreme conditions"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="bigt" id="spT"></div>
+    <div class="st">
+      <div><b>What happens</b><span>Bacteria can convert from the active (vegetative) state to a dormant state, or spore.</span></div>
+      <div><b>Why</b><span>Spores allow long-term survival in extreme conditions.</span></div>
+    </div>
+    <p class="hd">Extreme conditions</p>
+    <div class="chain"><span>Heat</span><span>Desiccation</span><span>Radiation</span><span>Chemicals</span></div>
+    <p class="hd">Which bacteria produce spores?</p>
+    <div class="st">
+      <div><b>Some Gram positive</b><span>Bacillus (e.g. Bacillus anthracis).</span><span>Clostridium (e.g. Clostridium tetani or botulinum).</span></div>
+      <div><b>Gram negative</b><span>Don't produce spores.</span></div>
+      <div><b>Careful</b><span>Don't confuse spore production with toxin production.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gro" class="k10">
+  <header class="sh"><b>10</b><h2>Bacterial growth</h2><i>📈</i></header>
+  <p class="lead"><span class="ar">النمو يمر بـ 4 phases</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The bacterial growth curve</p>
+    <div class="btns" id="gwB">
+      <button class="btn" data-k="0" aria-pressed="true">Lag</button>
+      <button class="btn" data-k="1" aria-pressed="false">Log</button>
+      <button class="btn" data-k="2" aria-pressed="false">Stationary</button>
+      <button class="btn" data-k="3" aria-pressed="false">Death</button>
+    </div>
+    <div class="stage"><svg id="gwS" viewBox="0 0 320 200" style="max-width:380px" role="img" aria-label="Growth curve: log of numbers against time, with the chosen phase coloured"></svg></div>
+    <div class="bigt" id="gwT"></div>
+    <p class="hd">The phases in order</p>
+    <div class="chain"><span>Lag phase</span><i>→</i><span>Log phase (exponential phase)</span><i>→</i><span>Stationary phase</span><i>→</i><span>Death phase (decline phase)</span></div>
+  </div>
+</section>
+
+<section id="vir" class="k11">
+  <header class="sh"><b>11</b><h2>Pathogenicity and virulence</h2><i>⚠️</i></header>
+  <p class="lead"><span class="ar">كل ما قل الـ ID50، الـ bacteria أخطر</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The two words</p>
+    <div class="st">
+      <div><b>Pathogenicity</b><span>The ability of the microorganism to induce disease in the host.</span></div>
+      <div><b>Virulence</b><span>The number of microorganisms needed to cause the disease in 50% of the population who are exposed to the pathogen (ID50).</span></div>
+    </div>
+    <p class="hd">Example: number needed to cause diarrhea in the GI tract</p>
+    <div class="stage"><svg id="idS" viewBox="0 0 300 120" style="max-width:340px" role="img" aria-label="100,000 Salmonella compared to only 100 Shigella needed to cause diarrhea"></svg></div>
+    <div class="st">
+      <div><b>ID50 depends on</b><span>Factors related to the pathogen's virulence factors.</span><span>Factors related to the host's immune system.</span></div>
+      <div><b>The infectious process</b><span>The mechanism can vary widely between bacteria, but general steps are required to cause the disease.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Pathogenesis and virulence factors: the steps</p>
+    <div class="btns" id="vsB">
+      <button class="btn" data-k="0" aria-pressed="true">1 Entry</button>
+      <button class="btn" data-k="1" aria-pressed="false">2 Adherence</button>
+      <button class="btn" data-k="2" aria-pressed="false">3 Invasiveness</button>
+      <button class="btn" data-k="3" aria-pressed="false">4 Toxins</button>
+    </div>
+    <div class="stage"><svg id="vsS" viewBox="0 0 300 140" style="max-width:340px" role="img" aria-label="Animation of the chosen step of the infectious process"></svg></div>
+    <div class="bigt" id="vsT"></div>
+    <div class="st" id="vsL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The two categories of toxins</p>
+    <div class="btns" id="txB">
+      <button class="btn" data-k="0" aria-pressed="true">Exotoxin</button>
+      <button class="btn" data-k="1" aria-pressed="false">Endotoxin</button>
+    </div>
+    <div class="stage"><svg id="txS" viewBox="0 0 300 130" style="max-width:340px" role="img" aria-label="Where the chosen toxin is: secreted out of the cell, or part of the outer membrane"></svg></div>
+    <div class="st" id="txL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">More virulence factors</p>
+    <div class="btns" id="vfB">
+      <button class="btn" data-k="0" aria-pressed="true">Biofilm formation</button>
+      <button class="btn" data-k="1" aria-pressed="false">Host-mediated</button>
+      <button class="btn" data-k="2" aria-pressed="false">Antigenic variation</button>
+    </div>
+    <div class="stage"><svg id="vfS" viewBox="0 0 300 140" style="max-width:340px" role="img" aria-label="Animation of the chosen virulence factor"></svg></div>
+    <div class="bigt" id="vfT"></div>
+    <div class="st" id="vfL"></div>
+  </div>
+</section>
+
+<section id="eng" class="k12">
+  <header class="sh"><b>12</b><h2>Energy production</h2><i>⚡</i></header>
+  <p class="lead"><span class="ar">الفرق: منو ياخذ الـ electron بالأخير</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 3 mechanisms for energy production by bacteria</p>
+    <div class="btns" id="egB">
+      <button class="btn" data-k="0" aria-pressed="true">Aerobic</button>
+      <button class="btn" data-k="1" aria-pressed="false">Anaerobic</button>
+      <button class="btn" data-k="2" aria-pressed="false">Fermentation</button>
+    </div>
+    <div class="stage"><svg id="egS" viewBox="0 0 300 150" style="max-width:340px" role="img" aria-label="Electrons moving to the terminal electron acceptor of the chosen mechanism, and the energy produced"></svg></div>
+    <div class="bigt" id="egT"></div>
+    <div class="st" id="egL"></div>
+    <div class="st"><div><b>ETC</b><span>electron transport chain</span></div></div>
+  </div>
+  <div class="card tb" style="display:grid;gap:8px">
+    <p class="hd">Side by side</p>
+    <table>
+      <tr><th></th><th>O<sub>2</sub></th><th>Terminal electron acceptor</th></tr>
+      <tr><td>Aerobic</td><td>Required</td><td>O<sub>2</sub></td></tr>
+      <tr><td>Anaerobic</td><td>Absent</td><td>Inorganic compounds (e.g. nitrate or sulfate)</td></tr>
+      <tr><td>Fermentation</td><td>Present or absent</td><td>Organic compounds</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="idn" class="k13">
+  <header class="sh"><b>13</b><h2>Identifying bacteria</h2><i>🔎</i></header>
+  <p class="lead"><span class="ar">أول خطوة دايم Gram stain</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Microorganism identification: the 4 methods</p>
+    <div class="flow">
+      <div class="fb on">Microorganism identification</div><i>↓</i>
+      <div class="f2">
+        <div class="fb"><b>Microscopy methods</b>e.g. Bright / Dark Field, SEM, TEM, CLSM, ATM, Inverted Microscopy</div>
+        <div class="fb"><b>Microbiological culture</b></div>
+        <div class="fb"><b>Molecular methods</b>e.g. PCR, Sequencing, FISH, Ribotyping</div>
+        <div class="fb"><b>Immunoassays</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Microscopy methods</p>
+    <div class="btns" id="miB">
+      <button class="btn" data-k="0" aria-pressed="true">Gram staining</button>
+      <button class="btn" data-k="1" aria-pressed="false">Acid-fast stain</button>
+      <button class="btn" data-k="2" aria-pressed="false">Fluorescence</button>
+    </div>
+    <div class="stage"><svg id="miS" viewBox="0 0 300 150" style="max-width:340px" role="img" aria-label="What is seen under the microscope with the chosen method"></svg></div>
+    <div class="bigt" id="miT"></div>
+    <div class="st" id="miL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Culturing methods</p>
+    <div class="st">
+      <div><b>What it is</b><span>A method of multiplying microbial organisms by letting them reproduce in a predetermined culture medium under controlled laboratory conditions.</span></div>
+      <div><b>Place</b><span>Microbial cultures are basic diagnostic methods: the "gold standard".</span></div>
+      <div><b>Need</b><span>Culturing is required in most cases to detect and identify bacteria.</span></div>
+    </div>
+    <p class="hd">Nutrient mediums</p>
+    <div class="st">
+      <div><b>Liquid</b><span>nutrient broth</span></div>
+      <div><b>Gelatinous</b><span>Nutrient agar, containing 1.5–2% of the polysaccharide agarose.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Molecular methods (genetic material identification)</p>
+    <div class="st">
+      <div><b>Main objective</b><span>Direct recognition of pathogen-specific DNA nucleotide sequences in the test material.</span></div>
+      <div><b>Used in particular for</b><span>Bacteria that are not culturable, are very difficult to culture, or proliferate very slowly.</span></div>
+      <div><b>e.g.</b><span>PCR</span></div>
+    </div>
+    <div class="st"><div><b>PCR</b><span>polymerase chain reaction</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Immunologic detection (antigen-antibody identification)</p>
+    <p class="hd" style="font-weight:400">Depends on the concept of antigen-antibody binding. It uses a prior knowledge of known antigens and / or antibodies to identify the intended pathogen.</p>
+    <div class="btns" id="imB">
+      <button class="btn" data-k="0" aria-pressed="true">A. Direct detection</button>
+      <button class="btn" data-k="1" aria-pressed="false">B. Serological</button>
+    </div>
+    <div class="stage"><svg id="imS" viewBox="0 0 300 130" style="max-width:340px" role="img" aria-label="Known antibodies catching the antigen, or known antigens catching the serum antibodies"></svg></div>
+    <div class="bigt" id="imT"></div>
+    <div class="st" id="imL"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lerp=(a,b,u)=>a+(b-a)*u;
+const cl=u=>Math.max(0,Math.min(1,u));
+const ez=u=>{u=cl(u);return u*u*(3-2*u)};
+const R=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
+const wob=(i,t,a,s=1)=>[a*(Math.sin(t*1.7*s+i*2.1)+.6*Math.sin(t*3.1*s+i*5.3)),a*(Math.cos(t*1.3*s+i*3.7)+.6*Math.sin(t*2.7*s+i*1.9))];
+const chips=(sel,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.k)});
+const rows=a=>a.map(r=>`<div>${r[0]?`<b>${r[0]}</b>`:''}${r[1].split('|').map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+const tx=(x,y,t,a='middle',sz=12,c='var(--mute)',w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+const dot=(x,y,r,c,o=1)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:${c}" opacity="${o.toFixed(2)}"/>`;
+const rod=(x,y,w,h,c,a=0,o=1,ex='')=>`<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" rx="${h/2}" style="fill:${c};${ex}" opacity="${o.toFixed(2)}" transform="rotate(${a.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+const ab=(x,y,a,c,o=1)=>`<path d="M0 0V-9M0 -9L-5 -15M0 -9L5 -15" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})" fill="none" style="stroke:${c}" stroke-width="2.6" stroke-linecap="round" opacity="${o.toFixed(2)}"/>`;
+const box=(x,y,w,h,f=WATER)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:${f}" stroke="var(--line)" stroke-width="1.5"/>`;
+const ln=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
+const pa=(d,c,w=2,ex='')=>`<path d="${d}" fill="none" style="stroke:${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`;
+const enw=t=>t.replace(/[A-Za-z][A-Za-z0-9 \-\/(),']*[A-Za-z0-9)]/g,m=>'<span class="en">'+m+'</span>');
+$$('.ar').forEach(e=>e.innerHTML=enw(e.textContent));
+const WATER='var(--airsoft)',S='var(--s)',INK='var(--ink)',GRN='#12a87a',RED='#d4435b',BLU='#2783d6',ORG='#e99a22',HOST='#f3c9b5',GREY='#b3bfcc',PUR='#6d4bc9';
+let T=0;
+
+/* 1 colonization fate */
+const CO=[['Elimination','Elimination of the microorganism without affecting the host.'],['Infection','The organisms multiply and cause the host to react by making an immune or other type of response.'],['Carrier state','Transient or prolonged: the organism persists without causing symptoms.'],['Infectious disease','The organism causes tissue damage and impairment of body function.']];
+let coI=0;function setCo(k){coI=+k;$('#coT').textContent=CO[coI][0];$('#coD').textContent=CO[coI][1]}
+chips('#coB',setCo);setCo(0);
+function drawCo(){const c=reduce?5:T%7,p=ez((c-.6)/3.6);let h=box(10,8,280,134);
+  for(let i=0;i<7;i++){const x=15+i*39,d=coI===3&&i%2===1?p:0;h+=`<rect x="${x}" y="98" width="36" height="40" rx="9" style="fill:${HOST}"/>`;
+    if(d>0)h+=`<rect x="${x}" y="98" width="36" height="40" rx="9" style="fill:#a8402f" opacity="${(d*.75).toFixed(2)}"/>`+(d>.5?pa(`M${x+8} 100l8 12-7 9 9 15`,'#fff',2):'')}
+  const n=coI===1||coI===3?5+Math.floor(p*10):5;
+  for(let i=0;i<n;i++){const w=wob(i,T,1.5),x=i<5?40+i*54:30+R(i,1)*240,y=i<5?88:60+R(i,2)*26,o=coI===0?1-p:1;
+    h+=rod(x+w[0],y+w[1]-(coI===0?p*40:0),20,9,GRN,i<5?0:R(i,3)*180,o)}
+  if(coI===1)for(let i=0;i<5;i++){const w=wob(i+30,T,2);h+=dot(36+i*56+w[0],lerp(-8,44+R(i,4)*10,p)+w[1],7,ORG,p)}
+  h+=tx(150,24,coI===0?(p>.9?'Host not affected':''):coI===1?(p>.5?'Multiply + host response':''):coI===2?'No symptoms':(p>.5?'Tissue damage':''),'middle',12,S,700);
+  $('#coS').innerHTML=h}
+
+/* 2 prokaryote vs eukaryote */
+const PV=[['Chromosome','Usually single, circular','Multiple'],['Nucleus','No nuclear envelope or nucleoli','Membrane bound, nucleoli present'],['Organelles','Membrane-bound organelles not present','Membrane-bound organelles present (examples include mitochondria and endoplasmic reticulum)'],['Cell wall','Usually present, many contain peptidoglycan','Present in plant cells, no peptidoglycan'],['Plasma membrane','No carbohydrates, most lack sterols','Sterols and carbohydrates present'],['Ribosome','70S','80S (70S in organelles)'],['Size','0.2–2 µm in diameter','10–100 µm in diameter']];
+$('#pvB').innerHTML=PV.map((c,i)=>`<button class="btn" data-k="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+function setPv(k){k=+k;const c=i=>i===k?S:GREY,w=i=>i===k?1:0;$('#pvL').innerHTML=rows([['Prokaryotic cells',PV[k][1]],['Eukaryotic cells',PV[k][2]]]);
+  let h=tx(79,16,'Prokaryotic','middle',13,INK,700)+tx(240,16,'Eukaryotic','middle',13,INK,700);
+  h+=`<rect x="16" y="52" width="126" height="66" rx="33" style="fill:var(--card);stroke:${c(3)}" stroke-width="${5+w(3)*2}"/><rect x="22" y="58" width="114" height="54" rx="27" fill="none" style="stroke:${c(4)}" stroke-width="${2.5+w(4)*2}"/>`;
+  h+=`<ellipse cx="79" cy="85" rx="24" ry="11" fill="none" style="stroke:${c(0)}" stroke-width="${3+w(0)*1.5}"/>`+pa('M60 85q5-9 10 0t10 0 10 0 10 0',c(0),2);
+  if(k===1)h+=`<ellipse cx="79" cy="85" rx="32" ry="17" fill="none" style="stroke:${S}" stroke-width="2" stroke-dasharray="3 5"/>`+tx(79,136,'No envelope','middle',11,S,700);
+  [[36,74],[42,96],[116,72],[122,92],[108,100],[50,70]].forEach(q=>h+=dot(q[0],q[1],2.6+w(5),c(5)));
+  h+=`<circle cx="240" cy="88" r="60" style="fill:var(--card);stroke:${c(4)}" stroke-width="${2.5+w(4)*2}"/>`;
+  if(k===3)h+=tx(240,164,'Plant cells only','middle',11,S,700);
+  h+=`<circle cx="240" cy="82" r="22" style="fill:var(--card);stroke:${c(1)}" stroke-width="${3+w(1)*1.5}"/>`+dot(248,76,5,c(1));
+  h+=pa('M228 76l8 6M232 90l10-3M242 94l7-9',c(0),3+w(0));
+  h+=`<ellipse cx="204" cy="112" rx="13" ry="7" style="fill:${c(2)}" transform="rotate(-30 204 112)"/><ellipse cx="276" cy="60" rx="13" ry="7" style="fill:${c(2)}" transform="rotate(40 276 60)"/>`+pa('M262 100q10 6 20 0M264 108q9 6 18 0M266 116q7 5 14 0',c(2),3);
+  [[200,66],[212,54],[284,88],[226,124],[250,130],[196,90],[270,128]].forEach(q=>h+=dot(q[0],q[1],2.6+w(5),c(5)));
+  if(k===6)h+=tx(79,146,'0.2–2 µm','middle',13,S,700)+tx(240,164,'10–100 µm','middle',13,S,700);
+  if(k===2)h+=tx(79,136,'None','middle',11,S,700);
+  $('#pvS').innerHTML=h}
+chips('#pvB',setPv);setPv(0);
+
+/* 3 pathogens */
+const TY=[[['Cell wall','Rigid, peptidoglycan-containing cell wall → maintains a definite shape (coccus, bacillus, vibrio, spirillum, spirochete).'],['Where they grow','Often extracellular (in tissues, fluids).'],['Gram stain','Easily detected (Gram-positive or Gram-negative).'],['Lab media','Grow readily on standard laboratory media.'],['Infections','Often cause acute, severe infections (e.g. lobar pneumonia, sepsis).']],
+[['Cell wall','Lack a cell wall, or have a cell wall that differs from the typical peptidoglycan layer.'],['Where they grow','Often intracellular pathogens (obligate intracellular).'],['Gram stain','Cannot be detected, due to absence of some structural elements.'],['Metabolism','Some also differ in their metabolic processes.'],['Lab media',"Don't grow on standard lab media."],['Pathogenicity','Usually milder, but can stay longer in the body due to their intracellular surviving nature.'],['Examples','Mycoplasma, Chlamydia and Rickettsia.']]];
+let tyI=0;function setTy(k){tyI=+k;$('#tyL').innerHTML=rows(TY[tyI])}
+chips('#tyB',setTy);setTy(0);
+function drawTy(){let h=`<rect x="150" y="14" width="140" height="100" rx="26" style="fill:${HOST}" stroke="#d9a58c" stroke-width="2"/>`+tx(220,132,'Host cell','middle',12,INK);
+  if(tyI===0){for(let i=0;i<5;i++){const w=wob(i,T,3);h+=rod(40+R(i,1)*70+w[0],30+i*17+w[1],30,12,'var(--card)',R(i,2)*50-25,1,'stroke:var(--s);stroke-width:4')}h+=tx(75,132,'Extracellular','middle',12,S,700)}
+  else{for(let i=0;i<6;i++){const w=wob(i,T,2.5);h+=`<ellipse cx="${(180+R(i,1)*80+w[0]).toFixed(1)}" cy="${(36+R(i,2)*56+w[1]).toFixed(1)}" rx="9" ry="7" style="fill:var(--s)" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/>`}h+=tx(75,70,'Intracellular','middle',12,S,700)+pa('M118 66H140M134 61L141 66L134 71',S,2.5)}
+  $('#tyS').innerHTML=h}
+const PN=[[150,64],[112,44],[190,46],[108,90],[194,90],[66,62],[236,66],[150,104],[150,24],[40,100],[262,30]];
+function drawPn(){const c=reduce?9:T%10;let h=box(10,8,280,114);
+  PN.forEach((q,i)=>{const d=i===0?-1:Math.hypot(q[0]-150,q[1]-64)/22,u=i===0?1:ez((c-1-d)/.8),w=wob(i,T,2),x=q[0]+w[0],y=q[1]+w[1];
+    if(u<1)h+=dot(x,y,9,BLU,1-u)+pa(`M${x-5} ${y}q2.5-5 5 0t5 0`,'#fff',1.8,`opacity="${(1-u).toFixed(2)}"`);
+    if(u>0)h+=`<rect x="${(x-8).toFixed(1)}" y="${(y-8).toFixed(1)}" width="16" height="16" rx="2" style="fill:${RED}" opacity="${u.toFixed(2)}" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/>`+pa(`M${x-5} ${y+3}l3.5-6 3 6 3.5-6`,'#fff',1.8,`opacity="${u.toFixed(2)}"`)});
+  $('#pnS').innerHTML=h}
+
+/* 4 flora */
+const WR=[['Changing their normal site',[['What happens','Some flora act as pathogens if they reach a site where they do not normally inhabit.'],['e.g.','Normal flora of the intestine, E. coli, may cause urinary tract infection (UTI).']]],
+['Overgrowth',[['When','When individuals are immunocompromised, normal flora can overgrow and become pathogenic.'],['Result','Abnormal multiplication of normal flora can cause diseases such as enteritis and endotoxic shock.']]],
+['Disruption by antibiotics (dysbiosis)',[['What happens','Broad-spectrum antibiotics kill the beneficial flora, causing loss of competition and overgrowth by pathogenic bacteria.'],['e.g.','Overgrowth of Clostridium difficile in the GI, causing diarrhea.']]],
+['Contribution to chronic diseases',[['What happens','Imbalanced flora (dysbiosis) may trigger or worsen non-infectious conditions.'],['e.g.','Decrease in the richness and diversity of gut flora increases the inflammation status, linked to obesity and type II diabetes.']]]];
+let wrI=0;function setWr(k){wrI=+k;$('#wrT').textContent=WR[wrI][0];$('#wrL').innerHTML=rows(WR[wrI][1])}
+chips('#wrB',setWr);setWr(0);
+function drawWr(){const c=reduce?6:T%8;let h='';
+  if(wrI===0){const p=ez((c-1)/3);h+=box(10,18,125,96)+box(165,18,125,96)+tx(72,132,'Intestine','middle',12,INK)+tx(228,132,'Urinary tract','middle',12,INK);
+    for(let i=0;i<7;i++){const w=wob(i,T,3);h+=rod(30+R(i,1)*84+w[0],36+R(i,2)*60+w[1],18,8,GRN,R(i,3)*180)}
+    const w=wob(9,T,2);h+=rod(lerp(100,228,p)+w[0],66+w[1],18,8,p>.7?RED:GRN,20);if(p>.95)h+=tx(228,40,'UTI','middle',14,RED,700)}
+  else if(wrI===1){const n=6+Math.floor(ez(c/5)*34);h+=box(40,10,220,120);for(let i=0;i<n;i++){const w=wob(i,T,2);h+=rod(56+R(i,1)*188+w[0],24+R(i,2)*92+w[1],18,8,i<6?GRN:RED,R(i,3)*180)}}
+  else if(wrI===2){const k=ez((c-2)/1.5),g=ez((c-3.5)/3);h+=box(40,10,220,120);
+    for(let i=0;i<16;i++){const w=wob(i,T,2);h+=rod(56+R(i,1)*188+w[0],24+R(i,2)*92+w[1],18,8,GRN,R(i,3)*180,1-k)}
+    const n=2+Math.floor(g*16);for(let i=0;i<n;i++){const w=wob(i+40,T,2);h+=rod(56+R(i,5)*188+w[0],24+R(i,6)*92+w[1],18,8,RED,R(i,7)*180)}
+    if(c>.8&&c<3.4){const y=lerp(-14,60,ez((c-.8)/1.2));h+=`<rect x="128" y="${y.toFixed(1)}" width="44" height="18" rx="9" style="fill:#fff" stroke="${BLU}" stroke-width="2"/><rect x="150" y="${y.toFixed(1)}" width="22" height="18" rx="9" style="fill:${BLU}"/>`}
+    h=h+`<g></g>`}
+  else{const p=ez((c-1)/4),C=[GRN,BLU,ORG,PUR,'#d9539f','#0fa3b5'];h+=box(40,10,220,120);
+    for(let i=0;i<30;i++){const k=i%6,o=k<2?1:1-p,w=wob(i,T,2);h+=rod(56+R(i,1)*188+w[0],24+R(i,2)*92+w[1],18,8,C[k],R(i,3)*180,o)}}
+  $('#wrS').innerHTML=h}
+const SI=[['Scalp',['As skin']],['Nose',['Staph. aureus','Staph. epidermidis','Diphtheroids','Streptococci']],['Teeth',['Streptococcus mutans','Bacteroides','Fusobacterium','Streptococci','Actinomyces']],['Mouth',['Strep. mitis and other streptococci','Trichomonas tenax','Candida']],['Throat',['Strep. viridans','Strep. pyogenes','Strep. pneumoniae','Neisseria spp.','Staphylococcus epidermidis','Haemophilus influenzae']],['Lung',['? Pneumocystis jirovecii']],['Skin',['Staph. epidermidis','Staph. aureus','Diphtheroids','Streptococci','Pseudomonas aeruginosa','Anaerobes','Candida','Torulopsis','Pityrosporum']],['Intestine',['E. coli']],['Urethra and vagina',['Staphylococcus epidermidis','Diphtheroids','Streptococci','Gram-negative rods']],['Groin and perineum',['As skin']],['Feet',['As skin']]];
+$('#siB').innerHTML=SI.map((c,i)=>`<button class="btn" data-k="${i}" aria-pressed="${i===1}">${c[0]}</button>`).join('');
+function setSi(k){const s=SI[+k];$('#siT').textContent=s[0];$('#siL').innerHTML=s[1].map(x=>`<span>${x}</span>`).join('')}
+chips('#siB',setSi);setSi(1);
+
+/* 5 morphology */
+const co=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--s)" stroke="#fff" stroke-width="1.5"/>`;
+const bc=(x,y,w=34,h=13,a=0)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" style="fill:var(--s)" stroke="#fff" stroke-width="1.5" transform="rotate(${a} ${x} ${y})"/>`;
+const wave=(x,y,n,l,a)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=`q${l/2} ${i%2?a:-a} ${l} 0`;return d};
+const MO=[
+ ()=>[['Coccus',co(53,40)],['Diplococci',co(151,40)+co(169,40)],['Tetrad',co(258,31)+co(276,31)+co(258,49)+co(276,49)],
+      ['Sarcina',co(50,119)+co(68,119)+co(50,137)+co(68,137)+co(42,111)+co(60,111)+co(42,129)+co(60,129)],
+      ['Staphylococci',[[150,112],[167,116],[158,130],[141,127],[174,133],[152,146],[168,148],[136,142]].map(q=>co(q[0],q[1],8.5)).join('')],
+      ['Streptococci',[0,1,2,3,4,5].map(i=>co(224+i*16,128+(i%2?4:-2),8.5)).join('')]],
+ ()=>[['Bacillus',bc(53,40)],['Diplobacilli',bc(143,40,32)+bc(177,40,32)],['Streptobacilli',[0,1,2].map(i=>bc(238+i*29,40+(i===1?-3:2),27,11)).join('')],
+      ['Pallisades',[0,1,2,3,4].map(i=>bc(30+i*12,128,36,10,90)).join('')],['Coccobacilli',`<ellipse cx="160" cy="128" rx="15" ry="11" style="fill:var(--s)" stroke="#fff" stroke-width="1.5"/>`]],
+ ()=>[['Spirochetes',pa(wave(16,40,10,7.5,9),S,4.5)],['Spirilla',pa(wave(128,40,4,16,14),S,7)+pa('M128 40q-8-6-14 0M192 40q8 6 14 0',S,1.5)],['Vibrio',pa('M242 50Q262 16 290 46',S,12)]]];
+function setMo(k){k=+k;const A=MO[k]();let h='';const X=[53,160,267],Y=[82,178];
+  A.forEach((q,i)=>{h+=q[1];if(q[0])h+=tx(X[i%3],Y[Math.floor(i/3)],q[0],'middle',12,INK)});
+  if(k===2)h+=tx(160,98,'(Helical-shaped /','middle',11)+tx(160,112,'Corkscrew form)','middle',11);
+  $('#moS').innerHTML=h;$('#moS').setAttribute('viewBox',k===2?'0 0 320 120':'0 0 320 190')}
+chips('#moB',setMo);setMo(0);
+const TA=[[['Phylum','Firmicutes'],['Class','Bacilli'],['Order','Lactobacillales'],['Family','Lactobacillaceae'],['Genus','Lactobacillus'],['Species','Lactobacillus acidophilus']],
+[['Domain','Bacteria'],['Kingdom','Bacteria'],['Phylum','e.g. Proteobacteria (Gram-negative)'],['Class','e.g. Gammaproteobacteria'],['Order','e.g. Enterobacterales'],['Family','e.g. Enterobacteriaceae<br>Biochemical characteristics: Glucose+, Oxidase−, Peritrichous flagella'],['Genus','e.g. Escherichia'],['Species','Escherichia coli']]];
+function setTa(k){const a=TA[+k];$('#taL').innerHTML=a.map((r,i)=>`<div class="fb${i===a.length-1?' on':''}"><b${i===a.length-1?' style="color:#fff"':''}>${r[0]}</b>${r[1]}</div>`).join('<i>↓</i>')}
+chips('#taB',setTa);setTa(0);
+
+/* 6 envelope */
+const EN=[['Capsule (encapsulated): outer',[['Which bacteria','Not all bacteria.'],['What it is','Organized polysaccharide layer.'],['Job','Mediates adherence to surfaces, helps evade host barrier and immune response.'],['Protection','Protects bacteria from antibodies and phagocytosis.']]],
+['Cell wall',[['What it is','Peptidoglycan layer.'],['Thickness','Thick in Gram +, thin in Gram −.']]],
+['Cell cytoplasmic membrane',[['Composition','Phospholipid bilayer: polar phosphate groups on the outside of the bilayer and nonpolar lipid chains on the inside.'],['Compared to eukaryotes','Similar, but contains no sterols (e.g. cholesterol).'],['Function','Acts as a permeability barrier to the cytoplasm, controlling the type and the amount of molecules that move in or out of the cell.']]]];
+function setEn(k){k=+k;$('#enT').textContent=EN[k][0];$('#enL').innerHTML=rows(EN[k][1]);const c=i=>i===k?S:'#d5dde6';
+  let h=`<rect x="20" y="24" width="190" height="102" rx="51" style="fill:${c(0)}" opacity="${k===0?.55:1}"/><rect x="34" y="38" width="162" height="74" rx="37" style="fill:${c(1)}"/><rect x="44" y="48" width="142" height="54" rx="27" style="fill:${c(2)}"/><rect x="50" y="54" width="130" height="42" rx="21" style="fill:var(--card)"/>`;
+  h+=pa('M86 75q6-12 12 0t12 0 12 0 12 0',GREY,3)+tx(115,92,'Cytoplasm','middle',10);
+  [['Capsule',27,30],['Cell wall',41,66],['Cytoplasmic',51,102],['membrane',0,116]].forEach((q,i)=>{const j=Math.min(i,2);if(q[1])h+=ln(170+(i===1?30:i===0?34:14),i===0?36:i===1?66:92,222,q[2]-4,j===k?S:GREY,1.5);h+=tx(226,q[2],q[0],'start',12,j===k?S:'var(--mute)',j===k?700:600)});
+  $('#enS').innerHTML=h}
+chips('#enB',setEn);setEn(0);
+function drawPg(){const c=reduce?8:T%9;let h='';const nm=(x,y,n)=>`<rect x="${x}" y="${y}" width="38" height="17" rx="4" style="fill:${n?'#c93fb0':GRN}"/>`+tx(x+19,y+12.5,n?'NAM':'NAG','middle',10,'#fff',700);
+  h+=ln(4,38,316,38,GREY,2)+ln(4,132,316,132,GREY,2);
+  for(let i=0;i<7;i++)h+=nm(10+i*44,30,i%2);for(let i=0;i<6;i++)h+=nm(32+i*44,124,i%2);
+  const st=(x,y)=>`<rect x="${x-6}" y="${y}" width="12" height="36" rx="3" style="fill:#6b7686"/>`+tx(x,y+11,'P','middle',8,'#fff',700)+tx(x,y+22,'E','middle',8,'#fff',700)+tx(x,y+33,'P','middle',8,'#fff',700);
+  [73,161,249].forEach((x,i)=>{h+=st(x,47)+st(x+22,88);const a=1.2+i*2.4,u=ez((c-a-1)/.5),v=ez((c-a)/.9)*(1-ez((c-a-1.6)/.6));
+    if(u>0)h+=ln(x+6,81,lerp(x+6,x+16,u),lerp(81,91,u),INK,3);
+    if(v>0)h+=`<g opacity="${v.toFixed(2)}"><ellipse cx="${x+32}" cy="${lerp(60,76,v).toFixed(1)}" rx="15" ry="9" style="fill:${BLU}"/>`+tx(x+32,lerp(60,76,v)+4,'TP','middle',10,'#fff',700)+'</g>'});
+  h+=`<ellipse cx="22" cy="158" rx="13" ry="8" style="fill:${BLU}"/>`+tx(22,162,'TP','middle',9,'#fff',700)+tx(40,162,'Transpeptidase (PBP)','start',11,INK)+tx(196,162,'PEP: oligopeptide','start',11);
+  $('#pgS').innerHTML=h}
+
+/* 7 gram */
+const GR=[['Stains blue-violet (purple)',[['Peptidoglycan','Thick multi-layered peptidoglycan cell walls.'],['Outer membrane','No outer membrane (only cytoplasmic membrane).'],['Contain','Teichoic acids (TA) and lipoteichoic acid (LTA).'],['Periplasmic space','Absent.'],['Lipopolysaccharide','Absent.']]],
+['Stains red',[['Peptidoglycan','Thin peptidoglycan layer.'],['Outer membrane','Have an outer lipid membrane layer.'],['Periplasmic space','Exists.'],['Lipopolysaccharide (LPS)','Imbedded in the outer membrane.']]]];
+let grI=0;function setGr(k){grI=+k;$('#grT').textContent=GR[grI][0];$('#grT').style.color=grI?'#d4435b':'#6d4bc9';$('#grL').innerHTML=rows(GR[grI][1])}
+chips('#grB',setGr);setGr(0);
+const mem=(y,c)=>{let h='';for(let i=0;i<16;i++){const x=16+i*12;h+=ln(x,y+5,x,y+19,c,1.5)+dot(x,y+3,4.2,c)+dot(x,y+21,4.2,c)}return h};
+const pgl=y=>{let h='';for(let i=0;i<8;i++)h+=`<rect x="${12+i*24}" y="${y}" width="20" height="7" rx="3.5" style="fill:#8fb3e6"/>`;return h};
+const lb=(y,t,c=INK)=>ln(204,y,212,y,GREY,1.5)+tx(216,y+4,t,'start',11,c);
+function drawGr(){let h='';
+  if(grI===0){for(let r=0;r<8;r++)h+=pgl(24+r*13);
+    [40,88,136,184].forEach(x=>h+=ln(x,12,x,84,GRN,3));[64,160].forEach(x=>h+=ln(x,12,x,140,ORG,3));
+    h+=mem(136,'#e0a23a')+`<rect x="8" y="164" width="196" height="28" style="fill:${WATER}"/>`+tx(106,183,'Cytoplasm','middle',11);
+    h+=lb(16,'Teichoic acid',GRN)+lb(34,'Lipoteichoic acid',ORG)+lb(76,'Thick')+tx(216,93,'peptidoglycan','start',11,INK)+lb(148,'Cytoplasmic')+tx(216,164,'membrane','start',11,INK)}
+  else{const c=T%5;
+    for(let i=0;i<16;i++){const x=16+i*12;if(Math.abs(x-106)>14)h+=pa(`M${x} 26v-9l-3-5M${x} 17l3-5`,RED,1.5)}
+    h+=mem(24,'#e0a23a')+`<rect x="96" y="22" width="20" height="28" rx="4" style="fill:var(--s)"/><rect x="103" y="22" width="6" height="28" style="fill:var(--card)"/>`;
+    h+=pgl(92)+mem(136,'#e0a23a')+`<rect x="8" y="164" width="196" height="28" style="fill:${WATER}"/>`+tx(106,183,'Cytoplasm','middle',11);
+    if(!reduce){for(let i=0;i<3;i++){const u=((c/5)+i/3)%1;h+=dot(106+Math.sin(u*20+i)*1.2,lerp(2,84,u),2.8,BLU)}
+      const u=(c/5*2)%1,y=u<.5?lerp(0,14,u*2):lerp(14,0,u*2-1);h+=dot(150,y+2,7,PUR)+dot(52,16-y,7,PUR)}
+    h+=lb(12,'LPS',RED)+lb(36,'Outer membrane')+tx(216,54,'+ porin','start',11,S,700)+lb(72,'Periplasmic space')+lb(96,'Thin')+tx(216,113,'peptidoglycan','start',11,INK)+lb(148,'Cytoplasmic')+tx(216,164,'membrane','start',11,INK)}
+  $('#grS').innerHTML=h}
+
+/* 8 gene transfer */
+const HG=[['Transformation','Introduction, uptake and expression of foreign genetic material.'],['Conjugation','Transfer of DNA via a plasmid from a donor cell to a recipient cell.'],['Transduction','Bacterial DNA is moved from one bacterium to another by a virus.']];
+let hgI=0;function setHg(k){hgI=+k;$('#hgT').textContent=HG[hgI][0];$('#hgD').textContent=HG[hgI][1]}
+chips('#hgB',setHg);setHg(0);
+const cell=(x,f,dash)=>`<rect x="${x}" y="30" width="112" height="70" rx="35" style="fill:${f}" stroke="${GREY}" stroke-width="3" ${dash?'stroke-dasharray="6 6"':''}/>`;
+const chr=(x,c)=>pa(`M${x} 65q5-12 10 0t10 0 10 0 10 0`,c,3.5);
+function drawHg(){const c=reduce?6:T%7,p=ez((c-.8)/3.4);let h='';
+  h+=cell(16,'#dfe9d6',hgI===0)+cell(172,'#d3eef0')+tx(72,118,hgI===0?'Foreign DNA':'Donor','middle',12,INK)+tx(228,118,'Recipient','middle',12,INK);
+  if(hgI===1)h+=`<rect x="124" y="58" width="52" height="14" style="fill:#d3eef0" stroke="${GREY}" stroke-width="3"/><rect x="122" y="61" width="56" height="8" style="fill:#d9ecdf"/>`;
+  h+=chr(hgI===0?34:40,GRN)+chr(208,ORG);
+  if(hgI===0){const x=lerp(92,224,p),y=lerp(66,84,p);h+=pa(`M${x-9} ${y}q4.5-8 9 0t9 0`,GRN,3.5);if(p>.97)h+=tx(228,22,'Uptake + expression','middle',12,S,700)}
+  else if(hgI===1){h+=`<circle cx="104" cy="65" r="9" fill="none" style="stroke:${RED}" stroke-width="3.5"/>`;const x=lerp(104,192,p);h+=`<circle cx="${x.toFixed(1)}" cy="65" r="${lerp(9,p>.1&&p<.9?5.500:9,1)}" fill="none" style="stroke:${RED}" stroke-width="3.5" opacity="${p>.02?1:0}"/>`;h+=tx(150,22,'Plasmid','middle',12,RED,700)}
+  else{const x=lerp(108,178,p),y=lerp(40,36,p);h+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lerp(-20,60,p).toFixed(1)})"><path d="M0-9L8-4.5V4.500L0 9L-8 4.500V-4.500Z" style="fill:${RED}"/><path d="M0 9V17M0 17L-6 23M0 17L6 23" fill="none" style="stroke:${RED}" stroke-width="2"/>`+pa('M-4 0q2-4 4 0t4 0',GRN,2)+'</g>';
+    if(p>.9){const u=ez((c-4.2)/1.2);h+=pa(`M${lerp(186,216,u)-9} ${lerp(50,84,u)}q4.5-8 9 0t9 0`,GRN,3.5)}h+=tx(150,22,'Virus','middle',12,RED,700)}
+  $('#hgS').innerHTML=h}
+
+/* 9 appendages + spores */
+const AP=[[['Structure','Helical filament + hook + basal body'],['Main composition','Flagellin'],['Primary function(s)','Motility, chemotaxis'],['Common in Gram','Both'],['Clinical relevance','H antigens, motility in infections']],
+[['Structure','Long, thick filaments'],['Main composition','Pilin'],['Primary function(s)','Adhesion, conjugation (DNA transfer), twitching motility'],['Common in Gram','Mostly negative'],['Clinical relevance','Spread of resistance plasmids']],
+[['Structure','Short, thin filaments'],['Main composition','Pilin'],['Primary function(s)','Adhesion to host / surfaces'],['Common in Gram','Mostly negative'],['Clinical relevance','Colonization, UTIs, biofilms']]];
+let apI=0;function setAp(k){apI=+k;$('#apL').innerHTML=rows(AP[apI])}
+chips('#apB',setAp);setAp(0);
+function drawAp(){const c=i=>i===apI?S:GREY;let h='';const ph=reduce?0:T*5;
+  for(let i=0;i<26;i++){const a=i/26*6.283,x=150+Math.cos(a)*62,y=70+Math.sin(a)*27;h+=ln(x,y,x+Math.cos(a)*9,y+Math.sin(a)*9,c(2),apI===2?2.2:1.2)}
+  [[-2.5,34],[-1.2,30],[-.4,36],[.9,32],[2.3,34]].forEach(q=>{const x=150+Math.cos(q[0])*60,y=70+Math.sin(q[0])*26;h+=ln(x,y,x+Math.cos(q[0])*q[1],y+Math.sin(q[0])*q[1],c(1),apI===1?5:3)});
+  let d='M212 70';for(let i=1;i<=24;i++)d+=`L${212+i*3.2} ${(70+Math.sin(i*.55-(apI===0?ph:0))*Math.min(9,i*1.2)).toFixed(1)}`;h+=pa(d,c(0),apI===0?4.5:3);
+  h+=`<rect x="90" y="44" width="122" height="52" rx="26" style="fill:#e7edf3" stroke="${GREY}" stroke-width="3"/>`;
+  h+=tx(150,132,['Flagella','Pili','Fimbriae'][apI],'middle',14,S,700);
+  $('#apS').innerHTML=h}
+let spN='';
+function drawSp(){const c=reduce?9:T%10,hot=ez((c-1.5)/1.5),p=ez((c-3.5)/2),f=ez((c-6)/1.5);let h=`<rect x="10" y="8" width="280" height="114" rx="12" style="fill:${WATER}" stroke="var(--line)" stroke-width="1.5"/><rect x="10" y="8" width="280" height="114" rx="12" style="fill:#f08a4b" opacity="${(hot*.35).toFixed(2)}"/>`;
+  const w=wob(1,T,(1-hot)*5);h+=`<rect x="${(90+w[0]).toFixed(1)}" y="${(44+w[1]).toFixed(1)}" width="120" height="42" rx="21" style="fill:var(--s)" opacity="${(1-f*.85).toFixed(2)}"/>`;
+  if(p>0)h+=`<ellipse cx="${(176+w[0]).toFixed(1)}" cy="${(65+w[1]).toFixed(1)}" rx="${(19*p).toFixed(1)}" ry="${(13*p).toFixed(1)}" style="fill:#fff" stroke="#44597a" stroke-width="${(4*p).toFixed(1)}"/>`;
+  if(hot>.1)[40,70,230,260].forEach((x,i)=>h+=pa(`M${x} ${108-((T*14+i*9)%22)}q-4-6 0-12t0-12`,'#e0562a',2.5,`opacity="${(hot*.8).toFixed(2)}"`));
+  const n=c<1.5?'Active (vegetative) state':c<6?'Extreme conditions':'Dormant state: spore';if(n!==spN){spN=n;$('#spT').textContent=n}
+  $('#spS').innerHTML=h}
+
+/* 10 growth */
+const GW=[['Lag phase',[[60,160],[108,160]]],['Log phase (exponential phase)',[[108,160],[160,62]]],['Stationary phase',[[160,62],[222,62]]],['Death phase (decline phase)',[[222,62],[278,156]]]];
+let gwI=0;function setGw(k){gwI=+k;$('#gwT').textContent=GW[gwI][0]}
+chips('#gwB',setGw);setGw(0);
+function drawGw(){let h=pa('M60 24V176H300M55 32L60 22L65 32M292 171L302 176L292 181',INK,2)+tx(180,194,'Time','middle',12,INK)+`<text x="30" y="100" text-anchor="middle" font-size="12" font-weight="600" transform="rotate(-90 30 100)" style="fill:var(--ink)">Log (numbers)</text>`;
+  h+=pa('M160 62L184 18',RED,3,'stroke-dasharray="6 5" opacity=".6"')+tx(150,18,'Theoretical','end',10)+tx(150,30,'growth','end',10);
+  GW.forEach((g,i)=>{const a=g[1];h+=ln(a[0][0],a[0][1],a[1][0],a[1][1],i===gwI?S:GREY,i===gwI?6:4)});
+  h+=tx(84,150,'Lag','middle',11)+tx(118,104,'Log','end',11)+tx(196,80,'Stationary','middle',11)+tx(262,104,'Death','start',11);
+  const a=GW[gwI][1],u=reduce?.5:(T%2.400)/2.400;h+=dot(lerp(a[0][0],a[1][0],u),lerp(a[0][1],a[1][1],u),7,S)+dot(lerp(a[0][0],a[1][0],u),lerp(a[0][1],a[1][1],u),3,'#fff');
+  $('#gwS').innerHTML=h}
+
+/* 11 pathogenicity */
+{let h=box(14,8,150,84)+box(196,34,58,58);for(let i=0;i<240;i++)h+=dot(20+R(i,1)*138,14+R(i,2)*72,2.2,'var(--s)');for(let i=0;i<5;i++)h+=dot(206+R(i,3)*38,44+R(i,4)*38,2.2,'var(--s)');
+  h+=tx(89,108,'Salmonella: 100,000','middle',12,INK,700)+tx(225,108,'Shigella: only 100','middle',12,INK,700);$('#idS').innerHTML=h}
+const VS=[['Entry into the host',[['Order','The first step of the infectious process.'],['Via several ports','Respiratory, GI, urogenital tract, damaged skin.'],['Capsule','Bacteria that have an outer polysaccharide capsule have a better chance of surviving these primary defenses (e.g. Streptococcus pneumoniae and Neisseria meningitidis).']]],
+['Adherence to cell',[['Pili','Some bacteria (e.g. Escherichia coli) use pili to adhere to the surface of host cells.'],['Fimbriae','Group A streptococci have similar structures (fimbriae).']]],
+['Invasiveness',[['Meaning','The ability of the pathogen to enter / penetrate the host cell or mucosa.'],['Bacterial enzymes: "trigger mechanism"','e.g. collagenase and hyaluronidase: degrade components of the extracellular matrix, providing the bacteria with easier access to host cell surfaces.'],['Invasin: "zipper-like" mechanism','Many bacteria express a membrane protein known as "invasin" that interacts with some host cells to facilitate their uptake (stimulates the host cell to form a "zipper-like" mechanism).']]],
+['Toxins',[['Toxigenicity',"An organism's ability to make toxins."],['For bacteria','There are two categories of toxins: the exotoxins and the endotoxins.']]]];
+let vsI=0;function setVs(k){vsI=+k;$('#vsT').textContent=VS[vsI][0];$('#vsL').innerHTML=rows(VS[vsI][1])}
+chips('#vsB',setVs);setVs(0);
+function drawVs(){const c=reduce?5:T%6,p=ez((c-.5)/3.5);let h='';const host=`<rect x="20" y="86" width="260" height="46" rx="14" style="fill:${HOST}" stroke="#d9a58c" stroke-width="2"/>`;
+  if(vsI===0){const P=['Respiratory','GI','Urogenital','Damaged skin'];h+=`<rect x="10" y="70" width="280" height="62" rx="12" style="fill:${HOST}"/>`;
+    P.forEach((t,i)=>{const x=46+i*70;h+=`<rect x="${x-13}" y="66" width="26" height="22" style="fill:var(--card)"/>`+tx(x,108,t,'middle',i===3?10:11,INK)+(i===2?tx(x,121,'tract','middle',11,INK):'')+(i===3?'':'');
+      const y=lerp(16,84,ez((c-.4-i*.5)/2.6));h+=`<ellipse cx="${x}" cy="${y.toFixed(1)}" rx="13" ry="8.500" style="fill:var(--s)" opacity=".3"/>`+rod(x,y,18,8,S)});
+    h+=tx(150,12,'Capsule helps survive the primary defense','middle',10.5)}
+  else if(vsI===1){const y=lerp(26,66,p);h+=host+tx(150,114,'Host cell','middle',12,INK);[-26,-13,0,13,26].forEach(x=>h+=ln(150+x,y+10,150+x*1.25,y+22,S,2.5));h+=rod(150,y,78,24,S);if(p>.95)h+=tx(150,22,'Pili adhere to the surface','middle',12,S,700)}
+  else if(vsI===2){const y=lerp(20,108,p);for(let i=0;i<9;i++){const o=1-ez((c-.6)/1.5);h+=pa(`M${28+i*29} 66q7-8 14 0t14 0`,'#b98a5e',3,`opacity="${o.toFixed(2)}"`)}
+    h+=host;for(let i=0;i<6;i++){const u=ez(c/1.4);h+=dot(lerp(150,50+i*40,u),lerp(24,64,u),3,ORG,1-ez((c-1.6)/1))}
+    h+=rod(150,y,44,16,S,p*90>80?0:0)+tx(40,16,'Enzymes','middle',11,ORG,700)+tx(262,60,'Matrix','middle',10)+(p>.95?tx(150,80,'Inside the host cell','middle',12,S,700):'')}
+  else{h+=host+tx(150,114,'Host cell','middle',12,INK)+rod(150,36,78,24,S);for(let i=0;i<10;i++){const u=((c/6)*2+R(i,1))%1;h+=dot(118+R(i,2)*64,lerp(48,88,u),3,RED,1-u*.3)}h+=tx(238,62,'Toxin','middle',12,RED,700)}
+  $('#vsS').innerHTML=h}
+const TX=[[['Produced by','Gm+ or Gm−.'],['What it is','Proteins produced inside the pathogen as part of their growth and metabolism.'],['Release','Secreted out of the pathogenic cell.'],['Heat','Heat labile (60–80 °C).'],['Toxicity','Highly toxic.']],
+[['Produced by','Gm−.'],['What it is','Lipid portion of lipopolysaccharide (LPS) that is part of the outer membrane.'],['Release','Not released outside the pathogenic cell.'],['Heat','Heat stable (250 °C).'],['Toxicity','Moderately toxic.']]];
+let txI=0;function setTx(k){txI=+k;$('#txL').innerHTML=rows(TX[txI])}
+chips('#txB',setTx);setTx(0);
+function drawTx(){const c=reduce?3:T%5;let h=`<rect x="80" y="36" width="140" height="58" rx="29" style="fill:#f1dcc6" stroke="#b98a5e" stroke-width="${txI?6:3}"/>`;
+  if(txI===0){for(let i=0;i<14;i++){const a=R(i,1)*6.283,u=((c/5)+R(i,2))%1,r=lerp(8,76,u);h+=dot(150+Math.cos(a)*r*1.5,65+Math.sin(a)*r*.75,3.2,RED,u>.85?(1-u)/.15:1)}h+=tx(150,122,'Secreted out of the cell','middle',12,RED,700)}
+  else{for(let i=0;i<18;i++){const a=i/18*6.283,x=150+Math.cos(a)*70,y=65+Math.sin(a)*29;h+=dot(x,y,3.6,RED)}h+=tx(150,70,'Gm−','middle',13,INK,700)+tx(150,122,'Part of the outer membrane','middle',12,RED,700)}
+  $('#txS').innerHTML=h}
+const VF=[['Biofilm formation',[['Definition','Structured communities of bacteria embedded in a self-produced Extracellular Polymeric Substance (EPS) matrix.'],['Clinical impact','Immune shield: prevents phagocytosis and complement activation.'],['Examples','Biofilm forms on catheter-associated UTIs, dental plaque, endocarditis.']]],
+['Host-mediated pathogenesis',[['What happens','Tissue damage in some infections is caused mainly by the host\'s immune response, not the bacteria themselves.'],['Result','An intense immune reaction can destroy host tissues, creating an environment that allows remaining bacteria to proliferate.']]],
+['Antigenic variation',[['Why','Successful pathogens must evade host immunity that recognizes their surface antigens.'],['How','Changing surface antigens by switching them on / off or altering their structure.']]]];
+let vfI=0;function setVf(k){vfI=+k;$('#vfT').textContent=VF[vfI][0];$('#vfL').innerHTML=rows(VF[vfI][1])}
+chips('#vfB',setVf);setVf(0);
+function drawVf(){const c=reduce?4:T%7;let h='';
+  if(vfI===0){h+=`<rect x="20" y="112" width="260" height="14" rx="4" style="fill:#8c99a8"/>`+tx(150,138,'Surface (e.g. catheter)','middle',11)+`<path d="M40 112Q60 52 110 66T190 58T260 112Z" style="fill:var(--s)" opacity=".28"/>`+tx(150,52,'EPS matrix','middle',11,S,700);
+    for(let i=0;i<12;i++){const w=wob(i,T,1);h+=rod(64+R(i,1)*170+w[0],82+R(i,2)*22+w[1],18,8,S,R(i,3)*180)}
+    for(let i=0;i<3;i++){const u=(c/7*2+i/3)%1,y=u<.5?lerp(4,40,u*2):lerp(40,4,u*2-1);h+=dot(70+i*80,y,8,ORG)}h+=tx(110,16,'Immune cells','middle',10,ORG,700)}
+  else if(vfI===1){const p=ez((c-1)/3);for(let i=0;i<7;i++){const x=15+i*39;h+=`<rect x="${x}" y="90" width="36" height="42" rx="9" style="fill:${HOST}"/><rect x="${x}" y="90" width="36" height="42" rx="9" style="fill:#a8402f" opacity="${(p*.7).toFixed(2)}"/>`+(p>.5?pa(`M${x+8} 92l8 12-7 9 9 15`,'#fff',2):'')}
+    for(let i=0;i<7;i++){const w=wob(i,T,2);h+=dot(30+i*40+w[0],lerp(10,76,p)+w[1],8,ORG)}
+    const n=2+Math.floor(ez((c-4)/2.5)*6);for(let i=0;i<n;i++)h+=rod(44+R(i,1)*210,58+R(i,2)*18,18,8,S,R(i,3)*180);
+    h+=tx(150,16,p>.9?'Host tissue destroyed by the immune response':'Intense immune reaction','middle',11,ORG,700)}
+  else{const k=Math.floor(c/2.333)%3,C=[S,ORG,PUR],fit=k===0;h+=rod(150,84,120,44,'#e7edf3',0,1,`stroke:${GREY};stroke-width:3`);
+    for(let i=0;i<7;i++){const x=102+i*16;h+=k===0?`<rect x="${x-4}" y="52" width="8" height="10" style="fill:${C[0]}"/>`:k===1?`<path d="M${x-5} 62L${x} 51L${x+5} 62Z" style="fill:${C[1]}"/>`:dot(x,57,5,C[2])}
+    h+=ab(150,fit?44:26,180,S)+tx(150,16,fit?'Antibody recognizes the antigen':'Antigen changed: not recognized','middle',12,fit?S:RED,700)+tx(150,124,'Surface antigens','middle',11)}
+  $('#vfS').innerHTML=h}
+
+/* 12 energy */
+const EG=[['Aerobic',[['O<sub>2</sub>','Requires presence of oxygen for energy production.'],['Terminal electron acceptor','O<sub>2</sub> is the terminal electron acceptor of the electron transport chain (ETC).']],'O₂'],
+['Anaerobic',[['O<sub>2</sub>','Absence of O<sub>2</sub>: uses a different terminal electron acceptor.'],['Terminal electron acceptor','Inorganic compounds (e.g. nitrate or sulfate) are the terminal electron acceptor of the ETC.'],['Obligate anaerobes','It is the main mechanism of the bacteria.'],['Facultative organisms','It can be used as an alternative to aerobic respiration.']],'Nitrate / sulfate'],
+['Fermentation',[['O<sub>2</sub>','Presence or absence of O<sub>2</sub>.'],['Used by','Bacteria that lack an ETC, or when a suitable electron acceptor is unavailable.'],['Terminal electron acceptor','Organic compounds, through glycolysis (rather than ETC).'],['Energy','Less than that produced by aerobic and anaerobic respiration.']],'Organic compound']];
+let egI=0;function setEg(k){egI=+k;$('#egT').textContent=EG[egI][0];$('#egL').innerHTML=rows(EG[egI][1])}
+chips('#egB',setEg);setEg(0);
+function drawEg(){const c=reduce?2:T%3,u=c/3;let h='';
+  if(egI<2){[30,86,142].forEach(x=>h+=`<rect x="${x}" y="50" width="44" height="40" rx="10" style="fill:var(--s)" opacity=".85"/>`);h+=tx(108,112,'ETC','middle',13,INK,700)}
+  else h+=`<rect x="30" y="50" width="156" height="40" rx="10" style="fill:var(--s)" opacity=".85"/>`+tx(108,75,'Glycolysis','middle',13,'#fff',700)+tx(108,112,'No ETC','middle',13,INK,700);
+  h+=`<rect x="206" y="44" width="84" height="52" rx="26" style="fill:var(--card)" stroke="${S}" stroke-width="3"/>`+tx(248,egI?66:75,egI===1?'Nitrate or':egI?'Organic':'O₂','middle',13,INK,700)+(egI?tx(248,82,egI===1?'sulfate':'compound','middle',13,INK,700):'')+tx(248,116,'Terminal','middle',11)+tx(248,129,'electron acceptor','middle',11);
+  for(let i=0;i<3;i++){const v=(u+i/3)%1,x=lerp(20,214,v),y=egI<2?38+Math.sin(v*9.400)*-6:38;h+=dot(x,y,6,ORG)+tx(x,y+3.5,'e⁻','middle',8,'#fff',700)}
+  h+=pa('M20 24H196M190 19L197 24L190 29',GREY,2);
+  if(egI===2)h+=tx(108,140,'Less energy','middle',12,RED,700);
+  $('#egS').innerHTML=h}
+
+/* 13 identification */
+const MI=[['Gram staining',[['Place','The most important differential technique.'],['Gram-positive','Stain blue-violet: Gram + cells have a thick layer of peptidoglycan in the cell wall that retains the primary stain, crystal violet.'],['Gram-negative','Stain red: Gm − cells have a thinner peptidoglycan layer that allows the crystal violet to wash out on addition of ethanol.'],['When','Almost always the first step in the preliminary identification of a bacterial organism.'],['Limit','A valuable diagnostic tool, but not all bacteria can be definitively classified by this technique.']]],
+['Acid-fast stain (Ziehl-Neelsen technique)',[['Used for','Staining mycobacteria, which do not "take" Gram or methylene blue stains due to the amounts of lipids in their cell walls.'],['Acid-resistant rods','Mycobacteria cannot be destained with HCl-alcohol, so they are called acid-resistant rods.'],['Result','The mycobacteria are stained red and everything else blue.']]],
+['Fluorescence microscopy',[['How','Fluorescent dyes are chemically "tagged" to specific bacterial components or antibodies.'],['If the specific bacterium is present','The antibody sticks to it. Under the microscope, only those specific bacteria will light up.'],['What is seen','The stained particles appear clearly against a dark background, in the color of the emitted light.'],['Advantages','High sensitivity, fast.']]]];
+let miI=0,miN='';function setMi(k){miI=+k;miN='';$('#miL').innerHTML=rows(MI[miI][1]);$('#miT').textContent=MI[miI][0]}
+chips('#miB',setMi);setMi(0);
+function drawMi(){const c=reduce?7:T%9;let h='',n=MI[miI][0];
+  if(miI===0){const v=ez((c-.5)/1.5),e=ez((c-3)/1.5),r=ez((c-5.500)/1.5);
+    h+=`<circle cx="80" cy="66" r="56" style="fill:var(--card)" stroke="${GREY}" stroke-width="3"/><circle cx="220" cy="66" r="56" style="fill:var(--card)" stroke="${GREY}" stroke-width="3"/>`;
+    [[62,48],[80,52],[96,44],[66,72],[84,78],[100,68],[74,94],[56,84]].forEach(q=>h+=dot(q[0],q[1],8,GREY)+dot(q[0],q[1],8,PUR,v));
+    [[196,44,20],[228,40,-30],[210,66,60],[244,70,0],[200,90,-15],[232,96,40]].forEach(q=>h+=rod(q[0],q[1],24,10,GREY,q[2])+rod(q[0],q[1],24,10,PUR,q[2],v*(1-e))+rod(q[0],q[1],24,10,RED,q[2],r));
+    h+=tx(80,140,'Gram +','middle',12,INK,700)+tx(220,140,'Gram −','middle',12,INK,700);n=c<.5?'Gram staining':c<3?'Crystal violet':c<5.500?'Ethanol':'Result'}
+  else if(miI===1){const r=ez((c-.5)/1.5),d=ez((c-3)/1.5),b=ez((c-5.500)/1.5);h+=`<circle cx="150" cy="70" r="64" style="fill:var(--card)" stroke="${GREY}" stroke-width="3"/>`;
+    [[120,44,30],[170,48,-40],[150,84,10],[186,92,60]].forEach(q=>h+=rod(q[0],q[1],26,8,GREY,q[2])+rod(q[0],q[1],26,8,RED,q[2],r));
+    [[112,78],[134,104],[166,66],[190,64],[146,36],[118,100]].forEach(q=>h+=dot(q[0],q[1],8,GREY)+dot(q[0],q[1],8,RED,r*(1-d))+dot(q[0],q[1],8,BLU,b));
+    n=c<.5?'Acid-fast stain':c<3?'Stain':c<5.500?'HCl-alcohol':'Result'}
+  else{const p=ez((c-.8)/2.5),g=ez((c-3.5)/1.5);h+=`<circle cx="150" cy="70" r="64" style="fill:#0d1420" stroke="${GREY}" stroke-width="3"/>`;
+    const A=[[124,50,20],[176,58,-30],[150,96,50]],B=[[110,86],[186,94],[150,34],[136,70]];
+    B.forEach(q=>h+=dot(q[0],q[1],8,'#2a3546'));A.forEach((q,i)=>{h+=rod(q[0],q[1],26,10,'#2a3546',q[2])+rod(q[0],q[1],26,10,'#5dff8f',q[2],g);h+=ab(lerp(150,q[0],p),lerp(130,q[1]+12,p),0,'#5dff8f',p>0?1:0)});
+    n=c<3.5?'Tagged antibodies':'Only the specific bacteria light up'}
+  if(n!==miN){miN=n;$('#miT').textContent=n}
+  $('#miS').innerHTML=h}
+const IM=[['Direct detection of bacterial antigens',[['How','Antigens specific for particular species or genera can be detected directly by means of polyclonal or monoclonal antibodies present in the test material.'],['Benefit','This allows for rapid diagnosis.'],['In short','We use known antibodies to hunt / measure known antigens.']]],
+['Serological identification of serum antibodies',[['When','When the direct pathogen antigen is not known.'],['How','We measure the serum antibodies (e.g. IgM, IgG) produced as a result of the pathogenic antigen.'],['Limitation: "window period"','It takes 1–2 weeks to produce enough antibodies.']]]];
+let imI=0;function setIm(k){imI=+k;$('#imT').textContent=IM[imI][0];$('#imL').innerHTML=rows(IM[imI][1])}
+chips('#imB',setIm);setIm(0);
+function drawIm(){const c=reduce?5:T%6,p=ez((c-.6)/3);let h=box(10,8,280,96);
+  if(imI===0){[[90,62],[150,70],[212,60]].forEach((q,i)=>{h+=rod(q[0],q[1],34,14,GRN,i*25-20)+`<path d="M${q[0]-5} ${q[1]-16}L${q[0]} ${q[1]-8}L${q[0]+5} ${q[1]-16}Z" style="fill:${RED}"/>`;h+=ab(lerp(60+i*90,q[0],p),lerp(8,q[1]-17,p)-15+15,180,S)});
+    h+=tx(150,120,'Known antibodies catch the antigen','middle',12,S,700)}
+  else{[[80,84],[150,84],[220,84]].forEach((q,i)=>{h+=`<path d="M${q[0]-6} ${q[1]}L${q[0]} ${q[1]-10}L${q[0]+6} ${q[1]}Z" style="fill:${RED}"/>`+ln(q[0],q[1],q[0],q[1]+12,RED,3);h+=ab(lerp(40+i*100,q[0],p),lerp(20,q[1]-11,p),180,ORG)});
+    h+=tx(150,120,'Known antigens catch the serum antibodies','middle',12,S,700)}
+  $('#imS').innerHTML=h}
+
+/* questions */
+const QS={"mic": [["A microorganism is an organism that:", ["Always causes disease", "Can be seen only through a microscope", "Lives only in the human body", "Is always a bacterium"], 1, "الـ microorganism هو organism ما ينشاف إلا بالـ microscope."], ["Which statement about viruses is correct?", ["They are considered living organisms like bacteria", "They are a type of protozoa", "They are not considered living organisms but may be included in microorganisms", "They are never included with microorganisms"], 2, "الـ viruses مو living organisms، بس ممكن نحطهم مع الـ microorganisms."], ["How many microorganisms are pathogenic?", ["All of them", "Most of them", "Few of them", "None of them"], 2, "قليل من الـ microorganisms هو pathogenic، يعني يسبب disease."], ["A pathogen can cause disease through:", ["Direct infection only", "Producing toxin only", "Direct infection, producing toxin, or both", "Colonization of the blood only"], 2, "الـ pathogen يسبب disease عن طريق direct infection أو toxin أو الاثنين."], ["Colonization means:", ["Tissue damage by a microorganism", "Establishment of proliferating microorganisms on the skin or mucous membranes", "Elimination of a microorganism", "Production of toxins in the blood"], 1, "الـ colonization يعني microorganisms تستقر وتتكاثر على الـ skin أو الـ mucous membranes."], ["An organism injected directly into the bloodstream causes disease. This is:", ["The usual way colonization starts", "An exception, because it bypasses the normal colonization sites", "A carrier state", "Normal flora"], 1, "هذي من الـ exceptions: الـ organism دخل الـ bloodstream مباشرة وما مر على أماكن الـ colonization."], ["A person has the organism for months with no symptoms. This is:", ["Elimination", "Infectious disease", "Carrier state", "Toxin production"], 2, "الـ carrier state: الـ organism موجود وما يسبب symptoms."], ["The organisms multiply and the host makes an immune response, but there is no observable harm. This is:", ["Infection", "Disease", "Elimination", "Colonization failure"], 0, "الـ infection = invasion + multiplication ± host response، من غير ضرر واضح."], ["What turns an infection into a disease?", ["The organism multiplies", "The host makes antibodies", "Observable harm due to tissue / organ dysfunction", "The organism is on the skin"], 2, "الـ disease هو infection يسبب ضرر واضح (signs / symptoms) بسبب tissue / organ dysfunction."], ["Which statement is correct?", ["Every infection is a disease", "Infection ≠ Disease", "Disease happens without infection first", "Carrier state always has symptoms"], 1, "الـ key point بالمحاضرة: مو كل infection يعتبر disease."]], "pve": [["A cell has a single circular chromosome and no nuclear envelope. It is:", ["Eukaryotic", "Prokaryotic", "A plant cell", "A fungal cell"], 1, "الـ prokaryotic cell: chromosome واحد circular، ومن غير nuclear envelope."], ["Membrane-bound organelles such as mitochondria are:", ["Present in prokaryotic cells", "Present in eukaryotic cells", "Present in both", "Absent in both"], 1, "الـ membrane-bound organelles موجودة بس بالـ eukaryotic cells."], ["The ribosome of a prokaryotic cell is:", ["80S", "70S", "60S", "90S"], 1, "الـ prokaryotic ribosome هو 70S."], ["In eukaryotic cells, 70S ribosomes are found:", ["In the cytoplasm", "In the nucleus", "In organelles", "Nowhere"], 2, "الـ eukaryotic ribosome هو 80S، بس داخل الـ organelles يكون 70S."], ["Peptidoglycan is found in the cell wall of:", ["Many prokaryotic cells", "Plant cells", "All eukaryotic cells", "Animal cells"], 0, "واجد من الـ prokaryotic cells الـ cell wall مالها فيه peptidoglycan. الـ plant cells عندها cell wall بس من غير peptidoglycan."], ["The plasma membrane of most prokaryotic cells:", ["Contains sterols and carbohydrates", "Has no carbohydrates and lacks sterols", "Is made of peptidoglycan", "Is absent"], 1, "الـ prokaryotic plasma membrane: ماكو carbohydrates، وأغلبها ماكو sterols."], ["Which cell is bigger on average?", ["Prokaryotic", "Eukaryotic", "They are the same size", "It cannot be compared"], 1, "الـ eukaryotic cell أكبر: 10–100 µm، والـ prokaryotic بس 0.2–2 µm."], ["A cell has nucleoli and multiple chromosomes. Which is also expected?", ["70S ribosomes in the cytoplasm", "No membrane-bound organelles", "A membrane-bound nucleus", "A peptidoglycan cell wall"], 2, "هذي eukaryotic cell، فالـ nucleus مالها membrane bound."]], "pat": [["Prokaryotes are mainly divided into:", ["Bacteria and fungi", "Bacteria and archaea", "Viruses and prions", "Protozoa and helminths"], 1, "الـ prokaryotes قسمين: bacteria و archaea."], ["A bacterium is easily seen on Gram stain and grows on standard lab media. It is most likely:", ["Atypical", "Typical", "A prion", "A virus"], 1, "الـ typical bacteria تبين بالـ Gram stain وتنمو على الـ standard laboratory media."], ["Why do typical bacteria keep a definite shape?", ["They have a capsule", "They have a rigid peptidoglycan-containing cell wall", "They live inside host cells", "They have sterols"], 1, "الـ rigid cell wall اللي فيه peptidoglycan هو اللي يعطيها شكل ثابت."], ["Why can atypical bacteria not be detected on Gram stain?", ["They are too big", "Absence of some structural elements", "They are eukaryotic", "They are always dead"], 1, "الـ atypical bacteria ناقصها structural elements (مثل cell wall طبيعي)، فما تبين بالـ Gram stain."], ["Atypical bacteria usually cause infections that are:", ["More severe and short", "Milder, but can stay longer in the body", "Always fatal", "Only on the skin"], 1, "الـ pathogenicity مالها أخف، بس تبقى أطول لأنها تعيش intracellular."], ["Which group is atypical bacteria?", ["Staphylococcus, Streptococcus", "Mycoplasma, Chlamydia, Rickettsia", "Bacillus, Clostridium", "Salmonella, Shigella"], 1, "أمثلة الـ atypical: Mycoplasma و Chlamydia و Rickettsia."], ["Most fungi exist as:", ["Cocci or bacilli", "Yeasts or molds", "Spores only", "Worms"], 1, "أغلب الـ fungi تكون yeasts أو molds، وبعضها يقدر يصير الاثنين."], ["A single-celled, nonphotosynthetic eukaryotic organism is a:", ["Helminth", "Protozoa", "Virus", "Bacterium"], 1, "الـ protozoa: single-celled و eukaryotic و nonphotosynthetic."], ["Helminths are:", ["Single-celled prokaryotes", "Multicellular eukaryotic worms that live as parasites", "Protein-only agents", "Obligate intracellular bacteria"], 1, "الـ helminths worms، multicellular و eukaryotic، وتعيش parasites."], ["A virus consists of:", ["A cell with a nucleus", "Genetic molecules (DNA or RNA) surrounded by a protein coat", "Misfolded protein only", "A peptidoglycan wall"], 1, "الـ virus ماله cellular structure: بس DNA أو RNA وحوله protein coat."], ["What makes a prion different from a virus?", ["It has RNA only", "It has no nucleic acid at all", "It has a cell wall", "It is a small bacterium"], 1, "الـ prion بس protein misfolded، ماكو DNA ولا RNA."], ["How does a prion spread?", ["By dividing like a cell", "By converting healthy proteins into its abnormal shape", "By producing spores", "By conjugation"], 1, "الـ prion ما يتكاثر مثل الـ organisms، هو يحول الـ normal proteins لشكله الغلط."]], "flo": [["Before birth, the human fetus lives in:", ["An environment full of flora", "A sterile environment", "An environment with transient flora only", "An environment with viruses"], 1, "الـ fetus قبل الولادة عايش في sterile environment."], ["Which site is normally sterile?", ["Skin", "Nasal cavity", "Blood", "GI tract"], 2, "الـ blood وباقي الـ body organs sterile. الـ flora تكون على الـ surfaces."], ["Flora that is constantly present and cannot be removed permanently is:", ["Transient flora", "Resident flora", "Pathogenic flora", "Sterile flora"], 1, "الـ resident flora دايم موجودة، وما تنشال permanently."], ["Which is true of transient flora?", ["It never changes", "It cannot be removed", "It varies over time and can be pathogenic", "It is found only in the blood"], 2, "الـ transient flora تتغير مع الوقت، وتنشال، وممكن تكون pathogenic."], ["Which is an example of resident flora?", ["Pneumococcus in the nasopharynx", "E. coli in the intestine", "E. coli in the urinary tract", "Clostridium difficile overgrowth"], 1, "الـ E. coli بالـ intestine مثال على resident flora."], ["Which is an advantage of normal flora?", ["It causes endotoxic shock", "It prevents the colonization of the body by pathogens", "It destroys vitamins", "It weakens the immune system"], 1, "من فوايد الـ normal flora إنها تمنع الـ pathogens من الـ colonization."], ["Normal flora helps nutrition by:", ["Breaking down indigestible fibers into SCFAs and synthesizing vitamins", "Producing cholesterol", "Blocking vitamin K", "Digesting proteins only"], 0, "تكسر الـ fibers لـ SCFAs للـ energy، وتصنع vitamins مثل K و B."], ["Colonization of a new-born by bacteria is important because it:", ["Causes atopic dermatitis", "Stimulates the development of the immune system", "Makes the gut sterile", "Stops digestion"], 1, "الـ bacterial colonization عند الـ new-born محفز قوي لتطور الـ immune system."], ["E. coli from the intestine reaches the urinary tract and causes UTI. The problem is:", ["Overgrowth", "Changing the normal site", "Dysbiosis by antibiotics", "A prion"], 1, "الـ flora غيرت مكانها الطبيعي، فصارت pathogen بالمكان الجديد."], ["A patient takes a broad-spectrum antibiotic and then gets diarrhea from Clostridium difficile. Why?", ["The antibiotic fed the bacteria", "The beneficial flora was killed, so competition was lost", "The flora changed its site", "The patient was sterile"], 1, "الـ antibiotic قتل الـ beneficial flora، فراحت الـ competition وصار overgrowth للـ pathogenic bacteria."], ["In immunocompromised individuals, normal flora can:", ["Disappear completely", "Overgrow and become pathogenic", "Turn into viruses", "Stop all infections"], 1, "لما الـ immunity ضعيفة، الـ normal flora تسوي overgrowth وتصير pathogenic."], ["A decrease in the richness and diversity of gut flora is linked to:", ["Lower inflammation", "Increased inflammation, obesity and type II diabetes", "Better immunity", "Sterile gut"], 1, "قلة الـ diversity تزيد الـ inflammation، ومرتبطة بـ obesity و type II diabetes."], ["According to the lecture, the normal flora of the scalp, groin and feet is:", ["The same as the intestine", "As skin", "Absent", "Only Candida"], 1, "بالصورة مكتوب حق scalp و groin and perineum و feet: as skin."]], "mor": [["Round bacteria arranged in a chain are called:", ["Staphylococci", "Streptococci", "Diplococci", "Tetrad"], 1, "الـ streptococci: cocci على شكل chain."], ["Round bacteria arranged in a cluster are called:", ["Streptococci", "Sarcina", "Staphylococci", "Diplobacilli"], 2, "الـ staphylococci: cocci متجمعة cluster."], ["Two rod-shaped bacteria joined together are:", ["Diplococci", "Diplobacilli", "Streptobacilli", "Pallisades"], 1, "الـ diplobacilli: 2 bacilli مع بعض."], ["Rods lying side by side are called:", ["Pallisades", "Streptobacilli", "Coccobacilli", "Sarcina"], 0, "الـ pallisades: bacilli واقفة صف جنب بعض."], ["A tetrad is an arrangement of:", ["2 cocci", "4 cocci", "8 cocci", "A chain of rods"], 1, "الـ tetrad = 4 cocci."], ["Which is a spiral arrangement?", ["Sarcina", "Coccobacilli", "Spirochetes", "Streptobacilli"], 2, "الـ spiral تشمل spirochetes و spirilla و vibrio."], ["In taxonomy, which level comes right above species?", ["Family", "Genus", "Order", "Class"], 1, "الترتيب: Phylum ثم Class ثم Order ثم Family ثم Genus ثم Species."], ["In the name Lactobacillus acidophilus, Lactobacillus is the:", ["Species", "Family", "Genus", "Phylum"], 2, "Lactobacillus هو الـ genus، والاسم كامل هو الـ species."], ["E. coli K-12 and E. coli O157:H7 are:", ["Different genera", "Different species", "Different strains of the same species", "Different phyla"], 2, "نفس الـ species بس strains مختلفة: واحد non-pathogenic والثاني toxin producing."], ["What does the E. coli example teach?", ["All strains of a species behave the same", "Genomic diversity drives pathogenicity and treatment, even within a single species", "Species is the lowest useful level", "Taxonomy is based on shape only"], 1, "حتى داخل نفس الـ species، الـ strains تختلف بالـ pathogenicity والعلاج."]], "env": [["From outside to inside, the cell envelope is:", ["Cell wall, capsule, membrane", "Capsule, cell wall, cytoplasmic membrane", "Membrane, cell wall, capsule", "Capsule, membrane, cell wall"], 1, "من برا: capsule، بعدين cell wall، بعدين cytoplasmic membrane."], ["The capsule is made of:", ["Peptidoglycan", "An organized polysaccharide layer", "Phospholipid bilayer", "Flagellin"], 1, "الـ capsule هو organized polysaccharide layer."], ["Which statement about the capsule is correct?", ["All bacteria have it", "Not all bacteria have it", "It is inside the cell wall", "It contains the DNA"], 1, "مو كل الـ bacteria عندها capsule."], ["A bacterium escapes phagocytosis better than another. It most likely has:", ["More ribosomes", "A capsule", "Sterols", "A nucleus"], 1, "الـ capsule يحمي الـ bacteria من الـ antibodies والـ phagocytosis."], ["The bacterial cytoplasmic membrane differs from the eukaryotic one because it:", ["Has no phospholipids", "Contains no sterols", "Is made of peptidoglycan", "Is not a barrier"], 1, "شبيه بالـ eukaryotes بس ما فيه sterols مثل cholesterol."], ["The function of the cytoplasmic membrane is to:", ["Give the cell its Gram stain", "Act as a permeability barrier", "Produce spores", "Move the cell"], 1, "هو permeability barrier يتحكم بنوع وكمية الـ molecules اللي تدخل وتطلع."], ["Peptidoglycan is made of:", ["NAG and NAM crosslinked with oligopeptides", "Phospholipids and sterols", "Flagellin and pilin", "DNA and histones"], 0, "الـ peptidoglycan: sugars (NAG و NAM) ومتصلة crosslinked بـ oligopeptides."], ["The enzyme that crosslinks the peptides is:", ["Collagenase", "Transpeptidase (Penicillin Binding Protein)", "Hyaluronidase", "Invasin"], 1, "الـ transpeptidase، واسمه الثاني Penicillin Binding Protein (PBP)."], ["Which bacteria lack a cell wall?", ["Bacillus", "Mycoplasmas", "Clostridium", "Streptococci"], 1, "الـ mycoplasmas هي الـ exception: ما عندها cell wall."], ["What determines Gram staining?", ["The capsule", "The thickness of the cell wall", "The number of plasmids", "The flagella"], 1, "سماكة الـ cell wall هي اللي تحدد الـ Gram staining."]], "grm": [["Gram positive bacteria stain:", ["Red", "Blue-violet (purple)", "Green", "They do not stain"], 1, "الـ Gram positive لونها blue-violet، والـ Gram negative لونها red."], ["A bacterium has a thin peptidoglycan layer and an outer membrane. It is:", ["Gram positive", "Gram negative", "Atypical", "A spore"], 1, "thin peptidoglycan + outer membrane = Gram negative."], ["Teichoic acids are linked to:", ["The outer membrane", "Peptidoglycan", "The capsule", "The plasmid"], 1, "الـ teichoic acids (TA) مربوطة covalently بالـ peptidoglycan."], ["Lipoteichoic acid (LTA) is linked to:", ["Peptidoglycan", "The cytoplasmic membrane", "The outer membrane", "LPS"], 1, "الـ LTA مربوط بالـ cytoplasmic membrane."], ["Teichoic and lipoteichoic acids are useful in the lab because they:", ["Are toxic", "Are surface antigens that distinguish bacterial serotypes", "Form spores", "Block Gram stain"], 1, "الاثنين surface antigens نفرق فيهم بين الـ serotypes."], ["The periplasmic space is found in:", ["Gram positive only", "Gram negative", "Both", "Neither"], 1, "الـ periplasmic space موجود بالـ Gram negative، و absent بالـ Gram positive."], ["A large protein such as lysozyme has difficulty reaching the peptidoglycan of a Gram negative cell because of:", ["The capsule", "The outer membrane", "Teichoic acid", "The periplasm"], 1, "الـ outer membrane يقلل الـ permeability للـ large molecules والـ hydrophobic molecules."], ["Small hydrophilic antimicrobials cross the outer membrane through:", ["Lipid A", "Porin channels", "Teichoic acid", "The capsule"], 1, "الـ porin channel يمرر الـ metabolites والـ small hydrophilic antimicrobials."], ["Which part of LPS is the endotoxin?", ["The polysaccharide portion", "Lipid A", "The porin", "Teichoic acid"], 1, "الـ lipid A هو الـ toxic portion، يعني الـ endotoxin."], ["The polysaccharide portion of LPS is used to:", ["Kill host cells", "Identify different strains and species", "Make spores", "Crosslink peptidoglycan"], 1, "الـ polysaccharide portion هو antigenic، فنستخدمه نميز الـ strains والـ species."], ["Which is absent in Gram positive bacteria?", ["Peptidoglycan", "Cytoplasmic membrane", "Lipopolysaccharide", "Teichoic acid"], 2, "الـ LPS موجود بس بالـ Gram negative."]], "cor": [["The nucleoid region of a bacterium is composed of:", ["Ribosomes", "DNA", "Plasmids only", "Nutrient granules"], 1, "الـ nucleoid هو المنطقة الداخلية اللي فيها الـ DNA."], ["The bacterial nucleoid has:", ["A nuclear membrane", "A nucleolus", "Histones", "None of these"], 3, "الـ nucleoid ماله nuclear membrane ولا nucleolus ولا mitotic spindle ولا histones."], ["The amorphous matrix of the cytoplasm contains:", ["Ribosomes, nutrient granules, metabolites and plasmids", "The nuclear membrane", "Mitochondria", "Histones"], 0, "الـ amorphous matrix فيه ribosomes و nutrient granules و metabolites و plasmids."], ["Plasmids are:", ["Single-stranded linear RNA", "Double-stranded, circular DNA molecules", "Part of the chromosome", "Proteins"], 1, "الـ plasmid هو DNA double-stranded و circular."], ["\"Extrachromosomal\" means the plasmid:", ["Is inside the chromosome", "Replicates independently of the bacterial chromosome", "Cannot replicate", "Is outside the cell"], 1, "يعني يسوي replication بروحه، مستقل عن الـ chromosome."], ["A bacterium suddenly becomes resistant to an antibiotic after contact with another bacterium. The most likely carrier of the gene is:", ["A ribosome", "A plasmid", "The capsule", "A spore"], 1, "الـ plasmids تشيل genes حق الـ antibiotic resistance."], ["Uptake and expression of foreign genetic material is:", ["Conjugation", "Transduction", "Transformation", "Sporulation"], 2, "الـ transformation: الـ bacteria تاخذ foreign DNA وتستخدمه."], ["Transfer of DNA via a plasmid from a donor cell to a recipient cell is:", ["Conjugation", "Transformation", "Transduction", "Fermentation"], 0, "الـ conjugation: plasmid ينتقل من donor لـ recipient."], ["Bacterial DNA moved from one bacterium to another by a virus is:", ["Transformation", "Transduction", "Conjugation", "Colonization"], 1, "الـ transduction: virus هو اللي ينقل الـ DNA."]], "apn": [["Which appendage is responsible for motility and chemotaxis?", ["Fimbriae", "Flagella", "Capsule", "Spore"], 1, "الـ flagella وظيفتها motility و chemotaxis."], ["Flagella are mainly composed of:", ["Pilin", "Flagellin", "Peptidoglycan", "LPS"], 1, "الـ flagella مكونة من flagellin. الـ pili والـ fimbriae من pilin."], ["Conjugation (DNA transfer) is a function of:", ["Flagella", "Pili", "Fimbriae", "Spores"], 1, "الـ pili: adhesion و conjugation و twitching motility."], ["Short, thin filaments used for adhesion to host surfaces are:", ["Flagella", "Pili", "Fimbriae", "Capsules"], 2, "الـ fimbriae: short و thin، ووظيفتها adhesion."], ["Which appendage is common in both Gram positive and Gram negative?", ["Flagella", "Pili", "Fimbriae", "None"], 0, "الـ flagella بالاثنين. الـ pili والـ fimbriae mostly negative."], ["The spread of resistance plasmids is the clinical relevance of:", ["Flagella", "Pili", "Fimbriae", "Spores"], 1, "الـ pili تنقل الـ DNA، فهي سبب انتشار الـ resistance plasmids."], ["H antigens are related to:", ["Flagella", "Pili", "Fimbriae", "LPS"], 0, "الـ H antigens من الـ clinical relevance مال الـ flagella."], ["A spore is:", ["The active (vegetative) state", "A dormant state that allows long-term survival", "A kind of toxin", "A type of appendage"], 1, "الـ spore هو dormant state يخلي الـ bacteria تعيش بالـ extreme conditions."], ["Spores allow survival in:", ["Heat, desiccation, radiation and chemicals", "Rich culture media only", "The presence of oxygen only", "Normal body temperature only"], 0, "الـ extreme conditions: heat و desiccation و radiation و chemicals."], ["Which bacteria are spore formers?", ["All Gram negative", "Some Gram positive such as Bacillus and Clostridium", "Mycoplasma", "E. coli"], 1, "بعض الـ Gram positive مثل Bacillus و Clostridium. الـ Gram negative ما يسوون spores."], ["Which statement is correct?", ["Spore production is the same as toxin production", "Spore production should not be confused with toxin production", "Gram negative bacteria produce spores", "Spores are the active state"], 1, "الدكتوره نبهت: لا تخلطين بين spore production و toxin production."]], "gro": [["The correct order of the growth phases is:", ["Log, lag, stationary, death", "Lag, log, stationary, death", "Lag, stationary, log, death", "Stationary, lag, log, death"], 1, "الترتيب: lag ثم log ثم stationary ثم death."], ["Another name for the log phase is:", ["Decline phase", "Exponential phase", "Stationary phase", "Lag phase"], 1, "الـ log phase اسمه الثاني exponential phase."], ["Another name for the death phase is:", ["Exponential phase", "Decline phase", "Lag phase", "Theoretical growth"], 1, "الـ death phase اسمه الثاني decline phase."], ["In which phase is the curve flat at its highest level?", ["Lag phase", "Log phase", "Stationary phase", "Death phase"], 2, "بالـ stationary phase الخط مستوي فوق."], ["In which phase does the number rise steeply?", ["Lag phase", "Log phase", "Stationary phase", "Death phase"], 1, "بالـ log phase العدد يزيد بسرعة."], ["The dashed line above the curve (theoretical growth) shows:", ["The death phase", "Growth continuing to rise instead of becoming stationary", "The lag phase", "The time axis"], 1, "الـ theoretical growth هو لو النمو كمل يصعد وما وقف عند الـ stationary phase."], ["The vertical axis of the growth curve is:", ["Time", "Log (numbers)", "Temperature", "pH"], 1, "الـ vertical axis هو Log (numbers)، والـ horizontal هو Time."]], "vir": [["Pathogenicity is:", ["The number of organisms in the body", "The ability of the microorganism to induce disease in the host", "The speed of bacterial growth", "The resistance to antibiotics"], 1, "الـ pathogenicity = قدرة الـ microorganism إنه يسبب disease بالـ host."], ["ID50 is the number of microorganisms needed to cause the disease in:", ["5% of the exposed population", "50% of the exposed population", "100% of the exposed population", "One person"], 1, "الـ ID50: العدد اللي يسبب disease عند 50% من اللي تعرضوا للـ pathogen."], ["Organism A needs 100 cells to cause disease and organism B needs 100,000. Which is more virulent?", ["A", "B", "They are equal", "It cannot be known"], 0, "كل ما قل العدد المطلوب (ID50 أقل)، الـ virulence أعلى. مثل Shigella 100 مقابل Salmonella 100,000."], ["ID50 depends on:", ["The pathogen only", "The host only", "The pathogen's virulence factors and the host's immune system", "The culture medium"], 2, "يعتمد على الـ virulence factors مال الـ pathogen وعلى الـ immune system مال الـ host."], ["The first step of the infectious process is:", ["Toxin production", "Adherence", "Entry into the host", "Invasiveness"], 2, "أول خطوة: entry into the host."], ["Which structure gives bacteria a better chance of surviving the primary defenses at entry?", ["Flagella", "An outer polysaccharide capsule", "Plasmid", "Spore"], 1, "الـ capsule، مثل Streptococcus pneumoniae و Neisseria meningitidis."], ["E. coli adheres to the surface of host cells using:", ["Flagella", "Pili", "Spores", "Endotoxin"], 1, "الـ E. coli تستخدم pili عشان adherence."], ["Collagenase and hyaluronidase help invasiveness by:", ["Forming a biofilm", "Degrading components of the extracellular matrix", "Changing surface antigens", "Producing spores"], 1, "هذي enzymes تكسر الـ extracellular matrix، فالـ bacteria توصل للـ host cell أسهل (trigger mechanism)."], ["\"Invasin\" is:", ["An enzyme that degrades collagen", "A membrane protein that makes the host cell take up the bacteria", "A toxin", "An antibody"], 1, "الـ invasin هو membrane protein يخلي الـ host cell تدخل الـ bacteria (zipper-like mechanism)."], ["Which toxin is secreted out of the cell?", ["Endotoxin", "Exotoxin", "Both", "Neither"], 1, "الـ exotoxin protein ينفرز برا الـ cell. الـ endotoxin يبقى جزء من الـ outer membrane."], ["A toxin is still active after heating to 100 °C. It is most likely:", ["An exotoxin", "An endotoxin", "An enzyme", "An antibody"], 1, "الـ endotoxin هو heat stable (250 °C). الـ exotoxin هو heat labile (60–80 °C)."], ["Endotoxin is produced by:", ["Gram positive only", "Gram negative", "Both", "Fungi"], 1, "الـ endotoxin من الـ Gm− لأنه الـ lipid portion مال الـ LPS."], ["Which toxin is more toxic?", ["Exotoxin (highly toxic)", "Endotoxin (highly toxic)", "They are equal", "Neither is toxic"], 0, "الـ exotoxin هو highly toxic، والـ endotoxin هو moderately toxic."], ["A biofilm protects bacteria because it:", ["Makes them motile", "Prevents phagocytosis and complement activation", "Kills host cells", "Makes spores"], 1, "الـ biofilm يعتبر immune shield: يمنع phagocytosis و complement activation."], ["In host-mediated pathogenesis, tissue damage is caused mainly by:", ["Bacterial toxins", "The host's immune response", "Spores", "Plasmids"], 1, "الضرر أغلبه من الـ immune response مال الـ host نفسه، مو من الـ bacteria."], ["Antigenic variation helps a pathogen to:", ["Grow faster", "Evade host immunity that recognizes its surface antigens", "Form a capsule", "Produce more toxin"], 1, "الـ pathogen يغير الـ surface antigens عشان الـ immunity ما تعرفه."]], "eng": [["In aerobic respiration the terminal electron acceptor is:", ["Nitrate", "O<sub>2</sub>", "An organic compound", "Sulfate"], 1, "بالـ aerobic الـ O<sub>2</sub> هو الـ terminal electron acceptor مال الـ ETC."], ["A bacterium uses nitrate as the terminal electron acceptor of the ETC. This is:", ["Aerobic respiration", "Anaerobic respiration", "Fermentation", "Glycolysis only"], 1, "الـ anaerobic يستخدم inorganic compounds مثل nitrate أو sulfate."], ["In fermentation the terminal electron acceptors are:", ["Inorganic compounds", "Organic compounds", "O<sub>2</sub>", "Water"], 1, "بالـ fermentation الـ organic compounds هي الـ terminal electron acceptor، عن طريق glycolysis."], ["Fermentation is used by bacteria that:", ["Have extra ETC", "Lack an ETC, or when a suitable electron acceptor is unavailable", "Need oxygen", "Form spores"], 1, "تستخدمه الـ bacteria اللي ما عندها ETC، أو لما ماكو electron acceptor مناسب."], ["Which produces the least energy?", ["Aerobic respiration", "Anaerobic respiration", "Fermentation", "They are equal"], 2, "الـ energy من الـ fermentation أقل من الـ aerobic والـ anaerobic respiration."], ["Obligate anaerobes use anaerobic respiration as:", ["An alternative mechanism", "Their main mechanism", "A mechanism only with O<sub>2</sub>", "A way to make spores"], 1, "عند الـ obligate anaerobes هو الـ main mechanism."], ["Facultative organisms use anaerobic respiration as:", ["Their only mechanism", "An alternative to aerobic respiration", "A form of fermentation", "A toxin pathway"], 1, "الـ facultative organisms يستخدمونه بديل عن الـ aerobic respiration."], ["Fermentation can happen:", ["Only with O<sub>2</sub>", "Only without O<sub>2</sub>", "In the presence or absence of O<sub>2</sub>", "Only in spores"], 2, "الـ fermentation يصير بوجود O<sub>2</sub> أو من غيره."]], "idn": [["The first step in the preliminary identification of a bacterial organism is almost always:", ["PCR", "Gram staining", "Serology", "Acid-fast stain"], 1, "الـ Gram staining دايم تقريباً أول خطوة."], ["Gram positive cells stay blue-violet because:", ["They have an outer membrane", "Their thick peptidoglycan retains crystal violet", "They have no cell wall", "They take the red stain"], 1, "الـ thick peptidoglycan يمسك الـ crystal violet."], ["Gram negative cells lose crystal violet when:", ["Water is added", "Ethanol is added", "They are heated", "Antibody is added"], 1, "الـ peptidoglycan عندهم thin، فالـ crystal violet يطلع مع الـ ethanol."], ["Which statement about Gram staining is correct?", ["It classifies all bacteria", "Not all bacteria can be definitively classified by it", "It is a molecular method", "It needs antibodies"], 1, "مو كل الـ bacteria تتصنف بالـ Gram stain."], ["Why do mycobacteria not take the Gram stain?", ["They have no DNA", "The amounts of lipids in their cell walls", "They are viruses", "They are too small"], 1, "بسبب كمية الـ lipids بالـ cell wall مالهم."], ["In the acid-fast stain, mycobacteria appear:", ["Blue", "Red", "Purple", "Green"], 1, "الـ mycobacteria لونها red، وكل شي ثاني blue."], ["Mycobacteria are called acid-resistant rods because they:", ["Grow in acid", "Cannot be destained with HCl-alcohol", "Produce acid", "Stain blue"], 1, "لأنهم ما يروح لونهم مع الـ HCl-alcohol."], ["In fluorescence microscopy, what lights up?", ["All bacteria", "Only the specific bacteria that the tagged antibody sticks to", "The background", "Nothing"], 1, "بس الـ bacteria اللي لزق فيها الـ antibody المعلم بالـ fluorescent dye."], ["Which method is the \"gold standard\" basic diagnostic method?", ["Microbial culture", "Fluorescence microscopy", "Serology", "Acid-fast stain"], 0, "الـ microbial cultures هي الـ gold standard."], ["Nutrient agar is:", ["A liquid medium", "A gelatinous medium containing 1.5–2% agarose", "A stain", "An antibody"], 1, "الـ nutrient broth هو liquid، والـ nutrient agar هو gelatinous وفيه 1.5–2% agarose."], ["A bacterium grows very slowly and is very difficult to culture. The best choice is:", ["Culturing for longer", "Molecular methods (e.g. PCR)", "Gram stain only", "Nutrient broth"], 1, "الـ molecular methods تنفع حق الـ bacteria اللي ما تنزرع أو صعبة أو بطيئة."], ["Molecular methods identify the pathogen by recognizing its:", ["Shape", "Pathogen-specific DNA nucleotide sequences", "Colour", "Antibodies"], 1, "الهدف: نتعرف مباشرة على الـ DNA sequences الخاصة بالـ pathogen."], ["Direct detection of bacterial antigens uses:", ["Known antibodies to find the antigens", "The patient's antibodies", "Crystal violet", "Culture media"], 0, "نستخدم known antibodies عشان نصيد الـ antigens، وهذا يعطي rapid diagnosis."], ["A patient is tested by serology 2 days after infection and the result is negative. The most likely reason is:", ["The test is always wrong", "The window period: it takes 1–2 weeks to produce enough antibodies", "The bacteria have no antigens", "Serology measures DNA"], 1, "هذي الـ window period: الجسم يحتاج 1–2 weeks عشان يسوي antibodies كافية."]]};
+const qv=document.createElement('div');qv.id='qv';qv.hidden=true;qv.innerHTML='<div class="qh"><button class="qx" aria-label="Back">←</button><span id="qn"></span></div><div class="qs" id="qb"></div>';document.body.appendChild(qv);
+qv.querySelector('.qx').onclick=()=>{qv.hidden=true;document.body.style.overflow=''};
+$('#qb').addEventListener('click',e=>{const o=e.target.closest('.op');if(!o)return;const q=o.closest('.q'),a=+q.dataset.a;q.querySelectorAll('.op').forEach(x=>{x.classList.toggle('ok',+x.dataset.j===a);x.classList.toggle('no',x===o&&+x.dataset.j!==a)});q.querySelector('.ex').hidden=false});
+Object.keys(QS).forEach(id=>{const sec=document.getElementById(id),b=document.createElement('button');b.className='qb';b.textContent='Questions';
+  b.onclick=()=>{qv.className=sec.className;$('#qn').textContent=sec.querySelector('h2').textContent;
+    $('#qb').innerHTML=QS[id].map((q,i)=>`<div class="q" data-a="${q[2]}"><p class="qt"><b>${i+1}</b>${q[0]}</p><div class="ops">${q[1].map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><p class="ex" hidden>${enw(q[3])}</p></div>`).join('');
+    qv.hidden=false;qv.scrollTop=0;document.body.style.overflow='hidden'};sec.appendChild(b)});
+
+let last=performance.now();
+const W=[['#coS',drawCo],['#tyS',drawTy],['#pnS',drawPn],['#wrS',drawWr],['#pgS',drawPg],['#grS',drawGr],['#hgS',drawHg],['#apS',drawAp],['#spS',drawSp],['#gwS',drawGw],['#vsS',drawVs],['#txS',drawTx],['#vfS',drawVf],['#egS',drawEg],['#miS',drawMi],['#imS',drawIm]],tw=W.map(()=>0),pz=W.map(()=>false),vis=W.map(()=>true);
+W.forEach((w,i)=>{const e=$(w[0]);e.style.cursor='pointer';e.addEventListener('click',()=>{pz[i]=!pz[i];e.classList.toggle('pz',pz[i])});
+  if('IntersectionObserver' in window)new IntersectionObserver(r=>vis[i]=r[0].isIntersecting,{rootMargin:'100px'}).observe(e)});
+function frame(dt=0){W.forEach((w,i)=>{if(!vis[i]&&dt)return;if(!pz[i])tw[i]+=dt;T=tw[i];w[1]()})}
+function loop(t){const dt=Math.max(0,Math.min(60,t-last))/1000;last=t;frame(dt);requestAnimationFrame(loop)}
+$$('.btns button').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.card').querySelector('svg[id]');if(s){const i=W.findIndex(w=>w[0]==='#'+s.id);if(i>=0){tw[i]=0;if(reduce||pz[i])setTimeout(()=>{T=tw[i];W[i][1]()},0)}}}));
+if(reduce){tw.fill(3);frame()}else{frame();requestAnimationFrame(loop)}
+})();
+
+</script>
+</body>
+</html>

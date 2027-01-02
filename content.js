@@ -95,7 +95,7 @@ window.SITE = [
 /* Microbiology (كود المقرر على السلايدات: 108، الدكتوره Dr. Omamah Alfarisi): ما عندنا جدول المقرر، فالترتيب (no) مستنتج من تاريخ كل ملف وتسلسل المواضيع، ويتعدل إذا وصل الجدول أو محاضرات جديدة.
    24 Mar 2026 Intro -> 30 Mar Gram+ ثم Gram- -> 6 Apr Anaerobic/Atypical -> 20 Apr Viruses I -> 27 Apr Viruses II -> 4 May Fungi -> 11 May Protozoa & Helminths */
 { id:'microbiology', name:'Microbiology', items:[
-  {id:'micro-intro-microbiology', t:'Introduction to Microbiology', dir:'lectures/micro-intro-microbiology', n:32, h:900, no:1},
+  {id:'micro-intro-microbiology', t:'Introduction to Microbiology', dir:'lectures/micro-intro-microbiology', n:32, h:900, no:1, org:'organized/micro-intro-microbiology/'},
   {id:'micro-gram-positive', t:'Gram Positive Bacteria', dir:'lectures/micro-gram-positive', n:19, h:900, no:2},
   {id:'micro-gram-negative', t:'Gram Negative Bacteria', dir:'lectures/micro-gram-negative', n:18, h:900, no:3},
   {id:'micro-anaerobic-atypical', t:'Anaerobic Bacteria & Atypical Bacteria', dir:'lectures/micro-anaerobic-atypical', n:27, h:900, no:4},
