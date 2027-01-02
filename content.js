@@ -59,9 +59,17 @@ window.SITE = [
 ] },
 /* FF2 = Formulation Fundamentals II (1130-107). عندنا جدول 2021-2022: 26 محاضرة بالترتيب:
    intro 1 -> Emulsions 3 -> Suspensions 3 -> Sterile products 2 -> Suppositories 3 -> Semisolids 2 -> (Midterm) -> Powders 2 -> Granules 2 -> Tablets 4 -> Capsules 4.
-   Colloids مو موجودة بجدول 2022، لكن ملفها تاريخه Feb 2023 (بداية الفصل) وموضوعها Disperse systems، فالاستنتاج إنها بأول المادة قبل Emulsions. الترتيب (no) مؤقت ويتعدل مع كل محاضرة جديدة. */
+   Colloids مو موجودة بجدول 2022، لكن ملفها تاريخه Feb 2023 (بداية الفصل) وموضوعها Disperse systems، فالاستنتاج إنها بأول المادة قبل Emulsions. الترتيب (no) مؤقت ويتعدل مع كل محاضرة جديدة.
+   أرقام no فيها فراغات مقصودة لمكان الناقص حسب الجدول: 3-5 Emulsions، 8-9 Sterile products، 15-18 Powders/Granules، 22+ Capsules. الملفات تواريخها 2023 (Colloids 4-8 Feb، Suspensions 7-19 Feb). */
 { id:'ff2', name:'FF2', items:[
-  {id:'ff2-colloids-1', t:'Disperse Systems: Colloids (Part 1)', dir:'lectures/ff2-colloids-1', n:37, h:1200, no:1}
+  {id:'ff2-colloids-1', t:'Disperse Systems: Colloids (Part 1)', dir:'lectures/ff2-colloids-1', n:37, h:1200, no:1},
+  {id:'ff2-colloids-2', t:'Disperse Systems: Colloids (Part 2)', dir:'lectures/ff2-colloids-2', n:16, h:1200, no:2},
+  {id:'ff2-suspensions-1', t:'Pharmaceutical Suspensions (Part 1)', dir:'lectures/ff2-suspensions-1', n:23, h:1200, no:6},
+  {id:'ff2-suspensions-2', t:'Pharmaceutical Suspensions (Part 2)', dir:'lectures/ff2-suspensions-2', n:28, h:1200, no:7},
+  {id:'ff2-suppositories', t:'Suppository Dosage Form', dir:'lectures/ff2-suppositories', n:46, h:1200, no:11},
+  {id:'ff2-topical', t:'Topical Dosage Forms', dir:'lectures/ff2-topical', n:52, h:1200, no:14},
+  {id:'ff2-tablets-1', t:'Tablets: Manufacture & Quality Control (Part I)', dir:'lectures/ff2-tablets-1', n:23, h:1200, no:20},
+  {id:'ff2-tablets-qc', t:'Types and Quality Control of Tablets', dir:'lectures/ff2-tablets-qc', n:30, h:1200, no:21}
 ] },
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },
 /* Microbiology (كود المقرر على السلايدات: 108، الدكتوره Dr. Omamah Alfarisi): ما عندنا جدول المقرر، فالترتيب (no) مستنتج من تاريخ كل ملف وتسلسل المواضيع، ويتعدل إذا وصل الجدول أو محاضرات جديدة.
