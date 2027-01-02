@@ -332,8 +332,7 @@ function setVB(t){const from=vb.slice(),t0=performance.now();vbA=t0;(function st
 function mark(n){const r=REG[regK],W=r[1],H=r[2];$$('#regL button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
   if(!n){$('#rT').innerHTML=$('#rH').innerHTML=$('#rO').innerHTML='';$('#rD').setAttribute('opacity',0);setVB([0,0,W,H]);return}
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,e='';r[3][n].forEach(c=>{const cx=W*c[0]/100,cy=H*c[1]/100,rx=W*c[2]/100,ry=H*c[3]/100;e+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${c[4]} ${cx} ${cy})"/>`;const m=Math.max(rx,ry);x0=Math.min(x0,cx-m);x1=Math.max(x1,cx+m);y0=Math.min(y0,cy-m);y1=Math.max(y1,cy+m)});
-  $('#rT').innerHTML=e;$('#rH').innerHTML=e;$('#rO').innerHTML=e;$('#rD').setAttribute('opacity',.58);
-  let w=Math.min(W,Math.max((x1-x0)*2.2,(y1-y0)*2.2*W/H,W*.42)),h=w*H/W,vx=(x0+x1)/2-w/2,vy=(y0+y1)/2-h/2;vx=Math.max(0,Math.min(W-w,vx));vy=Math.max(0,Math.min(H-h,vy));setVB([vx,vy,w,h])}
+  $('#rT').innerHTML=e;$('#rH').innerHTML=e;$('#rO').innerHTML=e;$('#rD').setAttribute('opacity',.58);}
 function setReg(k){regK=k;const r=REG[k],W=r[1],H=r[2];vbA=null;vb=[0,0,W,H];
   $('#regW').innerHTML=`<svg id="regV" viewBox="0 0 ${W} ${H}" role="img" aria-label="${r[0]}"><defs><mask id="rM" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g id="rH" fill="#000"></g></mask></defs><image href="img/${k}.webp" width="${W}" height="${H}"/><g id="rT" style="mix-blend-mode:color;fill:var(--s)" opacity=".85"></g><rect id="rD" width="${W}" height="${H}" fill="#0b1324" opacity="0" mask="url(#rM)"/><g id="rO" fill="none" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"></g></svg>`;
   $('#regL').innerHTML=Object.keys(r[3]).map(x=>`<button class="ck" aria-pressed="false">${x}</button>`).join('');$$('#regL button').forEach(b=>b.onclick=()=>mark(b.getAttribute('aria-pressed')==='true'?null:b.textContent))}
