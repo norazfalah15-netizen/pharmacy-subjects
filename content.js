@@ -57,10 +57,11 @@ window.SITE = [
   {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38, org:'organized/mechanics-of-breathing/'},
   {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1, org:'organized/anatomical-planes/'}
 ] },
-/* FF2 = Formulation Fundamentals II (1130-107). عندنا جدول 2021-2022: 26 محاضرة بالترتيب:
-   intro 1 -> Emulsions 3 -> Suspensions 3 -> Sterile products 2 -> Suppositories 3 -> Semisolids 2 -> (Midterm) -> Powders 2 -> Granules 2 -> Tablets 4 -> Capsules 4.
-   Colloids مو موجودة بجدول 2022، لكن ملفها تاريخه Feb 2023 (بداية الفصل) وموضوعها Disperse systems، فالاستنتاج إنها بأول المادة قبل Emulsions. الترتيب (no) مؤقت ويتعدل مع كل محاضرة جديدة.
-   أرقام no فيها فراغات مقصودة لمكان الناقص حسب الجدول: 3-5 Emulsions، 8-9 Sterile products، 15-18 Powders/Granules، 22+ Capsules. الملفات تواريخها 2023 (Colloids 4-8 Feb، Suspensions 7-19 Feb). */
+/* FF2 = Formulation Fundamentals II (1130-107). الجدول الأحدث عندنا 2022-2023: 26 محاضرة بالترتيب:
+   intro 1 -> Colloids 2 -> Suspensions 3 -> Suppositories 3 -> Semisolid 3 -> Powders 2 -> Granules 2 -> Tablets 4 -> Capsules 4 -> Sterile products 2.
+   (جدول 2021-2022 كان فيه Emulsions بدل Colloids و Sterile بعد Suspensions؛ انشالت Emulsions.)
+   أرقام no فيها فراغات مقصودة لمكان الناقص: 0 intro، 18-19 Granules، 24-27 Capsules، 28-29 Sterile. الترتيب يتعدل مع كل محاضرة جديدة.
+   Powders (Maitham Bahman, ملفات May 2022): Micromeritics 6 May -> Powders I 8 May -> Powders II 12 May؛ Micromeritics مو مذكورة بالجدول كمحاضرة (بس كلاب) والاستنتاج إنها أول جزء Powders. */
 { id:'ff2', name:'FF2', items:[
   {id:'ff2-colloids-1', t:'Disperse Systems: Colloids (Part 1)', dir:'lectures/ff2-colloids-1', n:37, h:1200, no:1},
   {id:'ff2-colloids-2', t:'Disperse Systems: Colloids (Part 2)', dir:'lectures/ff2-colloids-2', n:16, h:1200, no:2},
@@ -68,6 +69,9 @@ window.SITE = [
   {id:'ff2-suspensions-2', t:'Pharmaceutical Suspensions (Part 2)', dir:'lectures/ff2-suspensions-2', n:28, h:1200, no:7},
   {id:'ff2-suppositories', t:'Suppository Dosage Form', dir:'lectures/ff2-suppositories', n:46, h:1200, no:11},
   {id:'ff2-topical', t:'Topical Dosage Forms', dir:'lectures/ff2-topical', n:52, h:1200, no:14},
+  {id:'ff2-micromeritics', t:'Micromeritics', dir:'lectures/ff2-micromeritics', n:76, h:900, no:15},
+  {id:'ff2-powders-1', t:'Powders I', dir:'lectures/ff2-powders-1', n:61, h:900, no:16},
+  {id:'ff2-powders-2', t:'Powders II', dir:'lectures/ff2-powders-2', n:56, h:900, no:17},
   {id:'ff2-tablets-1', t:'Tablets: Manufacture & Quality Control (Part I)', dir:'lectures/ff2-tablets-1', n:23, h:1200, no:20},
   {id:'ff2-tablets-qc', t:'Types and Quality Control of Tablets', dir:'lectures/ff2-tablets-qc', n:30, h:1200, no:21}
 ] },
