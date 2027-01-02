@@ -89,6 +89,7 @@ svg{direction:ltr}.btns{direction:ltr}
 @keyframes mk{from{transform:scale(.75)}to{transform:scale(1.25)}}
 .ck{font:600 14px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:5px 10px;cursor:pointer}
 .ck[aria-pressed="true"]{background:var(--s);color:#fff}
+.stage{position:relative}.pz{outline:3px dashed var(--s);outline-offset:4px;border-radius:12px}
 .leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 </style>
@@ -147,6 +148,7 @@ svg{direction:ltr}.btns{direction:ltr}
   <div class="card" style="display:grid;gap:10px">
     <p class="hd">Layers from the surface inward</p>
     <div class="stage"><svg id="lay" viewBox="0 0 320 250" role="img" aria-label="Layers of the body from skin to bone"></svg></div>
+    <p class="mute" style="text-align:center">اضغطي على أي طبقة عشان توقف عليها، واضغطيها مرة ثانية عشان تكمل.</p>
     <div class="bigt" id="layT">Skin</div>
     <div class="def" id="layD"></div>
   </div>
@@ -352,7 +354,9 @@ function layers(svg,labels){let h='<rect x="40" y="20" width="200" height="24" f
   labels.forEach(l=>h+=`<text x="250" y="${l[1]}" font-size="11" font-weight="600">${l[0]}</text>`);svg.innerHTML=h}
 const LY=[[20,24],[44,50],[94,12],[106,104]];
 layers($('#lay'),[['Skin',36],['Superficial',66],['fascia',79],['Deep fascia',104],['Muscle',140],['Bone',174]]);
-function drawLay(){const i=reduce?0:Math.floor(T/2.4)%4,b=LY[i];const hl=$('#lay .hl');hl.setAttribute('y',b[0]-2);hl.setAttribute('height',b[1]+4);$('#lay .pr').setAttribute('cy',b[0]+b[1]/2);
+let laySel=null;
+$('#lay').style.cursor='pointer';$('#lay').onclick=e=>{const b=$('#lay').getBoundingClientRect(),y=(e.clientY-b.top)/b.height*250;let k=LY.findIndex(q=>y>=q[0]&&y<q[0]+q[1]);if(k<0)k=y<20?0:3;laySel=laySel===k?null:k;if(reduce)frame()};
+function drawLay(){const i=laySel!==null?laySel:reduce?0:Math.floor(T/2.4)%4,b=LY[i];const hl=$('#lay .hl');hl.setAttribute('y',b[0]-2);hl.setAttribute('height',b[1]+4);$('#lay .pr').setAttribute('cy',b[0]+b[1]/2);
   if($('#layT').textContent!==LAY[i][0]){$('#layT').textContent=LAY[i][0];$('#layD').textContent=LAY[i][1]}}
 
 /* planes */
@@ -462,9 +466,11 @@ function drawEp(){const t=T;let s='',top=150;
   $('#epiS').innerHTML=s+'<rect x="20" y="150" width="260" height="5" fill="#b79bd1"/><rect x="20" y="155" width="260" height="12" fill="#e8eef5"/>'}
 
 let last=performance.now();
-function frame(){drawLay();drawPln();drawSec();drawPos();drawMov();drawEp()}
-function loop(t){T+=Math.max(0,Math.min(60,t-last))/1000;last=t;frame();requestAnimationFrame(loop)}
-if(reduce){T=1;frame();$$('.btns button').forEach(b=>b.addEventListener('click',()=>setTimeout(frame,0)))}else requestAnimationFrame(loop);
+const W=[['#plnS',drawPln],['#secS',drawSec],['#posS',drawPos],['#movS',drawMov],['#epiS',drawEp]],tw=W.map(()=>0),pz=W.map(()=>false);let tl=0;
+W.forEach((w,i)=>{const e=$(w[0]);e.style.cursor='pointer';e.addEventListener('click',()=>{pz[i]=!pz[i];e.style.opacity=pz[i]?.999:1;e.classList.toggle('pz',pz[i])})});
+function frame(dt=0){tl+=dt;T=tl;drawLay();W.forEach((w,i)=>{if(!pz[i])tw[i]+=dt;T=tw[i];w[1]()})}
+function loop(t){const dt=Math.max(0,Math.min(60,t-last))/1000;last=t;frame(dt);requestAnimationFrame(loop)}
+if(reduce){tl=1;tw.fill(1);frame();$$('.btns button').forEach(b=>b.addEventListener('click',()=>setTimeout(frame,0)))}else requestAnimationFrame(loop);
 })();
 
 </script>
