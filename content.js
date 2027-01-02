@@ -75,20 +75,22 @@ window.SITE = [
   {id:'ff2-tablets-1', t:'Tablets: Manufacture & Quality Control (Part I)', dir:'lectures/ff2-tablets-1', n:23, h:1200, no:20},
   {id:'ff2-tablets-qc', t:'Types and Quality Control of Tablets', dir:'lectures/ff2-tablets-qc', n:30, h:1200, no:21}
 ] },
-/* Pharmaceutical Chemistry = Pharmaceutical Chemistry Fundamentals (1120-105), 4 credit (3+1)، المنسق Prof. Oludotun Phillips، الدكاتره: Nada Al-Hasawi, Samaa Al-Rushaid, Ahmed Hemdan.
-   ما عندنا جدول محاضرات، فالترتيب (no) مستنتج من التواريخ ومن وصف المقرر بمحاضرة المقدمة:
-   functional groups -> physicochemical properties (acidity, partitioning, solubility) -> drug-receptor -> prodrugs/metabolism/stereochemistry -> pharmaceutical analysis.
-   ملفات Study Guide (Solution) من Dr. Alrushaid بتواريخها: 23 Feb، 2 Mar، 4 Mar، 9 Mar، 11 Mar 2026. Quiz 1: 5 Mar، Midterm: 26 Mar، Quiz 2: 2 Apr، Lab final: 14 May 2026.
-   المقرر يمشي بنظام study guide لكل جلسة (10 جلسات حسب توزيع الدرجات 10x0.5)، عندنا 5 منها. */
+/* Pharmaceutical Chemistry = Pharmaceutical Chemistry Fundamentals (1120-105), 4 credit (3+1)، المنسق Prof. Oludotun Phillips.
+   الترتيب (no) حسب جدول 2025-2026 (المعدل 13 April 2026)، 10 Sessions:
+   Intro (2 Feb) -> S1 Enzymes involved in drug metabolism (Al-Hasawi) -> S2 Physicochemical properties & drug receptor interactions + stereochemistry (Al-Hasawi)
+   -> S3 Functional groups: hydrocarbons/alkyl halides 23 Feb، alcohols/phenols/ethers/thioethers 2 Mar، amines/nitro 4 Mar، aldehydes/ketones/carboxylic acids 9 Mar (Al-Rushaid)
+   -> S4 Partition coefficient, solubility, stability 11+16 Mar (Al-Rushaid) -> S5 Carboxylic acid derivatives, amino acids & peptides (Phillips) -> S6 Heterocycles (Phillips)
+   -> S7 Drug latentiation and prodrugs (Phillips) -> S8 Separation techniques -> S9 Chromatographic techniques -> S10 Instrumental Analysis UV/Vis-IR (Hemdan).
+   عندنا: intro + S1 + S2 (slides) و S3 + S4 (study guide solutions). الناقص: S5 إلى S10 (أرقام no من 9 وفوق محجوزة لهم). Midterm 9 Apr، Lab final 14 May 2026. */
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[
   {id:'chem-intro', t:'Introduction', dir:'lectures/chem-intro', n:19, h:1066, no:1},
-  {id:'chem-sg-hydrocarbons', t:'Hydrocarbons & Alkyl Halides (Study Guide)', dir:'lectures/chem-sg-hydrocarbons', n:12, h:2071, no:2},
-  {id:'chem-sg-phenols-alcohols', t:'Phenols, Alcohols, Thiols, Thioethers (Study Guide)', dir:'lectures/chem-sg-phenols-alcohols', n:18, h:2071, no:3},
-  {id:'chem-sg-nitrogen', t:'Nitrogen Containing Functional Groups (Study Guide)', dir:'lectures/chem-sg-nitrogen', n:10, h:2071, no:4},
-  {id:'chem-sg-carbonyl', t:'Carbonyl Containing Functional Groups (Study Guide)', dir:'lectures/chem-sg-carbonyl', n:16, h:2071, no:5},
-  {id:'chem-sg-partition-coefficient', t:'Partition Coefficient & Predicting Water Solubility (Study Guide)', dir:'lectures/chem-sg-partition-coefficient', n:16, h:2071, no:6},
-  {id:'chem-physicochemical', t:'Physicochemical Properties of Drugs in Relation to Biological Effects', dir:'lectures/chem-physicochemical', n:92, h:1200, no:7},
-  {id:'chem-enzymes-metabolism', t:'Enzymes Involved in Drug Metabolism', dir:'lectures/chem-enzymes-metabolism', n:50, h:900, no:8}
+  {id:'chem-sg-hydrocarbons', t:'Hydrocarbons & Alkyl Halides (Study Guide)', dir:'lectures/chem-sg-hydrocarbons', n:12, h:2071, no:4},
+  {id:'chem-sg-phenols-alcohols', t:'Phenols, Alcohols, Thiols, Thioethers (Study Guide)', dir:'lectures/chem-sg-phenols-alcohols', n:18, h:2071, no:5},
+  {id:'chem-sg-nitrogen', t:'Nitrogen Containing Functional Groups (Study Guide)', dir:'lectures/chem-sg-nitrogen', n:10, h:2071, no:6},
+  {id:'chem-sg-carbonyl', t:'Carbonyl Containing Functional Groups (Study Guide)', dir:'lectures/chem-sg-carbonyl', n:16, h:2071, no:7},
+  {id:'chem-sg-partition-coefficient', t:'Partition Coefficient & Predicting Water Solubility (Study Guide)', dir:'lectures/chem-sg-partition-coefficient', n:16, h:2071, no:8},
+  {id:'chem-physicochemical', t:'Physicochemical Properties of Drugs in Relation to Biological Effects', dir:'lectures/chem-physicochemical', n:92, h:1200, no:3},
+  {id:'chem-enzymes-metabolism', t:'Enzymes Involved in Drug Metabolism', dir:'lectures/chem-enzymes-metabolism', n:50, h:900, no:2}
 ] },
 /* Microbiology (كود المقرر على السلايدات: 108، الدكتوره Dr. Omamah Alfarisi): ما عندنا جدول المقرر، فالترتيب (no) مستنتج من تاريخ كل ملف وتسلسل المواضيع، ويتعدل إذا وصل الجدول أو محاضرات جديدة.
    24 Mar 2026 Intro -> 30 Mar Gram+ ثم Gram- -> 6 Apr Anaerobic/Atypical -> 20 Apr Viruses I -> 27 Apr Viruses II -> 4 May Fungi -> 11 May Protozoa & Helminths */
