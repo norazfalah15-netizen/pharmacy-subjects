@@ -57,7 +57,11 @@ window.SITE = [
   {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38, org:'organized/mechanics-of-breathing/'},
   {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1, org:'organized/anatomical-planes/'}
 ] },
-{ id:'ff2', name:'FF2', items:[] },
+/* FF2: ما عندنا جدول المقرر للحين، فالترتيب (no) استنتاج مؤقت ويتعدل كل ما وصلت محاضرة جديدة أو الجدول.
+   المعروف: Viruses I (Dr Omamah Alfarisi, April 2026) -> واضح إن بعدها Viruses II. */
+{ id:'ff2', name:'FF2', items:[
+  {id:'ff2-viruses-1', t:'Viruses I', dir:'lectures/ff2-viruses-1', n:30, h:900, no:1}
+] },
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },
 { id:'microbiology', name:'Microbiology', items:[] }
 ];
