@@ -57,10 +57,17 @@ window.SITE = [
   {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38, org:'organized/mechanics-of-breathing/'},
   {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1, org:'organized/anatomical-planes/'}
 ] },
-/* FF2: ما عندنا جدول المقرر للحين، فالترتيب (no) استنتاج مؤقت ويتعدل كل ما وصلت محاضرة جديدة أو الجدول.
-   المعروف: Viruses I (Dr Omamah Alfarisi, April 2026) -> واضح إن بعدها Viruses II. */
+/* FF2 (كود المقرر على السلايدات: 108، الدكتوره Dr. Omamah Alfarisi): ما عندنا جدول المقرر، فالترتيب (no) مستنتج من تاريخ كل ملف وتسلسل المواضيع، ويتعدل إذا وصل الجدول أو محاضرات جديدة.
+   24 Mar 2026 Intro -> 30 Mar Gram+ ثم Gram- -> 6 Apr Anaerobic/Atypical -> 20 Apr Viruses I -> 27 Apr Viruses II -> 4 May Fungi -> 11 May Protozoa & Helminths */
 { id:'ff2', name:'FF2', items:[
-  {id:'ff2-viruses-1', t:'Viruses I', dir:'lectures/ff2-viruses-1', n:30, h:900, no:1}
+  {id:'ff2-intro-microbiology', t:'Introduction to Microbiology', dir:'lectures/ff2-intro-microbiology', n:32, h:900, no:1},
+  {id:'ff2-gram-positive', t:'Gram Positive Bacteria', dir:'lectures/ff2-gram-positive', n:19, h:900, no:2},
+  {id:'ff2-gram-negative', t:'Gram Negative Bacteria', dir:'lectures/ff2-gram-negative', n:18, h:900, no:3},
+  {id:'ff2-anaerobic-atypical', t:'Anaerobic Bacteria & Atypical Bacteria', dir:'lectures/ff2-anaerobic-atypical', n:27, h:900, no:4},
+  {id:'ff2-viruses-1', t:'Viruses I', dir:'lectures/ff2-viruses-1', n:30, h:900, no:5},
+  {id:'ff2-viruses-2', t:'Viruses II', dir:'lectures/ff2-viruses-2', n:27, h:900, no:6},
+  {id:'ff2-fungi', t:'Fungi', dir:'lectures/ff2-fungi', n:22, h:900, no:7},
+  {id:'ff2-protozoa-helminths', t:'Clinical Parasitology: Protozoa & Helminths', dir:'lectures/ff2-protozoa-helminths', n:30, h:900, no:8}
 ] },
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },
 { id:'microbiology', name:'Microbiology', items:[] }
