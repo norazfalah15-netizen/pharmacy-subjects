@@ -64,6 +64,14 @@ header h1{font:800 30px/1.25 var(--disp);direction:ltr;padding:0 44px;text-wrap:
 .map .bx{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
 .map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 20px/1.25 var(--disp);color:var(--s)}
 .map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.tree{direction:ltr;display:grid;gap:8px}
+.tree .root{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 17px/1.4 var(--body);text-align:center}
+.tree .grp{font:800 18px/1.3 var(--disp);margin-top:6px}
+.tree .br{display:grid;gap:7px;border-left:3px solid var(--line);margin-left:10px;padding-left:12px}
+.nd{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:7px 10px;text-decoration:none;color:var(--ink);position:relative}
+.nd::before{content:"";position:absolute;left:-12px;top:50%;width:12px;border-top:3px solid var(--line)}
+.nd b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 16px var(--disp)}
+.nd strong{display:block;font-weight:600}.nd em{display:block;font-style:normal;font-size:13px;color:var(--mute);direction:rtl;text-align:left}
 .tb{overflow-x:auto;direction:ltr}table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
 #pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
@@ -99,28 +107,14 @@ svg{direction:ltr}.btns{direction:ltr}
   <p>المحاضرة تعلمك لغة الـ <span class="en">anatomy</span>: شلون نوصف الجسم.</p>
   <p>وين الشيء بالجسم، بأي اتجاه، وشلون يتحرك.</p>
   <p>وبالآخر: الجسم مصنوع من شنو، يعني الـ <span class="en">tissues</span></p>
-  <div class="card map">
-    <div class="top">How do we describe the human body?</div>
-    <div class="row">
-      <div class="bx"><h3><b>Where?</b>parts and layers</h3><div class="n">Regions of the body</div><div class="n">Skin, superficial fascia, deep fascia</div></div>
-      <div class="bx"><h3><b>How to cut it?</b>planes</h3><div class="n">Median, sagittal</div><div class="n">Coronal, transverse</div></div>
-    </div>
-    <div class="row">
-      <div class="bx"><h3><b>Which direction?</b>position terms</h3><div class="n">Superior, inferior</div><div class="n">Medial, lateral</div><div class="n">Proximal, distal</div></div>
-      <div class="bx"><h3><b>How does it move?</b>movement terms</h3><div class="n">Flexion, extension</div><div class="n">Abduction, adduction</div><div class="n">Rotation</div></div>
-    </div>
-    <div class="bx"><h3><b>What is it made of?</b>4 tissues</h3><div class="n">Epithelial · Connective · Muscular · Nervous</div></div>
+  <p class="hd">How the lecture is divided</p>
+  <div class="card tree">
+    <div class="root">Anatomical planes and terminologies</div>
+    <div class="grp">Describing the body from outside</div>
+    <div class="br"><a class="nd k1" href="#reg"><b>1</b><span><strong>Regions</strong><em>أجزاء الجسم الرئيسية وشنو داخلها</em></span></a><a class="nd k2" href="#org"><b>2</b><span><strong>Organization</strong><em>طبقات الجسم من الـ <span class="en">skin</span> لداخل</em></span></a><a class="nd k3" href="#pln"><b>3</b><span><strong>Planes</strong><em>المستويات اللي نقطع فيها الجسم</em></span></a><a class="nd k4" href="#pos"><b>4</b><span><strong>Position</strong><em>مصطلحات المكان والاتجاه</em></span></a><a class="nd k5" href="#mov"><b>5</b><span><strong>Movement</strong><em>مصطلحات الحركة</em></span></a></div>
+    <div class="grp">What the body is made of</div>
+    <div class="br"><a class="nd k6" href="#tis"><b>6</b><span><strong>Tissues</strong><em>أنواع الـ <span class="en">tissues</span> الأربعة</em></span></a><a class="nd k7" href="#epi"><b>7</b><span><strong>Epithelium</strong><em>أنواع الـ <span class="en">epithelial tissue</span> ووظايفها</em></span></a></div>
   </div>
-  <p class="hd">Lecture sections</p>
-  <div class="card tb"><table>
-    <tr><td><a href="#reg">Regions</a></td><td>أجزاء الجسم الرئيسية وشنو داخلها</td></tr>
-    <tr><td><a href="#org">Organization</a></td><td>طبقات الجسم من الـ <span class="en">skin</span> لداخل</td></tr>
-    <tr><td><a href="#pln">Planes</a></td><td>المستويات اللي نقطع فيها الجسم</td></tr>
-    <tr><td><a href="#pos">Position</a></td><td>مصطلحات المكان والاتجاه</td></tr>
-    <tr><td><a href="#mov">Movement</a></td><td>مصطلحات الحركة</td></tr>
-    <tr><td><a href="#tis">Tissues</a></td><td>أنواع الـ <span class="en">tissues</span> الأربعة</td></tr>
-    <tr><td><a href="#epi">Epithelium</a></td><td>أنواع الـ <span class="en">epithelial tissue</span> ووظايفها</td></tr>
-  </table></div>
 </section>
 
 <section id="reg" class="k1">
