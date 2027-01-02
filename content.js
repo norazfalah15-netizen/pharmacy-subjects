@@ -90,7 +90,7 @@ window.SITE = [
   {id:'chem-sg-carbonyl', t:'Carbonyl Containing Functional Groups (Study Guide)', dir:'lectures/chem-sg-carbonyl', n:16, h:2071, no:7},
   {id:'chem-sg-partition-coefficient', t:'Partition Coefficient & Predicting Water Solubility (Study Guide)', dir:'lectures/chem-sg-partition-coefficient', n:16, h:2071, no:8},
   {id:'chem-physicochemical', t:'Physicochemical Properties of Drugs in Relation to Biological Effects', dir:'lectures/chem-physicochemical', n:92, h:1200, no:3},
-  {id:'chem-enzymes-metabolism', t:'Enzymes Involved in Drug Metabolism', dir:'lectures/chem-enzymes-metabolism', n:50, h:900, no:2}
+  {id:'chem-enzymes-metabolism', t:'Enzymes Involved in Drug Metabolism', dir:'lectures/chem-enzymes-metabolism', n:50, h:900, no:2, org:'organized/chem-enzymes-metabolism/'}
 ] },
 /* Microbiology (كود المقرر على السلايدات: 108، الدكتوره Dr. Omamah Alfarisi): ما عندنا جدول المقرر، فالترتيب (no) مستنتج من تاريخ كل ملف وتسلسل المواضيع، ويتعدل إذا وصل الجدول أو محاضرات جديدة.
    24 Mar 2026 Intro -> 30 Mar Gram+ ثم Gram- -> 6 Apr Anaerobic/Atypical -> 20 Apr Viruses I -> 27 Apr Viruses II -> 4 May Fungi -> 11 May Protozoa & Helminths */

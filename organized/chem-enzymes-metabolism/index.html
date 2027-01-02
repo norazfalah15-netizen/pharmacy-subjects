@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzymes Involved in Drug Metabolism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one calm column, each idea = one card with a drawing you can play with */
+:root{--bg:#f1f6fa;--card:#fff;--ink:#15263b;--mute:#5b6e85;--line:#d9e3ec;--lung:#ea6f8e;--lungsoft:#fde3ea;--air:#2783d6;--airsoft:#dcecfb;--bone:#c9b79a;--ok:#1c9a69;--bad:#d4435b;--warm:#e99a22;--disp:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',system-ui,sans-serif;--body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1722;--card:#172331;--ink:#e9f0f7;--mute:#9db1c6;--line:#2a3b4e;--lung:#f287a3;--lungsoft:#3a2230;--air:#5fadf2;--airsoft:#1b3149;--bone:#8d7f69;--ok:#3ec28d;--bad:#f0778b;--warm:#f3b552}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 10px 56px;display:flex;flex-direction:column;gap:22px}
+section{scroll-margin-top:60px;display:flex;flex-direction:column;gap:12px;border:2.5px solid var(--s);border-radius:26px;overflow:hidden;padding:0 10px 16px;box-shadow:0 7px 0 var(--s);background:color-mix(in srgb,var(--s) 9%,var(--card))}
+.k0{--s:#ef5d78}.k1{--s:#3b86ee}.k2{--s:#12a87a}.k3{--s:#ee8420}.k4{--s:#8767ee}.k5{--s:#0fa3b5}.k6{--s:#d9539f}.k7{--s:#7c9a1e}.k8{--s:#a9683a}.k9{--s:#4b57d1}.k10{--s:#c79a10}.k11{--s:#2aa3dc}.k12{--s:#c2384f}.ks{--s:#44597a}
+.sh{direction:ltr;display:flex;align-items:center;gap:10px;margin:0 -10px;padding:11px 14px;background:var(--s);color:#fff}
+.sh i{margin-left:auto;font-style:normal;font-size:24px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--s);display:grid;place-items:center;font:800 18px var(--disp)}
+h2{font:600 19px/1.3 var(--body);margin:0;text-wrap:balance}.lead{font:800 23px/1.5 var(--disp);text-wrap:balance}.lead span{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--s) 32%,transparent) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600}
+.f{direction:ltr;text-align:center;font:600 22px/1.4 var(--body);color:var(--s);margin:4px 0;font-variant-numeric:tabular-nums}
+p{margin:0}.mute{color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{font:600 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--s);border-color:var(--s);color:#fff}
+.btn:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}svg text{font-family:var(--body);fill:var(--ink)}
+.chain{direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}.fr span:first-child{border-bottom:2px solid currentColor;padding:0 6px}.fr span{padding:0 6px}
+.st{direction:ltr;display:grid;gap:6px}.st div{background:var(--bg);border-radius:12px;padding:6px 12px;font-size:14px}.st b{display:block}.st span{color:var(--mute)}
+.chain span{background:var(--bg);border-radius:10px;padding:4px 10px}.chain i{font-style:normal;color:var(--mute)}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;padding:26px 16px 24px;text-align:center}
+header h1{position:relative;font:800 42px/1.15 var(--disp);margin:0}
+header .en{position:relative;color:var(--mute);font-size:17px}
+header svg{position:relative;width:96px;margin:0 auto 4px;animation:puff 4s ease-in-out infinite}
+@keyframes puff{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+#vb{position:relative;margin-top:14px;font:700 17px var(--body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:11px 24px;cursor:pointer;direction:ltr}
+#vm{position:fixed;inset:0;z-index:50;background:rgb(8 14 24/.88);display:none;place-items:center;padding:14px}
+#vm.on{display:grid}#vm video{max-width:100%;max-height:86vh;border-radius:18px;background:#000}
+#vx{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#15263b;font:700 22px var(--body);cursor:pointer}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{direction:ltr;max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--s);margin-right:6px}
+nav a{flex:none;font:600 13px var(--body);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.big{direction:ltr;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.big span{flex:none;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:12px;padding:6px 10px;color:var(--mute);background:var(--card)}
+.big span b{color:var(--air)}.big .on{background:var(--air);border-color:var(--air);color:#fff}.big .on b{color:#fff}
+</style>
+<style>
+.bk{z-index:2;position:absolute;left:14px;top:18px;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--ink);text-decoration:none}
+header h1{font:800 30px/1.25 var(--disp);direction:ltr;padding:0 44px;text-wrap:balance}
+.map{direction:ltr;display:grid;gap:8px;text-align:center}
+.map .top{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 18px/1.4 var(--body)}
+.map .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map .bx{border:1.5px solid var(--line);border-radius:14px;padding:10px 8px;display:grid;gap:5px;align-content:start}
+.map h3{margin:0 0 2px;font:600 14px/1.4 var(--body)}.map h3 b{display:block;font:800 20px/1.25 var(--disp);color:var(--s)}
+.map .n{background:var(--bg);border-radius:10px;padding:4px 6px;font-size:13px;font-weight:600}
+.tree{direction:ltr;display:grid;gap:8px}
+.tree .root{background:var(--s);color:#fff;border-radius:14px;padding:10px;font:600 17px/1.4 var(--body);text-align:center}
+.tree .grp{font:800 18px/1.3 var(--disp);margin-top:6px}
+.tree .br{display:grid;gap:7px;border-left:3px solid var(--line);margin-left:10px;padding-left:12px}
+.nd{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:7px 10px;text-decoration:none;color:var(--ink);position:relative}
+.nd::before{content:"";position:absolute;left:-12px;top:50%;width:12px;border-top:3px solid var(--line)}
+.nd b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 16px var(--disp)}
+.nd strong{display:block;font-weight:600}.nd em{display:block;font-style:normal;font-size:13px;color:var(--mute);direction:rtl;text-align:left}
+.tb{overflow-x:auto;direction:ltr}table{direction:ltr;border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}td:first-child{font-weight:600}
+#pic td{text-align:right;direction:rtl}#pic td:first-child{text-align:left;direction:ltr;white-space:nowrap}#pic td a{color:var(--s);text-decoration:none}
+.hd{direction:ltr;text-align:left;font-weight:600}
+.ph{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.cap{direction:ltr;text-align:center;font-size:13px;color:var(--mute);font-weight:600}
+.bigt{direction:ltr;text-align:center;font:800 21px/1.3 var(--disp);color:var(--s);min-height:28px}
+svg{direction:ltr}.btns{direction:ltr}
+.def{direction:ltr;text-align:center;font-size:15px;font-weight:600;min-height:46px}
+.eg{direction:ltr;text-align:center;font-size:14px;color:var(--mute);min-height:22px}
+.btn{font-size:14px;padding:7px 13px}
+.stage{display:grid;place-items:center}.stage svg{max-width:300px}
+#regW{position:relative;direction:ltr}#regV{display:block;width:100%;max-width:none;height:auto;border-radius:14px;background:#fff}
+.mk{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid var(--s);box-shadow:0 0 0 3px #fff,inset 0 0 0 2px #fff;pointer-events:none;animation:mk 1.1s ease-in-out infinite alternate}
+@keyframes mk{from{transform:scale(.75)}to{transform:scale(1.25)}}
+.ck{font:600 14px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:10px;padding:5px 10px;cursor:pointer}
+.ck[aria-pressed="true"]{background:var(--s);color:#fff}
+.stage{position:relative}.pz{outline:3px dashed var(--s);outline-offset:4px;border-radius:12px}
+.qb{align-self:center;font:700 16px var(--body);color:#fff;background:var(--s);border:0;border-radius:999px;padding:10px 28px;cursor:pointer;margin-top:4px}
+#qv{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.qh{position:sticky;top:0;z-index:1;direction:ltr;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--s);color:#fff;font:600 17px var(--body)}
+.qx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--s);font-size:20px;cursor:pointer}
+#qb{max-width:720px;margin:0 auto;padding:14px 12px 60px}
+.qs{display:grid;gap:10px}.q{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:9px;box-shadow:0 3px 12px rgb(20 40 80/.08)}
+.qt{direction:ltr;text-align:left;font-weight:600}.qt b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--s);color:#fff;font:800 14px var(--disp);margin-right:8px}
+.ops{display:grid;gap:7px;direction:ltr}.op{text-align:left;font:500 15px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.op.ok{background:var(--ok);border-color:var(--ok);color:#fff}.op.no{background:var(--bad);border-color:var(--bad);color:#fff}.ex{font-size:14px;color:var(--mute)}
+.leg{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:600}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+</style>
+<style>
+.flow{direction:ltr;display:grid;gap:4px;text-align:center}.flow i{font-style:normal;color:var(--s);font-size:20px;line-height:1;font-weight:700}
+.fb{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:13.5px;color:var(--mute);line-height:1.5}.fb b{display:block;color:var(--ink);font-size:15px}.fb.on{background:var(--s);color:#fff;font-weight:600;font-size:15px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.f .fr{font-size:.82em}.f sub,.f sup{font-size:.62em}.st sub,.st sup{font-size:.72em}
+.st div>span{display:block}
+</style>
+<style>
+.k13{--s:#a347c4}.k14{--s:#e0663a}
+.ol{direction:ltr;display:grid;gap:6px}.ol div{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:7px 10px;font-size:14px}
+.ol b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;font:800 13px var(--disp);margin-top:1px}
+.ol span{color:var(--mute)}.ol strong{color:var(--ink);font-weight:600}
+.rx{direction:ltr;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;font-weight:600;font-size:15px;background:var(--bg);border-radius:12px;padding:10px 8px}
+.rx i{font-style:normal;color:var(--s);display:inline-flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.15;text-align:center}.rx i::after{content:"→";font-size:20px;line-height:1}
+.rx sub,.rx sup,.st sub,.st sup,.ol sub,.ol sup{font-size:.72em}
+.ph{max-width:440px;margin:0 auto;padding:6px}
+.nm{direction:ltr;display:grid;grid-template-columns:auto auto auto;justify-content:center;gap:6px;text-align:center}
+.nm b{font:800 26px/1.2 var(--disp);color:#fff;background:var(--s);border-radius:12px;padding:6px 14px}.nm span{font-size:12.5px;color:var(--mute);font-weight:600;max-width:110px}
+#bbS g{cursor:pointer}.flow i{font-size:13.5px;line-height:1.3;padding:2px 0}.wd{overflow-x:auto;direction:ltr;border-radius:14px;background:#fff}.wd .ph{max-width:none;width:620px;margin:0}#am table{table-layout:fixed;font-size:12px}#am td,#am th{overflow-wrap:break-word;padding:8px 4px}#am td:first-child,#am th:first-child{width:19%}
+#ccB{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#ccB .btn{padding:7px 0}
+</style>
+<header>
+  <a class="bk" href="../../#chem-enzymes-metabolism" aria-label="Back">←</a>
+  <h1>Enzymes Involved in Drug Metabolism</h1>
+</header>
+<nav><div>
+  <a href="#pic" class="k0">Overview</a><a href="#xe" class="k1">Enzymes</a><a href="#me" class="k2">Drug metabolism</a><a href="#ph" class="k3">Phase 1 &amp; 2</a><a href="#cy" class="k4">CYP450</a><a href="#co" class="k5">Components</a><a href="#cc" class="k6">Catalytic cycle</a><a href="#ox" class="k7">Other oxidation</a><a href="#ep" class="k8">Epoxide hydrolase</a><a href="#hy" class="k9">Hydrolysis</a><a href="#gl" class="k10">Glucuronic acid</a><a href="#su" class="k11">Sulphate</a><a href="#am" class="k12">Acetylation &amp; Methylation</a><a href="#aa" class="k13">Amino acid</a><a href="#gs" class="k14">Glutathione</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="pic" class="k0">
+  <header class="sh"><h2>The lecture in one picture</h2><i>🗺️</i></header>
+  <p class="ar">المحاضرة عن الـ enzymes اللي تغير الـ drug داخل الجسم.</p>
+  <p class="ar">الهدف: الـ drug يصير more water soluble عشان يطلع من الجسم.</p>
+  <p class="hd">How the lecture is divided</p>
+  <div class="card tree">
+    <div class="root">Enzymes involved in drug metabolism</div>
+    <div class="grp">The basics</div>
+    <div class="br"><a class="nd k1" href="#xe"><b>1</b><span><strong>Xenobiotics and enzymes</strong><em class="ar">شنو الـ xenobiotics وشنو الـ enzymes</em></span></a><a class="nd k2" href="#me"><b>2</b><span><strong>Metabolism and drug metabolism</strong><em class="ar">التعريف وليش يصير</em></span></a><a class="nd k3" href="#ph"><b>3</b><span><strong>Phase 1 and Phase 2</strong><em class="ar">نوعين الـ reactions ووين يصيرون</em></span></a></div>
+    <div class="grp">Phase 1 metabolic reactions</div>
+    <div class="br"><a class="nd k4" href="#cy"><b>4</b><span><strong>Cytochrome P450</strong><em class="ar">أهم enzyme system والـ isoforms</em></span></a><a class="nd k5" href="#co"><b>5</b><span><strong>Components of CYP450</strong><em class="ar">الـ haem والـ iron</em></span></a><a class="nd k6" href="#cc"><b>6</b><span><strong>Catalytic cycle of CYP450</strong><em class="ar">الـ 6 steps</em></span></a><a class="nd k7" href="#ox"><b>7</b><span><strong>Oxidation not catalyzed by CYP450</strong><em class="ar">ADH و Aldehyde dehydrogenases و FMO</em></span></a><a class="nd k8" href="#ep"><b>8</b><span><strong>Epoxide hydrolase</strong><em class="ar">hydration حق الـ epoxides</em></span></a><a class="nd k9" href="#hy"><b>9</b><span><strong>Hydrolysis</strong><em class="ar">esterases و amidases</em></span></a></div>
+    <div class="grp">Phase 2 metabolic reactions</div>
+    <div class="br"><a class="nd k10" href="#gl"><b>10</b><span><strong>Glucuronic acid conjugation</strong><em class="ar">أكثر route شائع</em></span></a><a class="nd k11" href="#su"><b>11</b><span><strong>Sulphate conjugation</strong><em class="ar">PAPS و sulfotransferase</em></span></a><a class="nd k12" href="#am"><b>12</b><span><strong>N-acetylation and Methylation</strong><em class="ar">الاستثناء: less water soluble</em></span></a><a class="nd k13" href="#aa"><b>13</b><span><strong>Amino acid conjugation</strong><em class="ar">حق الـ carboxylic acid</em></span></a><a class="nd k14" href="#gs"><b>14</b><span><strong>Glutathione conjugation</strong><em class="ar">حماية من الـ electrophiles</em></span></a></div>
+  </div>
+</section>
+
+<section id="xe" class="k1">
+  <header class="sh"><b>1</b><h2>Xenobiotics and enzymes</h2><i>🧬</i></header>
+  <p class="lead"><span class="ar">الـ enzyme يحول الـ substrate إلى product</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">What happens to foreign compounds</p>
+    <p class="hd" style="font-weight:400">Most foreign compounds (or xenobiotics) taken into the body undergo a variety of chemical changes (or reactions) that are catalysed by enzymes.</p>
+    <p class="hd">Where these enzymatic reactions take place</p>
+    <div class="chain"><span style="background:var(--s);color:#fff">Liver (mainly)</span><span>Kidneys</span><span>Intestines</span><span>Lung</span><span>Other tissues</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Xenobiotics include</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Drugs and medicines</strong> administrated to a patient</span></div>
+      <div><b>2</b><span>Consumed <strong>tobacco and alcohol</strong></span></div>
+      <div><b>3</b><span><strong>Environmental poisons</strong> such as pesticides residues in food</span></div>
+      <div><b>4</b><span><strong>Carcinogens</strong> (cancer-causing agents) produced by high-temperature cooking of fats and proteins in meat</span></div>
+      <div><b>5</b><span><strong>Harmful exogenous compounds</strong> that are absorbed by human body</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">What are enzymes?</p>
+    <div class="stage"><svg id="enS" viewBox="0 0 320 130" style="max-width:380px" role="img" aria-label="A substrate enters the active site of an enzyme and leaves as products"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="st">
+      <div><b>Enzymes</b><span>proteins that act as biological catalysts</span></div>
+      <div><b>Catalysts</b><span>accelerate chemical reactions</span></div>
+      <div><b>Substrates</b><span>the molecules that enzymes act on</span></div>
+      <div><b>Products</b><span>the different molecules the enzyme converts the substrates into</span></div>
+      <div><b>Highly specific</b><span>Enzymes are highly specific with respect to the substrates that they act on, and thus the products that they produce similarly are specific.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">How enzymes are classified and named</p>
+    <div class="st">
+      <div><b>According to the chemical reactions they catalyse</b><span>e.g. oxidoreductase or dehydrogenase</span></div>
+      <div><b>According to their specific substrate / s</b><span>e.g. urease on urea</span></div>
+    </div>
+    <p class="hd">Isozymes</p>
+    <div class="st"><div><b>Differ in structure</b><span>i.e., amino acid sequence</span></div><div><b>Same reaction</b><span>but catalyze the same chemical reaction</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Cofactors</p>
+    <p class="hd" style="font-weight:400">Many enzymes require the presence of small, nonprotein units or cofactors to carry out their reactions.</p>
+    <p class="hd">The cofactor may be</p>
+    <div class="st">
+      <div><b>1. A metal ion</b><span>such as Zn<sup>2+</sup> or Fe<sup>2+</sup></span></div>
+      <div><b>2. A coenzyme</b><span>a complex organic molecule</span><span>such as NAD<sup>+</sup> (NADH) and FAD (FADH<sub>2</sub>)</span></div>
+    </div>
+    <p class="hd">Abbreviations</p>
+    <div class="st"><div><b>NAD<sup>+</sup></b><span>Nicotinamide adenine dinucleotide</span></div><div><b>FAD</b><span>Flavin adenine dinucleotide</span></div></div>
+  </div>
+</section>
+
+<section id="me" class="k2">
+  <header class="sh"><b>2</b><h2>Metabolism and drug metabolism</h2><i>💧</i></header>
+  <p class="lead"><span class="ar">نحول الـ drug إلى شي more water soluble</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">What is metabolism?</p>
+    <div class="st">
+      <div><b>Metabolism</b><span>enzyme-catalyzed reaction (or series of reactions)</span></div>
+      <div><b>Metabolic pathway / s</b><span>the name of this reaction or series of reactions</span></div>
+      <div><b>What a metabolic pathway does</b><span>brings about a specific chemical change such as removal, transfer or addition of an atom, a functional group or a molecule</span></div>
+      <div><b>Metabolites</b><span>products of the metabolic pathways</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Drug metabolism</p>
+    <div class="st"><div><b>Most drugs are hydrophobic.</b></div></div>
+    <p class="hd" style="font-weight:400">Drug Metabolism is the enzymatic conversion of drugs to a more water soluble and less toxic derivative, a metabolite / s.</p>
+    <div class="flow">
+      <div class="fb"><b>Drug</b>hydrophobic</div><i>↓</i>
+      <div class="fb on">Enzymatic conversion</div><i>↓</i>
+      <div class="fb"><b>Metabolite / s</b>more water soluble and less toxic</div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">What drug metabolism eventually does</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Terminates</strong> the drug pharmacological action.</span></div>
+      <div><b>2</b><span>Allows the body to <strong>excrete</strong> the metabolite easily by the kidneys (<strong>detoxification</strong>).</span></div>
+      <div><b>3</b><span>In case of administering inactive drug (<strong>prodrug</strong>), enzymes involved in drug metabolism <strong>activate the prodrug</strong> to its pharmacological active form.</span></div>
+    </div>
+    <p class="hd">If the drug is already hydrophilic</p>
+    <div class="st"><div><b>Excreted unchanged</b><span>If the administrated drug is already hydrophilic, then the drug is excreted unchanged.</span></div></div>
+  </div>
+</section>
+
+<section id="ph" class="k3">
+  <header class="sh"><b>3</b><h2>Phase 1 and Phase 2</h2><i>🔀</i></header>
+  <p class="lead"><span class="ar">الـ Phase 1 يغير group والـ Phase 2 يضيف group</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Drug biotransformation: 2 types of reactions</p>
+    <div class="stage"><svg id="phS" viewBox="0 0 320 120" style="max-width:400px" role="img" aria-label="A drug passes Phase 1, gaining a functional group, then Phase 2, gaining a conjugate, and becomes more water-soluble"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="st">
+      <div><b>1. Phase 1 reactions</b><span>a new functional group is introduced, or an existing group is converted to another</span><span>→ more water-soluble form is produced</span></div>
+      <div><b>2. Phase 2 reactions or conjugations</b><span>an existing group is masked by the addition of a new group</span><span>or the product of phase 1 reactions acts as a substrate for phase 2 reactions, resulting in conjugation with endogenous compounds</span><span>→ more water-soluble form is produced</span></div>
+      <div><b>Both</b><span>Many drugs undergo both types of reactions.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Where the enzymes are: the 2 subcellular organelles</p>
+    <p class="hd" style="font-weight:400">Studying drug metabolism reactions involves two subcellular organelles, produced from centrifugation of the liver homogenate (drug metabolism mainly takes place in liver).</p>
+    <div class="flow">
+      <div class="fb"><b>Tissue</b>liver</div><i>↓</i>
+      <div class="fb"><b>Homogenate</b></div><i>↓</i>
+      <div class="f2"><div class="fb"><b>S9 Fraction</b>Supernatant</div><div class="fb"><b>Cell Debris</b>Pellet</div></div><i>↓</i>
+      <div class="f2"><div class="fb on">Cytosolic Fraction<br><span style="font-weight:400;font-size:13px">Supernatant</span></div><div class="fb on">Microsomal Fraction<br><span style="font-weight:400;font-size:13px">Pellet</span></div></div>
+    </div>
+    <div class="st">
+      <div><b>Microsomes (endoplasmic reticulum)</b><span>contain the phase 1 metabolic enzymes</span><span>specifically cytochrome P450 (mainly on Smooth Endoplasmic Reticulum)</span></div>
+      <div><b>Cytosol (soluble cell sap fraction)</b><span>contains the phase 2 metabolic enzymes</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Phase 1 metabolic reactions</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Oxidation</strong> catalyzed by cytochrome P450</span></div>
+      <div><b>2</b><span><strong>Oxidation</strong> not catalyzed by cytochrome P450</span></div>
+      <div><b>3</b><span><strong>Reduction</strong></span></div>
+      <div><b>4</b><span><strong>Hydrolysis</strong></span></div>
+      <div><b>5</b><span><strong>Hydration</strong></span></div>
+      <div><b>6</b><span><strong>Isomerization</strong></span></div>
+      <div><b>7</b><span><strong>Miscellaneous</strong><br>ring cyclization, N-carboxylation, dimerization, transamination, decarboxylation and dethioacetylation</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Phase 2 metabolic reactions and their enzymes</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Glucuronidation</strong><br>UDP-Glucuronosyltransferase</span></div>
+      <div><b>2</b><span><strong>Glycosidation</strong><br>UDP-Glycosyltransferase</span></div>
+      <div><b>3</b><span><strong>Sulfation</strong><br>Sulfotransferase</span></div>
+      <div><b>4</b><span><strong>Methylation</strong><br>Methyltransferase</span></div>
+      <div><b>5</b><span><strong>Acetylation</strong><br>Acetyltransferase</span></div>
+      <div><b>6</b><span><strong>Amino acids conjugation</strong><br>acyl synthetase</span></div>
+      <div><b>7</b><span><strong>Glutathione conjugation</strong><br>Glutathione-S-transferase</span></div>
+      <div><b>8</b><span><strong>Fatty acid conjugation</strong></span></div>
+      <div><b>9</b><span><strong>Condensation</strong></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cy" class="k4">
+  <header class="sh"><b>4</b><h2>Cytochrome P450</h2><i>⭐</i></header>
+  <p class="lead"><span class="ar">أهم drug metabolism system بالجسم</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">What it is</p>
+    <div class="st">
+      <div><b>Cytochrome P450 monooxygenases (CYP450)</b><span>a superfamily of enzymes</span><span>the most important drug metabolism system in the body</span></div>
+      <div><b>Also called</b><span>mixed-function oxidase (MFO)</span></div>
+      <div><b>What it does</b><span>The microsomal CYP450 is responsible for the oxidative metabolism of a large number of drugs and other xenobiotics.</span></div>
+    </div>
+    <p class="hd">Why it is named cytochrome P450</p>
+    <div class="st">
+      <div><b>Cyto</b><span>bound to membranes within a cell</span></div>
+      <div><b>Chrome and P</b><span>contain a heme pigment</span></div>
+      <div><b>450</b><span>the pigment absorbs light (a spectral absorbance maximum) at a wavelength of 450 nm</span><span>when reduced (Fe<sup>2+</sup> – haem) and complexed with a carboxyl group (red to black)</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Where CYP450 enzymes are found</p>
+    <div class="st">
+      <div><b>Liver</b><span>in the smooth endoplasmic reticulum</span></div>
+      <div><b>Some extrahepatic tissues</b></div>
+    </div>
+    <p class="hd">Organs that carry out drug metabolism</p>
+    <p class="hd" style="font-weight:400">The liver is the main organ responsible for phase 1 and phase 2 reactions, but not the only one. Almost every organ in the body is capable of catalysing drug metabolism reactions.</p>
+    <p class="hd">The most predominant organs</p>
+    <div class="chain"><span>Kidney</span><span>Gastrointestinal tract</span><span>Lung</span><span>Brain</span><span>Placenta</span><span>Skin</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The oxidative reaction catalysed by CYP450</p>
+    <div class="rx"><span>RH + NADPH + O<sub>2</sub> + H<sup>+</sup></span><i></i><span>R-OH + NADP<sup>+</sup> + H<sub>2</sub>O</span></div>
+    <div class="stage"><svg viewBox="0 0 320 110" style="max-width:360px" role="img" aria-label="One oxygen atom of O2 goes into the drug as R-OH and the other is reduced to water">
+      <circle cx="140" cy="28" r="17" style="fill:var(--s)"/><circle cx="180" cy="28" r="17" style="fill:var(--s)"/>
+      <text x="140" y="33" text-anchor="middle" font-size="15" font-weight="700" style="fill:#fff">O</text><text x="180" y="33" text-anchor="middle" font-size="15" font-weight="700" style="fill:#fff">O</text>
+      <path d="M132 47L92 76m0 0l3-9m-3 9l9 1M188 47l40 29m0 0l-3-9m3 9l-9 1" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--s)"/>
+      <rect x="36" y="80" width="110" height="26" rx="9" fill="var(--bg)" stroke="var(--line)"/><rect x="174" y="80" width="110" height="26" rx="9" fill="var(--bg)" stroke="var(--line)"/>
+      <text x="91" y="98" text-anchor="middle" font-size="14" font-weight="700">R-OH</text><text x="229" y="98" text-anchor="middle" font-size="14" font-weight="700">H₂O</text>
+    </svg></div>
+    <div class="st">
+      <div><b>RH</b><span>an oxidisable drug substrate</span></div>
+      <div><b>ROH</b><span>the hydroxylated metabolite</span></div>
+      <div><b>One atom of molecular oxygen</b><span>is incorporated into the drug metabolite</span></div>
+      <div><b>The other atom of oxygen</b><span>is reduced to the level of water</span></div>
+    </div>
+    <p class="hd">Abbreviation</p>
+    <div class="st"><div><b>NADPH</b><span>Nicotinamide adenine dinucleotide phosphate (reduced form)</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">CYP450 is a family of isoforms</p>
+    <div class="st">
+      <div><b>Not a single enzyme</b><span>a family of closely related members (or isoforms)</span></div>
+      <div><b>Location</b><span>embedded in the membrane of the endoplasmic reticulum</span></div>
+      <div><b>Size</b><span>exists as multiple forms of monomeric molecular weight of approximately 45,000-55,000 Daltons</span></div>
+      <div><b>Selectivity</b><span>These isoforms have different degree of selectivity and range of activity towards various xenobiotics.</span></div>
+      <div><b>How many</b><span>Up to date (2022), more than 300,000 distinct CYP450 isoforms have been isolated and identified.</span></div>
+      <div><b>Found in</b><span>all kingdoms of life: humans, animals, plants, fungi, bacteria, archaea and viruses</span></div>
+      <div><b>Not found in</b><span>Escherichia coli</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Nomenclature: families and subfamilies</p>
+    <p class="hd" style="font-weight:400">For nomenclature purpose, the cytochrome P450 superfamily of enzymes was classified into families (genes) and subfamilies (genes).</p>
+    <div class="st">
+      <div><b>Members of one family</b><span>less than 40% sequence similarity to that from any other CYP450 family</span></div>
+      <div><b>Members of each sub-family</b><span>70% (or greater) sequence similarity</span></div>
+    </div>
+    <p class="hd">Reading the name CYP3A4</p>
+    <div class="nm"><b>CYP</b><b>3A</b><b>4</b><span>cytochrome P450</span><span>the 3A subfamily</span><span>the fourth gene completely sequenced in the 3A subfamily</span></div>
+    <div class="st"><div><b>CYP3A5</b><span>the next gene to have been sequenced in the CYP3A subfamily, and so forth</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The important drug-metabolising CYPs</p>
+    <div class="st">
+      <div><b>In the human genome</b><span>about sixty CYP450 sub-families</span></div>
+      <div><b>For drugs</b><span>all therapeutic drugs are metabolised by five sub-families or isoforms</span></div>
+    </div>
+    <div class="chain"><span>CYP1A1</span><span>CYP1A2</span><span>CYP1B1</span><span>CYP2D6</span><span style="background:var(--s);color:#fff">CYP3A4</span></div>
+    <div class="st"><div><b>CYP3A4</b><span>responsible for up to 45% of all CYP450 activities in humans</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Human CYP450 isoforms and their expression level</p>
+    <p class="hd" style="font-weight:400">The expression level (encoded in genes) is indicated by the circle sizes.</p>
+    <div class="stage"><svg id="bbS" viewBox="0 0 320 120" style="max-width:420px" role="img" aria-label="Circles for the human CYP450 isoforms, sized by expression level"></svg></div>
+    <div class="bigt" id="bbT"></div>
+    <p class="hd" id="bbH"></p>
+    <div class="chain" id="bbL"></div>
+  </div>
+</section>
+
+<section id="co" class="k5">
+  <header class="sh"><b>5</b><h2>Components of CYP450</h2><i>🧲</i></header>
+  <p class="lead"><span class="ar">الـ iron بالـ active site هو اللي يسوي الـ oxidation</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">CYP450 is a very complex enzyme system made up of</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Iron-protoporphyrin</strong></span></div>
+      <div><b>2</b><span><strong>NADPH</strong><br>loosely attached to the enzyme</span></div>
+      <div><b>3</b><span><strong>Flavin protein</strong><br>prosthetic group – tightly attached to the enzyme</span></div>
+      <div><b>4</b><span><strong>Phospholipids</strong></span></div>
+      <div><b>5</b><span><strong>Phosphatidylcholine</strong></span></div>
+      <div><b>6</b><span><strong>Molecular oxygen</strong></span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Why CYP450 can oxidise drugs</p>
+    <p class="hd" style="font-weight:400">CYP450s carry out the oxidative transformation of drugs due to presence of an iron atom at the active site that accepts or donates electrons, which allows the oxidation reaction to take place.</p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">A haem-containing enzyme</p>
+    <img class="ph" src="img/haem.webp" alt="Structure of ferric protoporphyrin IX with Fe3+ held by four pyrrole nitrogen atoms" width="1100" height="506" loading="lazy">
+    <p class="cap">Ferric protoporphyrin IX, the prosthetic group of cytochrome P450</p>
+    <div class="st">
+      <div><b>Classification</b><span>a haem-containing enzyme</span></div>
+      <div><b>Prosthetic group</b><span>iron protoporphyrin IX</span><span>(four pyrrole nitrogen atoms of protoporphyrin IX)</span></div>
+      <div><b>How the haem is held</b><span>non-covalently bound to the enzyme via cysteine</span><span>(the sulfur of the cysteine residue of the CYP450)</span></div>
+      <div><b>Protoporphyrin IX (9)</b><span>the haem iron-containing cofactor</span><span>exists in a number of oxidation states</span><span>a kind of porphyrin modified by a carboxyl group</span></div>
+    </div>
+    <p class="hd">Pyrrole</p>
+    <img class="ph" src="img/pyrrole.webp" alt="Structure of pyrrole" width="300" height="386" loading="lazy" style="max-width:90px">
+  </div>
+</section>
+
+<section id="cc" class="k6">
+  <header class="sh"><b>6</b><h2>Catalytic cycle of cytochrome P450</h2><i>🔄</i></header>
+  <p class="lead"><span class="ar">الـ iron يتأكسد وينختزل بدورة من 6 steps</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The central features of the cycle</p>
+    <p class="hd" style="font-weight:400">The ability of the haem iron to undergo cyclic oxidation / reduction in conjugation with substrate (drug) binding and oxygen activation.</p>
+    <div class="st"><div><b>CYP450 binds both</b><span>the substrate and oxygen</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 6 steps</p>
+    <div class="stage"><svg id="ccS" viewBox="0 0 320 250" style="max-width:380px" role="img" aria-label="The catalytic cycle of cytochrome P450 as six steps around a ring"></svg></div>
+    <p class="cap">Tap</p>
+    <div class="btns" id="ccB">
+      <button class="btn" data-k="0" aria-pressed="true">1</button><button class="btn" data-k="1" aria-pressed="false">2</button><button class="btn" data-k="2" aria-pressed="false">3</button><button class="btn" data-k="3" aria-pressed="false">4</button><button class="btn" data-k="4" aria-pressed="false">5</button><button class="btn" data-k="5" aria-pressed="false">6</button>
+    </div>
+    <div class="bigt" id="ccT"></div>
+    <div class="st" id="ccL"></div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Where the first electron comes from (Step 2)</p>
+    <div class="rx"><span>NADPH H<sup>+</sup></span><i></i><span>NADPH-cytochrome P450 reductase</span><i></i><span>cytochrome P450</span></div>
+    <div class="st"><div><b>What is transferred</b><span>a hydride ion only: one proton and two electrons</span></div></div>
+    <p class="hd">The 2 steps inside Step 6</p>
+    <div class="rx"><span>(FeO)<sup>3+</sup> + RH</span><i>1</i><span>(FeOH)<sup>3+</sup> + R<sup>•</sup></span><i>2</i><span>Fe<sup>3+</sup> + ROH</span></div>
+    <div class="st">
+      <div><b>1</b><span>abstraction of a hydrogen from the substrate</span></div>
+      <div><b>2</b><span>oxygen rebound</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">NADPH-Cytochrome P450 reductase</p>
+    <div class="st">
+      <div><b>Role</b><span>an essential component of the CYP450 system that is responsible for drug metabolic reduction</span></div>
+      <div><b>Location</b><span>exists in close association with CYP450 in the endoplasmic reticulum membrane</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ox" class="k7">
+  <header class="sh"><b>7</b><h2>Oxidation not catalyzed by CYP450</h2><i>🍷</i></header>
+  <p class="lead"><span class="ar">enzymes ثانية تسوي oxidation غير الـ CYP450</span></p>
+  <p class="ar">هذا الـ oxidation تسويه enzymes مالها علاقة بالـ CYP450</p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The 3 enzymes</p>
+    <div class="chain"><span>i. Alcohol Dehydrogenase (ADH)</span><span>ii. Aldehyde dehydrogenases</span><span>iii. Flavin Monooxygenase (FMO)</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">i. Alcohol Dehydrogenase (ADH)</p>
+    <div class="st">
+      <div><b>Type</b><span>a soluble enzyme</span></div>
+      <div><b>Primary alcohols</b><span>oxidized to aldehydes</span></div>
+      <div><b>Secondary alcohols</b><span>oxidized to ketones, to a lesser extent</span></div>
+      <div><b>Reverse reactions</b><span>ADH is also able to reduce aldehydes and ketones (back) to the corresponding alcohol.</span></div>
+    </div>
+    <p class="hd">ii. Aldehyde dehydrogenases</p>
+    <div class="st">
+      <div><b>Reaction</b><span>catalyse the oxidation of an aldehyde to the corresponding carboxylic acid</span></div>
+      <div><b>Location</b><span>commonly found in the cytoplasm</span></div>
+    </div>
+    <p class="hd">The two enzymes one after the other</p>
+    <div class="rx"><span>R–CH<sub>2</sub>–OH</span><i>ADH</i><span>R–CHO</span><i>Aldehyde<br>dehydrogenase</i><span>R–COOH</span></div>
+    <div class="chain"><span>Alcohol</span><i>→</i><span>Aldehyde</span><i>→</i><span>Carboxylic acid</span></div>
+    <p class="hd">The oxidation of acetaldehyde (to acetic acid)</p>
+    <div class="rx"><span>H<sub>3</sub>C–CHO + NAD<sup>+</sup> + H<sub>2</sub>O</span><i></i><span>CH<sub>3</sub>COOH + NADH + H<sup>+</sup></span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">iii. Flavin Monooxygenase (FMO)</p>
+    <div class="st">
+      <div><b>Type</b><span>a microsomal enzyme</span></div>
+      <div><b>Oxidizes</b><span>alkyl and aryl amines</span><span>thiols and thioesters</span></div>
+    </div>
+    <p class="hd">What FMO turns each group into</p>
+    <div class="ol">
+      <div><b>1</b><span><strong>Tertiary alkylamines</strong> are oxidized to <strong>N-oxides</strong>.</span></div>
+      <div><b>2</b><span><strong>Secondary alkylamines</strong> are oxidized to <strong>hydroxyl amines</strong>.</span></div>
+      <div><b>3</b><span><strong>Thiols</strong> are oxidized to <strong>disulfides</strong>.<br>R–S–H → R–S–S–R</span></div>
+      <div><b>4</b><span><strong>Thioethers</strong> are oxidized to <strong>sulfoxide</strong> and / or <strong>sulfones</strong>.<br>R–S–R' → sulfoxide → sulfone</span></div>
+    </div>
+    <div class="st">
+      <div><b>Thioethers and CYP450</b><span>Thioethers can also be oxidized by CYP450, but in most cases this type of metabolism occurs through FMO.</span></div>
+      <div><b>A multi-gene family</b><span>Like the cytochrome P450, the FMO is a multi-gene family encoding different enzymes.</span><span>classified into five sub-families (FMO 1-5 isoforms)</span><span>with different substrate specificities and tissue distribution</span></div>
+      <div><b>Other name</b><span>Flavin-containing monooxygenase</span><span>since it contains FAD as a coenzyme (prosthetic group)</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Metabolism of xenobiotics by FMO: N-oxidation and S-oxidation</p>
+    <div class="wd"><img class="ph" src="img/fmo.webp" alt="N-oxidation of tertiary amines, secondary amines, hydroxylamines, imines and arylamines, hydrazines; S-oxidation of thioamides, thioureas, thiols, disulfides and aminothiols by FMO" width="1100" height="865" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="ep" class="k8">
+  <header class="sh"><b>8</b><h2>Epoxide hydrolase</h2><i>🛡️</i></header>
+  <p class="lead"><span class="ar">يحول الـ epoxide إلى شي مو ضار</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Where the epoxides come from</p>
+    <p class="hd" style="font-weight:400">Among the many reactions catalysed by the microsomal CYP450 system (MFO) is the oxidation of a number of aromatic compounds by forming epoxide metabolites.</p>
+    <div class="st"><div><b>Example</b><span>the epoxidation of polycyclic aromatic class of compounds (e.g. benzo[a]pyrene)</span></div></div>
+    <div class="flow">
+      <div class="fb"><b>Aromatic compound</b>e.g. benzo[a]pyrene, an air-borne environmental pollutant</div><i>↓ MFO</i>
+      <div class="fb"><b>Epoxide</b></div><i>↓ EH + H<sub>2</sub>O</i>
+      <div class="fb on">Diol</div>
+    </div>
+    <div class="st"><div><b>MFO</b><span>mixed-function oxidase</span></div><div><b>EH</b><span>epoxide hydrolase</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Epoxide formation and metabolism by epoxide hydrolase</p>
+    <div class="wd"><img class="ph" src="img/epox.webp" alt="Benzo[a]pyrene is oxidised by MFO to epoxides, which epoxide hydrolase hydrates to diols; 1,2-naphthalene epoxide is hydrated to a trans-diol" width="1100" height="358" loading="lazy"></div>
+    <div class="st">
+      <div><b>(a)</b><span>metabolism of benzo[a]pyrene, resulting in the formation of epoxides, diols and diol-epoxides</span></div>
+      <div><b>(b)</b><span>stereospecific hydration of 1,2-naphthalene epoxide by epoxide hydrolase (trans-Diol)</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">More about epoxide hydrolase</p>
+    <div class="st">
+      <div><b>Forms</b><span>Human liver contains at least four forms of epoxide hydrolase.</span></div>
+      <div><b>Endogenous epoxides</b><span>In addition to the epoxides of drugs and xenobiotics, it catalyses the hydration of endogenous epoxides, including androstene oxide and estroxide.</span></div>
+      <div><b>Why it gets attention</b><span>its role in the conversion of chemical carcinogens to harmless metabolites</span></div>
+    </div>
+    <div class="f2" style="direction:ltr">
+      <div><img class="ph" src="img/andro.webp" alt="Structure of androstene oxide" width="700" height="418" loading="lazy"></div>
+      <div><img class="ph" src="img/estro.webp" alt="Structure of estroxide" width="700" height="441" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="hy" class="k9">
+  <header class="sh"><b>9</b><h2>Hydrolysis</h2><i>✂️</i></header>
+  <p class="lead"><span class="ar">الماي يكسر الـ ester والـ amide</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The enzymes of hydrolysis</p>
+    <div class="st">
+      <div><b>Catalysed by</b><span>various enzymes</span></div>
+      <div><b>What they attack</b><span>the functional derivatives of carboxylic acids, leading to hydrolysis</span></div>
+      <div><b>Where they are found</b><span>in a wide variety of tissues and fluids</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">1. Ester hydrolysis</p>
+    <div class="st">
+      <div><b>Plasma esterases</b><span>nonspecific</span><span>e.g. hydrolysis of procaine</span></div>
+      <div><b>Liver esterases</b><span>specific for particular group of compounds</span></div>
+    </div>
+    <div class="wd"><img class="ph" src="img/procaine.webp" alt="Hydrolysis of procaine: the ester bond is broken by water into a carboxylic acid and an alcohol" width="1100" height="198" loading="lazy"></div>
+    <p class="cap">Hydrolysis of procaine</p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">2. Amide hydrolysis</p>
+    <div class="st">
+      <div><b>Liver amidases</b><span>Amidase enzymes break down amides to a carboxylic acid and an amine.</span></div>
+    </div>
+    <div class="wd"><img class="ph" src="img/lidocaine.webp" alt="Hydrolysis of the amide bond of lidocaine into xylidine and ethylglycine" width="1100" height="229" loading="lazy"></div>
+    <div class="chain"><span>Lidocaine</span><i>→</i><span>Xylidine</span><i>+</i><span>Ethylglycine</span></div>
+  </div>
+</section>
+
+<section id="gl" class="k10">
+  <header class="sh"><b>10</b><h2>Glucuronic acid conjugation</h2><i>🍬</i></header>
+  <p class="lead"><span class="ar">أكثر route شائع بالـ drug metabolism</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Phase 2 metabolic reactions</p>
+    <div class="st">
+      <div><b>What they are</b><span>conjugation reactions that involve attachment of very hydrophilic species, such as glucuronic acid or glycine, to a xenobiotic</span></div>
+      <div><b>The result</b><span>The resultant water-soluble product terminates the pharmacological action of the drug and can be excreted easily by the kidneys.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Why it is the most common route</p>
+    <div class="ol">
+      <div><b>1</b><span>the <strong>high levels of glucuronic acid</strong> in the liver</span></div>
+      <div><b>2</b><span>the <strong>large number of functional groups</strong> in drugs that can act as substrates for the conjugation formation</span></div>
+    </div>
+    <p class="hd">Functional groups that can be conjugated</p>
+    <div class="chain"><span>Alcohol</span><span>Phenols</span><span>Carboxylic acid</span><span>Amines</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The active form of glucuronic acid</p>
+    <div class="st"><div><b>UDP-glucuronic acid</b><span>uridine diphosphate glucuronic acid</span><span>The drug reacts with this active form.</span></div></div>
+    <img class="ph" src="img/glucose.webp" alt="Glucose and D-glucuronic acid, the uronic acid of glucose" width="800" height="583" loading="lazy" style="max-width:300px">
+    <img class="ph" src="img/udpga.webp" alt="Structure of UDP-glucuronic acid" width="900" height="342" loading="lazy">
+    <p class="cap">UDP-glucuronic acid</p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The enzyme and the reaction</p>
+    <div class="st"><div><b>UDP-glucuronosyl transferase (UGT)</b><span>the enzyme that directly catalyses the conjugation of the drugs with glucuronic acid</span></div></div>
+    <div class="rx"><span>Glucuronic acid–UDP + R–X</span><i>– UDP</i><span>Glucuronide</span></div>
+    <div class="st">
+      <div><b>X</b><span>OH, NR<sub>2</sub>, CO<sub>2</sub>H, SH, acidic carbon atom</span></div>
+      <div><b>Products</b><span>O-glucuronides</span><span>N-glucuronides</span><span>or S-glucuronides</span></div>
+    </div>
+    <p class="hd">Why glucuronides are much more water soluble than the parent drug</p>
+    <div class="ol">
+      <div><b>1</b><span>the large number of <strong>polar OH groups</strong></span></div>
+      <div><b>2</b><span>the <strong>carboxylated group</strong> that is ionised at neutral pH</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="su" class="k11">
+  <header class="sh"><b>11</b><h2>Sulphate conjugation</h2><i>🧂</i></header>
+  <p class="lead"><span class="ar">الـ sulphate لازم يتفعل أول بالـ ATP</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The substrates</p>
+    <p class="hd" style="font-weight:400">Many drugs that are oxidised to these groups can serve as excellent substrates for subsequent sulphate conjugation, and are excreted as sulphate esters.</p>
+    <div class="chain"><span>Phenols</span><span>Alcohols</span><span>Hydroxylamine (NH<sub>2</sub>-OH)</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Activating the sulphate</p>
+    <div class="flow">
+      <div class="fb"><b>Inorganic sulphate</b>inert</div><i>↓ ATP</i>
+      <div class="fb on">PAPS</div>
+    </div>
+    <div class="st">
+      <div><b>PAPS</b><span>3'-phosphoadenosine-5'-phosphosulfate</span><span>a combination of inorganic sulfur and ATP</span></div>
+      <div><b>ATP</b><span>Adenosine triphosphate</span></div>
+    </div>
+    <img class="ph" src="img/paps.webp" alt="Structure of 3'-phosphoadenosine-5'-phosphosulfate (PAPS)" width="700" height="518" loading="lazy" style="max-width:280px">
+    <p class="cap">PAPS</p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The enzyme and the reaction</p>
+    <div class="st"><div><b>Sulfotransferase</b><span>transfers and attaches the sulphate group (from PAPS) to the phenolic OH of the drug</span></div></div>
+    <div class="rx"><span>PAPS + R–OH</span><i>Sulfotransferase</i><span>R–O–SO<sub>3</sub>H + 3'-phosphoadenosine-5'-phosphate</span></div>
+    <p class="hd">Where sulfation happens</p>
+    <div class="chain"><span>Liver</span><span>Kidneys</span><span>Small intestine (orally administrated drugs)</span></div>
+    <p class="hd">Excretion</p>
+    <div class="st">
+      <div><b>Sulphate conjugates</b><span>much more water soluble than the parent drug</span><span>easily excreted by kidneys</span></div>
+      <div><b>Exception</b><span>the hydrophobic sulphated steroid drugs, which are excreted into the bile</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Competition between sulfation and glucuronidation</p>
+    <p class="hd" style="font-weight:400">Most drugs and endogenous compounds can be both glucuronidated and sulphated, which leads to a possible competition between the two pathways.</p>
+    <div class="btns" id="cpB">
+      <button class="btn" data-k="0" aria-pressed="true">Low substrate concentration</button>
+      <button class="btn" data-k="1" aria-pressed="false">High substrate concentration</button>
+    </div>
+    <div class="stage"><svg id="cpS" viewBox="0 0 320 96" style="max-width:380px" role="img" aria-label="Which pathway is predominant at the chosen substrate concentration"></svg></div>
+    <div class="bigt" id="cpT"></div>
+    <div class="st"><div><b>Why</b><span>the limited supply of PAPS in the cell compared to UDP-glucuronic acid</span></div></div>
+  </div>
+</section>
+
+<section id="am" class="k12">
+  <header class="sh"><b>12</b><h2>N-acetylation and Methylation</h2><i>⚠️</i></header>
+  <p class="lead"><span class="ar">الاثنين يطلعون شي less water soluble</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The two side by side</p>
+    <div class="tb"><table>
+      <tr><th></th><th>N-acetylation</th><th>Methylation</th></tr>
+      <tr><td>Acts on</td><td>an amino group</td><td>primarily alcohols, phenols, amine and thiols</td></tr>
+      <tr><td>Group added</td><td>acetate</td><td>methyl group</td></tr>
+      <tr><td>Cofactor</td><td>acetylcoenzyme A (acetyl-CoA)</td><td>S-adenosyl-L-methionine (SAM)</td></tr>
+      <tr><td>Enzymes</td><td>N-acetyltransferases</td><td>a family of O-, N-, and S-methyltransferases</td></tr>
+      <tr><td>Product</td><td>generally less water soluble than the parent amine</td><td>less polar compounds, which hinders the urinary excretion of the drug</td></tr>
+    </table></div>
+    <div class="st"><div><b>An exception to the rule of metabolism</b><span>Metabolism usually gives a more water soluble product. N-acetylation gives a less water soluble one, and like acetylation, methylation produces less polar compounds.</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">N-acetylation</p>
+    <div class="st">
+      <div><b>Which drugs</b><span>Drugs possessing an amino group often undergo N-acetylation.</span></div>
+      <div><b>Where</b><span>primarily in the liver</span></div>
+      <div><b>Source of the acetate</b><span>transferred to the substrate from the cofactor acetylcoenzyme A (acetyl-CoA)</span></div>
+    </div>
+    <div class="rx"><span>R–NH<sub>2</sub> + Acetyl-CoA</span><i>N-acetyl-<br>transferase</i><span>R–NH–CO–CH<sub>3</sub></span></div>
+    <p class="cap">Acetylated metabolite</p>
+    <img class="ph" src="img/acoa.webp" alt="Structure of acetylcoenzyme A with the acetyl group circled" width="900" height="417" loading="lazy">
+    <p class="cap">Acetylcoenzyme A (Acetyl-CoA)</p>
+    <div class="wd"><img class="ph" src="img/coa.webp" alt="Coenzyme A: beta-mercaptoethylamine, pantothenate (vitamin B5) and adenosine 3',5'-diphosphate" width="1000" height="619" loading="lazy"></div>
+    <div class="st"><div><b>Coenzyme A (CoA) is made of</b><span>β-mercaptoethylamine</span><span>pantothenate (Vitamin B5)</span><span>adenosine 3',5'-diphosphate</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Methylation</p>
+    <div class="st">
+      <div><b>What it is</b><span>addition of a methyl group to primarily alcohols, phenols, amine and thiols</span></div>
+      <div><b>Source of the methyl</b><span>transferred to the substrate from the cofactor S-adenosyl-L-methionine (SAM)</span></div>
+    </div>
+    <img class="ph" src="img/sam.webp" alt="Structure of S-adenosyl-L-methionine (SAM)" width="700" height="507" loading="lazy" style="max-width:260px">
+    <p class="cap">S-Adenosyl-L-methionine (SAM)</p>
+    <div class="wd"><img class="ph" src="img/meth.webp" alt="Methylation with SAM of either the phenolic OH to OCH3 or the NH2 to NHCH3" width="1100" height="239" loading="lazy"></div>
+    <div class="st">
+      <div><b>O-methylation</b><span>OH → OCH<sub>3</sub></span></div>
+      <div><b>N-methylation</b><span>NH<sub>2</sub> → NHCH<sub>3</sub></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="aa" class="k13">
+  <header class="sh"><b>13</b><h2>Amino acid conjugation</h2><i>🔗</i></header>
+  <p class="lead"><span class="ar">للـ drugs اللي فيها carboxylic acid</span></p>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Which drugs</p>
+    <div class="st"><div><b>Drugs containing a carboxylic acid functional group</b><span>Conjugation with amino acids is an important route for them.</span></div></div>
+    <p class="hd">It needs activation first</p>
+    <p class="hd" style="font-weight:400">In a similar manner to both glucuronide and sulphate conjugation, amino acid conjugation of carboxylic acid groups in drugs (R-COOH) requires metabolic activation.</p>
+    <div class="st"><div><b>The activation</b><span>The inert carboxyl group in the drug is activated to its acyl coenzyme-A derivative.</span><span>That is prior to amide formation with the amino group of the donating amino acid.</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The 3 steps and their enzymes</p>
+    <div class="rx"><span>R–COOH + ATP</span><i>Acyl Synthetase</i><span>R–CO–AMP + H<sub>2</sub>O</span></div>
+    <div class="rx"><span>R–CO–AMP + CoASH</span><i>Acyl CoA Transferase</i><span>R–CO–SCoA + AMP</span></div>
+    <div class="rx"><span>R–CO–SCoA + NH<sub>2</sub>–R'–COOH</span><i>N-Acyl Transferase</i><span>R–CONH–R'–COOH + CoASH</span></div>
+    <div class="st">
+      <div><b>R–COOH</b><span>the drug</span></div>
+      <div><b>CoASH</b><span>coenzyme A</span></div>
+      <div><b>NH<sub>2</sub>–R'–COOH</b><span>an endogenous amino acid</span></div>
+      <div><b>AMP</b><span>Adenosine monophosphate</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">The amino acids involved</p>
+    <div class="chain"><span>Glycine</span><span>Glutamine</span><span>Glutamic acid</span><span>Aspartic acid</span><span>Alanine</span><span>Histidine</span><span>Taurine</span></div>
+    <div class="st"><div><b>Taurine</b><span>an aminosulfonic acid produced from the amino acid cysteine</span></div></div>
+    <p class="hd">Where it happens</p>
+    <div class="st"><div><b>Hepatic mitochondria</b><span>The amino acid conjugation reaction occurs extensively there.</span></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Example: benzoic acid and glycine</p>
+    <div class="wd"><img class="ph" src="img/hippuric.webp" alt="Benzoic acid plus glycine gives hippuric acid, catalysed by acyl synthetase" width="1100" height="238" loading="lazy"></div>
+    <div class="st">
+      <div><b>Product</b><span>benzyl glycine conjugate, or hippuric acid</span><span>excreted by the kidneys</span></div>
+      <div><b>Water solubility</b><span>The amino acid conjugate is much more water soluble due to presence of the ionized carboxylic acid group.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gs" class="k14">
+  <header class="sh"><b>14</b><h2>Glutathione conjugation</h2><i>🧽</i></header>
+  <p class="lead"><span class="ar">الـ glutathione يمسك الـ toxic electrophiles</span></p>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">Glutathione</p>
+    <div class="st"><div><b>A tripeptide</b><span>found at high concentration in the liver</span></div></div>
+    <img class="ph" src="img/gsh.webp" alt="Glutathione: gamma-glutamate, cysteine with its SH group, and glycine" width="900" height="368" loading="lazy">
+    <div class="chain"><span>γ-Glutamate</span><span>Cysteine</span><span>Glycine</span></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">The enzyme and the reaction</p>
+    <div class="rx"><span>Glutathione + Xenobiotic (X)</span><i>Glutathione-S-transferase<br>(GST)</i><span>Glutathione-S-Conjugate</span></div>
+    <img class="ph" src="img/gst.webp" alt="Glutathione reacts with a xenobiotic X through its SH group to give a glutathione-S-conjugate" width="900" height="527" loading="lazy" style="max-width:360px">
+    <div class="st">
+      <div><b>Compounds that are conjugated</b><span>those containing halogens, phenolates or alkyl sulfoxide groups</span></div>
+      <div><b>Unchanged drug or metabolite</b><span>Glutathione conjugation is possible with either unchanged drugs or their electrophilic metabolite.</span></div>
+      <div><b>The only apparent chemical prerequisite</b><span>the presence of an electrophilic centre, enabling reactivity with the nucleophilic glutathione</span></div>
+      <div><b>Non-enzymatically</b><span>Such reactivity between glutathione and electrophiles in some cases allows the conjugation reaction to proceed non-enzymatically.</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">How it differs from glucuronide and sulphate conjugation</p>
+    <div class="st">
+      <div><b>Glucuronide conjugation</b><span>must be first activated in the form of UDP-glucuronic acid</span></div>
+      <div><b>Sulphate conjugation</b><span>must be first activated in the form of PAPS</span></div>
+      <div><b>Glutathione conjugation</b><span>no such activation before conjugation</span></div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="hd">What happens to the glutathione conjugate</p>
+    <div class="ol">
+      <div><b>1</b><span>excreted <strong>directly in urine</strong>, or</span></div>
+      <div><b>2</b><span>more usually <strong>in bile</strong>, but</span></div>
+      <div><b>3</b><span>more often <strong>further metabolised</strong></span></div>
+    </div>
+    <p class="hd">Further metabolism to a mercapturic acid</p>
+    <div class="flow">
+      <div class="fb"><b>Xenobiotic (X–aromatic ring)</b></div><i>↓ MFO</i>
+      <div class="fb"><b>Epoxide</b></div><i>↓ Glutathione-S-transferase + Glutathione (Glu-Cys-Gly)</i>
+      <div class="fb"><b>Glutathione conjugate</b>S–Cys with Gly and Glu</div><i>↓ Glutathionase, – Glu</i>
+      <div class="fb"><b>Cysteinylglycine conjugate</b>S–Cys with Gly</div><i>↓ Peptidase, – Gly</i>
+      <div class="fb"><b>Cysteine conjugate</b>S–Cys–NH<sub>2</sub></div><i>↓ N-acetylase, Acetyl-CoA → CoA</i>
+      <div class="fb"><b>Mercapturic acid derivative (Acetylcysteine conjugate)</b>S–Cys–NH–CO–CH<sub>3</sub></div><i>↓</i>
+      <div class="fb on">Excretion</div>
+    </div>
+  </div>
+  <div class="card" style="display:grid;gap:8px">
+    <p class="hd">Protection, but not always</p>
+    <div class="st">
+      <div><b>A protective mechanism</b><span>against toxic electrophilic compounds</span><span>they are "mopped up" either as glutathione conjugates or mercapturic acids</span></div>
+      <div><b>Not exclusively a detoxification reaction</b><span>Certain xenobiotics are toxicologically activated by this conjugation route,</span><span>either as such, or as a result of further processing of the glutathione conjugate.</span></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ez=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};const lerp=(a,b,u)=>a+(b-a)*u;
+const chips=(sel,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{fn(+b.dataset.k,true)});
+const press=(sel,k)=>$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===k));
+const rows=a=>a.map(r=>`<div>${r[0]?`<b>${r[0]}</b>`:''}${r.slice(1).map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+const enw=t=>t.replace(/[A-Za-z][A-Za-z0-9 \-\/(),'&]*[A-Za-z0-9)]/g,m=>'<span class="en">'+m+'</span>').replace(/\d[\d.]*%/g,m=>'<span class="en">'+m+'</span>');
+$$('.ar').forEach(e=>e.innerHTML=enw(e.textContent));
+const tx=(x,y,t,sz=11,c='var(--ink)',w=600,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${w}" style="fill:${c}">${t}</text>`;
+let T=0;
+
+/* 1 enzyme */
+function drawEn(){const t=reduce?2.4:T%6;let h='';
+  h+='<path d="M120 40h28v22h24V40h28a14 14 0 0 1 14 14v46a14 14 0 0 1-14 14h-80a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z" style="fill:var(--s)" opacity=".9"/>';
+  h+=tx(160,92,'Enzyme',13,'#fff',700)+tx(160,34,'Active site',10,'var(--mute)');
+  const inU=ez(t/1.6),sit=t>1.6&&t<3,outU=ez((t-3)/1.8);
+  if(t<3){const x=lerp(44,160,inU),y=lerp(30,51,inU);
+    h+=`<rect x="${x-11}" y="${y-10}" width="11" height="20" rx="3" fill="#e99a22"/><rect x="${x}" y="${y-10}" width="11" height="20" rx="3" fill="#2783d6"/>`;
+    if(t<1.6)h+=tx(x,y+22,'Substrate',10,'var(--mute)')}
+  else{const xa=lerp(154,262,outU),ya=lerp(51,24,outU),xb=lerp(166,286,outU),yb=lerp(51,58,outU);
+    h+=`<rect x="${xa-6}" y="${ya-10}" width="11" height="20" rx="3" fill="#e99a22"/><rect x="${xb-5}" y="${yb-10}" width="11" height="20" rx="3" fill="#2783d6"/>`;
+    if(outU>.5)h+=tx(276,90,'Products',10,'var(--mute)')}
+  $('#enS').innerHTML=h}
+
+/* 3 phases */
+function drawPh(){const t=reduce?5.2:T%7,u=Math.min(1,t/5.6),x=lerp(26,288,u);let h='';
+  h+='<rect x="92" y="18" width="42" height="62" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><rect x="192" y="18" width="42" height="62" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>';
+  h+=tx(113,12,'Phase 1',11,'var(--s)',700)+tx(213,12,'Phase 2',11,'var(--s)',700);
+  h+=`<circle cx="${x}" cy="49" r="13" fill="#e99a22"/>`+tx(x,53,'Drug',8,'#fff',700);
+  if(x>113)h+=`<circle cx="${x+14}" cy="38" r="7" fill="#2783d6"/>`+tx(x+14,41,'OH',6.500,'#fff',700);
+  if(x>213)h+=`<rect x="${x+16}" y="44" width="30" height="18" rx="7" style="fill:var(--s)"/>`+tx(x+31,56,'conj.',8,'#fff',700);
+  h+=tx(44,104,'Hydrophobic',10,'var(--mute)')+tx(163,104,'New functional group',10,x>113?'var(--ink)':'var(--mute)')+tx(272,104,'Conjugate',10,x>213?'var(--ink)':'var(--mute)');
+  h+=tx(160,118,x>213?'More water-soluble → excreted':x>113?'More water-soluble':' ',10,'var(--s)',700);
+  $('#phS').innerHTML=h}
+
+/* 4 isoform bubbles */
+const BB=[['2B6',0,[]],['2A6',5,['Coumarin']],['2C19',5,['Mephenytoin','Omeprazole']],['2C8/9/18',20,['Tolbutamide','Warfarin','Phenytoin']],['3A4/5/7',30,['Midazolam','Nifedipine','Erythromycin','Cyclosporine']],['1A2',15,['Caffeine','Theophylline','Tacrine']],['2E1',10,['Chlorzoxazone']],['2D6',5,['Dextromethorphan','Sparteine','Debrisoquine']],['1A1',0,[]]];
+let bbK=4;
+function setBb(k){bbK=k;const b=BB[k];$('#bbT').textContent='CYP'+b[0]+(b[1]?'  '+b[1]+'%':'');$('#bbH').textContent=b[2].length?'Drugs it metabolises':'';$('#bbL').innerHTML=b[2].map(x=>`<span>${x}</span>`).join('');
+  const rs=BB.map(b=>b[1]?8+Math.sqrt(b[1])*5.200:8),tot=rs.reduce((a,r)=>a+2*r,0),sc=Math.min(1,312/tot);let x=4+(312-tot*sc)/2,h='';
+  BB.forEach((b,i)=>{const r=rs[i]*sc,on=i===k;x+=r;
+    h+=`<g data-k="${i}"><circle cx="${x.toFixed(1)}" cy="60" r="${(r-1).toFixed(1)}" style="fill:${on?'var(--s)':'var(--bg)'};stroke:${on?'var(--s)':'var(--line)'}" stroke-width="1.5" ${b[1]?'':'stroke-dasharray="3 3"'}/>`+
+      tx(x.toFixed(1),b[1]?58:62,b[0],r>24?10:r>14?6.500:5.500,on?'#fff':'var(--ink)',700)+(b[1]?tx(x.toFixed(1),r>24?71:67,b[1]+'%',r>24?10:6.500,on?'#fff':'var(--mute)'):'')+'</g>';x+=r});
+  $('#bbS').innerHTML=h}
+$('#bbS').addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g)setBb(+g.dataset.k)});setBb(4);
+
+/* 6 catalytic cycle */
+const CC=[['Step 1','Fe³⁺–RH','','RH in',[['Drug binding','The drug (RH) binds to the oxidised (Fe<sup>3+</sup>) form of cytochrome P450 of the protoporphyrin IX.']]],
+['Step 2','Fe²⁺–RH','','e⁻ in',[['First electron','reduction of the substrate-bound ferric (Fe<sup>3+</sup>) cytochrome P450 to the ferrous (Fe<sup>2+</sup>) of the haemoprotein'],['Source','initially derived from NADPH, transferred by NADPH-cytochrome P450 reductase']]],
+['Step 3','Fe²⁺–RH','O₂','O₂ in',[['Oxygen binding','binding of molecular oxygen to the binary ferrous CYP450-substrate complex']]],
+['Step 4','Fe³⁺–RH','O₂⁻','',[['Electron re-arrangement','slow conversion to a more stable complex']]],
+['Step 5','Fe³⁺–RH','O₂²⁻','e⁻ in',[['Second electron','introduction of the second electron, transferred by NADPH-cytochrome reductase'],['Or alternatively','NADH → NADH-cytochrome b<sub>5</sub> reductase → cytochrome b<sub>5</sub>']]],
+['Step 6','Fe³⁺','','ROH out',[['Oxygen insertion','subsequent oxygen insertion into the drug substrate'],['Release','release of the hydroxylated metabolite (ROH)'],['Then','Fe<sup>3+</sup> is ready to bind a new drug (RH) again']]]];
+let ccK=0,ccAuto=true,ccLast=0;
+function setCc(k,user){ccK=k;if(user){ccAuto=false;$('#ccS').classList.add('pz')}press('#ccB',k);const c=CC[k];$('#ccT').textContent=c[0];$('#ccL').innerHTML=rows(c[4]);drawCc()}
+function drawCc(){let h='<circle cx="160" cy="125" r="84" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>';
+  const c=CC[ccK];
+  for(let i=0;i<6;i++){const a=(-60+i*60)*Math.PI/180,x=160+84*Math.cos(a),y=125+84*Math.sin(a),on=i===ccK;
+    h+=`<g data-k="${i}" style="cursor:pointer"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?19:15}" style="fill:${on?'var(--s)':'var(--card)'};stroke:var(--s)" stroke-width="2"/>`+tx(x.toFixed(1),(y+5).toFixed(1),i+1,on?15:13,on?'#fff':'var(--s)',800)+'</g>';
+    if(on&&c[3]){const lx=160+126*Math.cos(a),ly=125+112*Math.sin(a);h+=tx(Math.max(34,Math.min(286,lx)).toFixed(1),(ly+4).toFixed(1),c[3],12,'var(--s)',700)}}
+  h+=tx(160,c[2]?122:131,c[1],22,'var(--ink)',700)+(c[2]?tx(160,146,c[2],17,'var(--s)',700):'');
+  $('#ccS').innerHTML=h}
+$('#ccS').addEventListener('click',e=>{const g=e.target.closest('g[data-k]');if(g){setCc(+g.dataset.k,true);e.stopPropagation()}},true);
+chips('#ccB',setCc);setCc(0);
+function tickCc(){if(!ccAuto||reduce)return;if(T-ccLast>2.600){ccLast=T;setCc((ccK+1)%6)}}
+
+/* 11 competition */
+function setCp(k){press('#cpB',k);$('#cpT').textContent=k?'Glucuronidation is predominant':'Sulfation is predominant';
+  const n=k?16:4;let h='';for(let i=0;i<n;i++)h+=`<circle cx="${20+(i%8)*13}" cy="${k?40+Math.floor(i/8)*14:48}" r="5" fill="#e99a22"/>`;
+  h+=tx(66,84,'Substrate',10,'var(--mute)');
+  const a=k?.3:1,b=k?1:.3;
+  h+=`<rect x="150" y="14" width="160" height="30" rx="9" style="fill:var(--s);opacity:${a};transition:opacity .3s"/>`+tx(230,33,'Sulfation (PAPS)',12,k?'var(--ink)':'#fff',700);
+  h+=`<rect x="150" y="52" width="160" height="30" rx="9" style="fill:var(--s);opacity:${b};transition:opacity .3s"/>`+tx(230,71,'Glucuronidation',12,k?'#fff':'var(--ink)',700);
+  h+=`<path d="M124 48h18m-6-5l6 5l-6 5" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--s)"/>`;
+  $('#cpS').innerHTML=h}
+chips('#cpB',setCp);setCp(0);
+
+/* questions */
+const QS={"xe": [["Which statement about enzymes is correct?", ["They slow chemical reactions down", "They are proteins that act as biological catalysts", "They are consumed as substrates in the reaction", "They are metal ions"], 1, "الـ enzymes هي proteins تشتغل biological catalysts، يعني تسرع الـ chemical reactions."], ["Two enzymes have different amino acid sequences but catalyze the same chemical reaction. They are called:", ["Cofactors", "Isozymes", "Xenobiotics", "Coenzymes"], 1, "الـ isozymes يختلفون بالـ structure (amino acid sequence) بس يسوون نفس الـ reaction."], ["NAD+ and FAD are examples of:", ["Metal ion cofactors", "Coenzymes", "Isozymes", "Substrates"], 1, "الـ cofactor يا metal ion مثل Zn أو Fe، يا coenzyme (complex organic molecule) مثل NAD و FAD."], ["Pesticide residues in food are an example of:", ["Xenobiotics", "Metabolites", "Endogenous compounds", "Coenzymes"], 0, "الـ xenobiotics هي foreign compounds تدخل الجسم، ومنها الـ environmental poisons مثل pesticides residues."], ["The enzyme \"urease\" is named according to:", ["Its cofactor", "Its specific substrate", "The organ it is found in", "Its molecular weight"], 1, "الـ enzymes تتسمى على حسب الـ reaction أو على حسب الـ specific substrate، مثل urease on urea."]], "me": [["The main purpose of drug metabolism is to convert a drug into a derivative that is:", ["Less water soluble and more active", "Unchanged", "More hydrophobic and more toxic", "More water soluble and less toxic"], 3, "الـ drug metabolism يحول الـ drug إلى metabolite يكون more water soluble and less toxic."], ["A prodrug is given to a patient. What do the drug-metabolising enzymes do to it?", ["Make it more hydrophobic", "Nothing", "Activate it to its pharmacological active form", "Excrete it unchanged"], 2, "الـ prodrug هو inactive drug، والـ enzymes تفعله إلى الـ pharmacological active form."], ["A drug that is already hydrophilic is most likely to be:", ["Oxidised by CYP450 first", "Excreted unchanged", "Converted to a prodrug", "Stored in fat"], 1, "إذا الـ drug أصلاً hydrophilic ما يحتاج metabolism، ويطلع unchanged."], ["The products of metabolic pathways are called:", ["Cofactors", "Xenobiotics", "Substrates", "Metabolites"], 3, "الـ products حق الـ metabolic pathways اسمها metabolites."]], "ph": [["In a Phase 2 reaction:", ["An existing group is masked by the addition of a new group", "The drug becomes less water-soluble in all cases", "The drug is always hydrolysed", "A new functional group is introduced by oxidation"], 0, "الـ Phase 2 هو conjugation: existing group ينغطى بإضافة group جديد من endogenous compounds."], ["After centrifugation of the liver homogenate, the Phase 1 enzymes (cytochrome P450) are found in the:", ["Nucleus", "Cytosol", "Cell debris", "Microsomes"], 3, "الـ microsomes (endoplasmic reticulum) فيها الـ phase 1 enzymes وبالذات cytochrome P450، والـ cytosol فيه الـ phase 2 enzymes."], ["Which of the following is a Phase 2 reaction?", ["Isomerization", "Sulfation", "Hydration", "Hydrolysis"], 1, "الـ Sulfation من الـ Phase 2 (conjugation). الـ Hydrolysis والـ Hydration والـ Isomerization كلهم Phase 1."], ["The product of a Phase 1 reaction can:", ["Become a cofactor", "Only be excreted in bile", "Act as a substrate for a Phase 2 reaction", "Never be metabolised again"], 2, "الـ product حق الـ Phase 1 ممكن يصير substrate حق الـ Phase 2، وواجد drugs تمر بالنوعين."], ["Which enzyme carries out glucuronidation?", ["Acetyltransferase", "UDP-Glucuronosyltransferase", "Sulfotransferase", "Glutathione-S-transferase"], 1, "الـ Glucuronidation يسويها UDP-Glucuronosyltransferase."]], "cy": [["The \"450\" in cytochrome P450 refers to:", ["The number of isoforms", "The number of amino acids", "The wavelength (nm) at which the reduced haem pigment absorbs light", "Its molecular weight in Daltons"], 2, "الـ pigment يمتص الضوء عند wavelength 450 nm لما يكون reduced."], ["In the reaction RH + NADPH + O2 + H+ → R-OH + NADP+ + H2O, what happens to the two oxygen atoms?", ["Both go into the drug", "Both are reduced to water", "One goes into the drug metabolite and the other is reduced to water", "Both are released as O2"], 2, "واحد من الـ oxygen atoms يدخل بالـ drug metabolite (R-OH) والثاني ينختزل إلى water، عشان جذي اسمه monooxygenase."], ["Two CYP enzymes share 75% sequence similarity. They most likely belong to:", ["Different families", "No related group", "The same sub-family", "Different superfamilies"], 2, "الـ members حق نفس الـ sub-family بينهم 70% أو أكثر، أما الـ families المختلفة أقل من 40%."], ["Which isoform is responsible for up to 45% of all CYP450 activities in humans?", ["CYP3A4", "CYP2D6", "CYP1A2", "CYP1B1"], 0, "الـ CYP3A4 مسؤول عن up to 45% من كل الـ CYP450 activities."], ["In the name CYP3A4, the \"4\" means:", ["Four substrates", "The fourth gene completely sequenced in the 3A subfamily", "Four haem groups", "The fourth family"], 1, "الـ 4 يعني the fourth gene اللي انعمل له sequencing بالـ 3A subfamily، واللي بعده CYP3A5."], ["CYP450 is also called:", ["Alcohol dehydrogenase", "Mixed-function oxidase (MFO)", "Epoxide hydrolase", "Flavin monooxygenase"], 1, "الـ CYP450 اسمه بعد mixed-function oxidase (MFO)."]], "co": [["What allows CYP450 to carry out oxidation of drugs?", ["The phospholipids", "The cysteine sulfur alone", "An iron atom at the active site that accepts or donates electrons", "Zinc ions"], 2, "الـ iron atom بالـ active site يقدر يستقبل ويعطي electrons، وهذا اللي يخلي الـ oxidation يصير."], ["The haem of CYP450 is bound to the enzyme through:", ["Glycine", "Cysteine", "NADPH", "A phosphate group"], 1, "الـ haem مربوط non-covalently بالـ enzyme via cysteine (sulfur of the cysteine residue)."], ["Which component is tightly attached to the enzyme as a prosthetic group?", ["Phosphatidylcholine", "Molecular oxygen", "Flavin protein", "NADPH"], 2, "الـ Flavin protein هو prosthetic group tightly attached، أما الـ NADPH loosely attached."], ["The iron in protoporphyrin IX is held by:", ["Two sulfur atoms", "Four pyrrole nitrogen atoms", "Six carbon atoms", "Four oxygen atoms"], 1, "الـ iron ماسكينه four pyrrole nitrogen atoms حق الـ protoporphyrin IX."]], "cc": [["What is the first step of the CYP450 catalytic cycle?", ["Release of ROH", "Binding of molecular oxygen", "The drug (RH) binds to the oxidised Fe3+ form", "Transfer of the second electron"], 2, "الـ Step 1 هو drug binding: الـ RH يرتبط بالـ oxidised (Fe3+) form."], ["The first electron (Step 2) changes the iron from:", ["Fe2+ to Fe", "Fe3+ to Fe2+", "Fe3+ to Fe4+", "Fe2+ to Fe3+"], 1, "الـ first electron يسوي reduction: من ferric (Fe3+) إلى ferrous (Fe2+)."], ["Molecular oxygen binds to the complex:", ["Before the drug binds", "After the iron has been reduced to Fe2+", "Only when NADH is present", "After ROH is released"], 1, "الـ O2 يرتبط بالـ Step 3 بعد ما الـ iron صار Fe2+ (ferrous CYP450-substrate complex)."], ["Which enzyme transfers electrons from NADPH to cytochrome P450?", ["Aldehyde dehydrogenase", "Epoxide hydrolase", "NADPH-cytochrome P450 reductase", "Sulfotransferase"], 2, "الـ NADPH-cytochrome P450 reductase ينقل الـ electrons من الـ NADPH إلى الـ cytochrome P450، وهو essential component."], ["Step 6 releases the hydroxylated metabolite in two steps. They are:", ["Drug binding, then hydrolysis", "Oxygen binding, then reduction", "Conjugation, then excretion", "Hydrogen abstraction from the substrate, then oxygen rebound"], 3, "أول شي abstraction of a hydrogen from the substrate، بعدين oxygen rebound."]], "ox": [["Alcohol dehydrogenase (ADH) oxidizes primary alcohols to:", ["Carboxylic acids", "Ketones", "Aldehydes", "Esters"], 2, "الـ ADH يأكسد الـ primary alcohols إلى aldehydes، والـ secondary alcohols إلى ketones بدرجة أقل."], ["An aldehyde is converted to a carboxylic acid by:", ["CYP450 reductase", "ADH", "FMO", "Aldehyde dehydrogenase"], 3, "الـ Aldehyde dehydrogenases تأكسد الـ aldehyde إلى carboxylic acid."], ["A drug contains a tertiary alkylamine. FMO would oxidize it to:", ["A disulfide", "A sulfone", "An N-oxide", "A hydroxyl amine"], 2, "الـ tertiary alkylamine تتأكسد إلى N-oxide، والـ secondary إلى hydroxyl amine."], ["A thioether is most often oxidized to a sulfoxide by:", ["FMO", "Aldehyde dehydrogenase", "ADH", "Esterases"], 0, "الـ thioethers ممكن تتأكسد بالـ CYP450، بس in most cases يصير through FMO."], ["FMO is called \"flavin-containing\" because it contains:", ["FAD as a coenzyme", "NADPH tightly bound", "Haem", "Zinc"], 0, "الـ FMO فيه FAD as a coenzyme (prosthetic group)."], ["Which statement about ADH is correct?", ["It can also reduce aldehydes and ketones back to alcohols", "It only works on thiols", "It is a microsomal enzyme", "It is part of the CYP450 family"], 0, "الـ ADH هو soluble enzyme ويقدر يسوي الـ reverse reaction: يرجع الـ aldehydes والـ ketones إلى alcohol."]], "ep": [["Epoxide metabolites of aromatic compounds are formed by:", ["The microsomal CYP450 system (MFO)", "Sulfotransferase", "Epoxide hydrolase", "Plasma esterases"], 0, "الـ CYP450 system (MFO) يأكسد الـ aromatic compounds ويكوّن epoxides، بعدين الـ epoxide hydrolase يكمل."], ["What does epoxide hydrolase do to an epoxide?", ["Oxidises it further", "Conjugates it with glycine", "Hydrates it to a diol", "Reduces it to an alkane"], 2, "الـ epoxide hydrolase يسوي hydration (يضيف H2O) ويطلع diol."], ["Why has epoxide hydrolase received much attention?", ["It makes drugs less water soluble", "It converts chemical carcinogens to harmless metabolites", "It is the most abundant enzyme", "It activates prodrugs"], 1, "لأن له دور بتحويل الـ chemical carcinogens إلى harmless metabolites."], ["Androstene oxide and estroxide are examples of:", ["Xenobiotic epoxides", "Endogenous epoxides", "Glutathione conjugates", "Prodrugs"], 1, "هذي endogenous epoxides، والـ epoxide hydrolase يسوي لها hydration بعد."]], "hy": [["Hydrolysis enzymes attack:", ["Aromatic rings", "Tertiary amines", "Thiols", "The functional derivatives of carboxylic acids"], 3, "هذي الـ enzymes تهاجم الـ functional derivatives of carboxylic acids مثل الـ esters والـ amides."], ["Procaine is hydrolysed by:", ["Liver amidases", "FMO", "Plasma esterases", "UGT"], 2, "الـ procaine فيه ester، والـ plasma esterases (nonspecific) تكسره."], ["An amidase breaks an amide down into:", ["A ketone and water", "Two alcohols", "An alcohol and an aldehyde", "A carboxylic acid and an amine"], 3, "الـ amidase يكسر الـ amide إلى carboxylic acid و amine، مثل lidocaine."], ["Compared with plasma esterases, liver esterases are:", ["Only active on amides", "Not enzymes", "Nonspecific", "Specific for a particular group of compounds"], 3, "الـ plasma esterases nonspecific، أما الـ liver esterases specific for particular group of compounds."]], "gl": [["Why is glucuronic acid conjugation the most common route of drug metabolism?", ["It does not need an enzyme", "It makes drugs less polar", "Glucuronic acid is rare in the liver", "High levels of glucuronic acid in the liver and many drug functional groups can be substrates"], 3, "سببين: high levels of glucuronic acid بالـ liver، وعدد كبير من الـ functional groups يصلح substrate."], ["The drug reacts with which form of glucuronic acid?", ["Free glucuronic acid", "PAPS", "Acetyl-CoA", "UDP-glucuronic acid"], 3, "الـ active form هو UDP-glucuronic acid (uridine diphosphate glucuronic acid)."], ["The glucuronide is much more water soluble than the parent drug because of:", ["Its aromatic ring", "Its methyl groups", "Its sulfur atom", "Its many polar OH groups and a carboxylate ionised at neutral pH"], 3, "بسبب الـ polar OH groups الواجد والـ carboxylated group اللي تكون ionised at neutral pH."], ["Phase 2 reactions in general:", ["Attach very hydrophilic species to a xenobiotic", "Introduce oxygen using CYP450", "Happen only in plasma", "Break esters with water"], 0, "الـ Phase 2 هي conjugation reactions تربط very hydrophilic species مثل glucuronic acid أو glycine بالـ xenobiotic."]], "su": [["Inorganic sulphate is inert. How is it activated?", ["By glutathione", "By UDP to form UDP-sulphate", "By acetyl-CoA", "By ATP to form PAPS"], 3, "الـ inorganic sulphate يتفعل بالـ ATP ويصير PAPS."], ["At low substrate concentration, which pathway predominates?", ["Glucuronidation", "Sulfation", "Methylation", "Neither"], 1, "عند low substrate concentration الـ sulfation هو الـ predominant، وعند high يصير glucuronidation."], ["Why does glucuronidation take over at high substrate concentration?", ["PAPS supply in the cell is limited compared to UDP-glucuronic acid", "Sulphate conjugates are toxic", "Sulfotransferase is destroyed", "UGT is only in the kidney"], 0, "لأن الـ PAPS بالـ cell محدود مقارنة بالـ UDP-glucuronic acid، فيخلص بسرعة."], ["Sulphated steroid drugs are hydrophobic, so they are excreted:", ["Unchanged in urine", "Through the lungs", "Into the bile", "By the kidneys"], 2, "أغلب الـ sulphate conjugates تطلع بالـ kidneys، إلا الـ hydrophobic sulphated steroid drugs تطلع بالـ bile."]], "am": [["N-acetylation is \"an exception to the rule of metabolism\" because the product is:", ["Generally less water soluble than the parent amine", "Always toxic", "Never excreted", "More water soluble"], 0, "القاعدة إن الـ metabolism يطلع شي more water soluble، بس الـ N-acetylation يطلع شي less water soluble."], ["Which cofactor donates the methyl group in methylation?", ["S-adenosyl-L-methionine (SAM)", "Acetyl-CoA", "UDP-glucuronic acid", "PAPS"], 0, "الـ methyl يجي من الـ cofactor اللي اسمه SAM."], ["A drug with an amino group is acetylated. Where does the acetate come from?", ["Glutathione", "ATP", "SAM", "Acetyl-CoA"], 3, "الـ acetate ينتقل من الـ acetylcoenzyme A (acetyl-CoA) عن طريق N-acetyltransferases."], ["How does methylation affect urinary excretion of the drug?", ["It hinders it, because the product is less polar", "No effect", "It sends the drug to bile only", "It speeds it up"], 0, "الـ methylation يطلع less polar compounds، وهذا يعيق الـ urinary excretion."]], "aa": [["Amino acid conjugation is an important route for drugs containing:", ["A tertiary amine", "An epoxide", "A thiol group", "A carboxylic acid group"], 3, "هذا الـ route مهم حق الـ drugs اللي فيها carboxylic acid functional group."], ["Before it can react with the amino acid, the drug's carboxyl group is activated to:", ["A sulphate ester", "Its acyl coenzyme-A derivative", "An N-oxide", "A glucuronide"], 1, "الـ inert carboxyl group يتفعل إلى acyl coenzyme-A derivative، بعدين يصير amide formation."], ["Benzoic acid conjugated with glycine gives:", ["Hippuric acid", "Mercapturic acid", "Xylidine", "Acetic acid"], 0, "الـ benzoic acid مع الـ glycine يعطي hippuric acid ويطلع بالـ kidneys."], ["Where does amino acid conjugation occur extensively?", ["Plasma", "Hepatic mitochondria", "Bile", "Smooth endoplasmic reticulum"], 1, "الـ amino acid conjugation يصير extensively بالـ hepatic mitochondria."], ["The bond formed between the drug and the amino acid is:", ["An amide", "A disulfide", "An ester", "An ether"], 0, "الـ carboxyl مع الـ amino group يكونون amide (CONH)."]], "gs": [["Glutathione is:", ["A tripeptide found at high concentration in the liver", "A sugar acid", "A coenzyme made from vitamin B5", "A haem protein"], 0, "الـ glutathione هو tripeptide (γ-glutamate و cysteine و glycine) موجود بتركيز عالي بالـ liver."], ["What is the only apparent chemical prerequisite for a compound to be conjugated with glutathione?", ["A phenolic OH", "A carboxylic acid group", "An electrophilic centre", "A primary amine"], 2, "لازم يكون فيه electrophilic centre عشان يتفاعل مع الـ nucleophilic glutathione."], ["How does glutathione conjugation differ from glucuronide and sulphate conjugation?", ["It happens only in plasma", "It always needs ATP", "It needs UDP", "It does not need prior activation like UDP-glucuronic acid or PAPS"], 3, "الـ glucuronide والـ sulphate لازم يتفعلون أول (UDP-glucuronic acid و PAPS)، أما الـ glutathione لا."], ["The final product of further metabolism of a glutathione conjugate, before excretion, is:", ["A sulphate ester", "A glucuronide", "Hippuric acid", "A mercapturic acid derivative (acetylcysteine conjugate)"], 3, "بعد ما ينشال الـ Glu والـ Gly وينضاف acetyl، يصير mercapturic acid derivative."], ["Which statement about glutathione conjugation is correct?", ["It can never proceed without an enzyme", "Certain xenobiotics are toxicologically activated by it", "Its conjugates are never excreted in bile", "It is always a detoxification reaction"], 1, "هو protective mechanism، بس مو دايم detoxification: certain xenobiotics تتفعل toxicologically بهذا الـ route."]]};
+const qv=document.createElement('div');qv.id='qv';qv.hidden=true;qv.innerHTML='<div class="qh"><button class="qx" aria-label="Back">←</button><span id="qn"></span></div><div class="qs" id="qb"></div>';document.body.appendChild(qv);
+qv.querySelector('.qx').onclick=()=>{qv.hidden=true;document.body.style.overflow=''};
+$('#qb').addEventListener('click',e=>{const o=e.target.closest('.op');if(!o)return;const q=o.closest('.q'),a=+q.dataset.a;q.querySelectorAll('.op').forEach(x=>{x.classList.toggle('ok',+x.dataset.j===a);x.classList.toggle('no',x===o&&+x.dataset.j!==a)});q.querySelector('.ex').hidden=false});
+Object.keys(QS).forEach(id=>{const sec=document.getElementById(id),b=document.createElement('button');b.className='qb';b.textContent='Questions';
+  b.onclick=()=>{qv.className=sec.className;$('#qn').textContent=sec.querySelector('h2').textContent;
+    $('#qb').innerHTML=QS[id].map((q,i)=>`<div class="q" data-a="${q[2]}"><p class="qt"><b>${i+1}</b>${q[0]}</p><div class="ops">${q[1].map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}</div><p class="ex" hidden>${enw(q[3])}</p></div>`).join('');
+    qv.hidden=false;qv.scrollTop=0;document.body.style.overflow='hidden'};sec.appendChild(b)});
+
+/* loop */
+let last=performance.now();
+const W=[['#enS',drawEn],['#phS',drawPh],['#ccS',tickCc]],tw=W.map(()=>0),pz=W.map(()=>false),vis=W.map(()=>true);
+W.forEach((w,i)=>{const e=$(w[0]);e.style.cursor='pointer';e.addEventListener('click',()=>{if(i===2){ccAuto=!ccAuto;e.classList.toggle('pz',!ccAuto);ccLast=tw[2];return}pz[i]=!pz[i];e.classList.toggle('pz',pz[i])});
+  if('IntersectionObserver' in window)new IntersectionObserver(r=>vis[i]=r[0].isIntersecting,{rootMargin:'100px'}).observe(e)});
+function frame(dt=0){W.forEach((w,i)=>{if(!vis[i]&&dt)return;if(!pz[i])tw[i]+=dt;T=tw[i];w[1]()})}
+function loop(t){const dt=Math.max(0,Math.min(60,t-last))/1000;last=t;frame(dt);requestAnimationFrame(loop)}
+if(reduce){frame()}else{frame();requestAnimationFrame(loop)}
+})();
+</script>
+</body>
+</html>
