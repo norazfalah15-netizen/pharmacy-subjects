@@ -57,7 +57,12 @@ window.SITE = [
   {id:'anatomy-mechanics-of-breathing', t:'Mechanics of breathing', dir:'lectures/mechanics-of-breathing', n:21, h:1200, no:38, org:'organized/mechanics-of-breathing/'},
   {id:'anatomy-planes-terminologies', t:'Anatomical planes and terminologies', dir:'lectures/anatomical-planes', n:24, h:900, no:1, org:'organized/anatomical-planes/'}
 ] },
-{ id:'ff2', name:'FF2', items:[] },
+/* FF2 = Formulation Fundamentals II (1130-107). عندنا جدول 2021-2022: 26 محاضرة بالترتيب:
+   intro 1 -> Emulsions 3 -> Suspensions 3 -> Sterile products 2 -> Suppositories 3 -> Semisolids 2 -> (Midterm) -> Powders 2 -> Granules 2 -> Tablets 4 -> Capsules 4.
+   Colloids مو موجودة بجدول 2022، لكن ملفها تاريخه Feb 2023 (بداية الفصل) وموضوعها Disperse systems، فالاستنتاج إنها بأول المادة قبل Emulsions. الترتيب (no) مؤقت ويتعدل مع كل محاضرة جديدة. */
+{ id:'ff2', name:'FF2', items:[
+  {id:'ff2-colloids-1', t:'Disperse Systems: Colloids (Part 1)', dir:'lectures/ff2-colloids-1', n:37, h:1200, no:1}
+] },
 { id:'chemistry', name:'Pharmaceutical Chemistry', items:[] },
 /* Microbiology (كود المقرر على السلايدات: 108، الدكتوره Dr. Omamah Alfarisi): ما عندنا جدول المقرر، فالترتيب (no) مستنتج من تاريخ كل ملف وتسلسل المواضيع، ويتعدل إذا وصل الجدول أو محاضرات جديدة.
    24 Mar 2026 Intro -> 30 Mar Gram+ ثم Gram- -> 6 Apr Anaerobic/Atypical -> 20 Apr Viruses I -> 27 Apr Viruses II -> 4 May Fungi -> 11 May Protozoa & Helminths */
